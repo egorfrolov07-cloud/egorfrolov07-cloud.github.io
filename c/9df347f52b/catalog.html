@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Каталог — Сирень</title>
+  <link rel="icon" href="brand.jpg">
+  <link rel="stylesheet" href="fonts/fonts.css?v=8">
+  <link rel="stylesheet" href="store.css?v=8">
+  <script defer src="catalog.js?v=8"></script>
+  <script defer src="store.js?v=8"></script>
+</head>
+<body>
+  <header>
+    <a class="wordmark" href="./?v=8" aria-label="Сирень — на главную">СИРЕНЬ</a>
+    <nav aria-label="Главное меню"><a href="catalog.html?v=8" aria-current="page">Каталог</a><a href="./?v=8#shop">Самовывоз</a></nav>
+    <button id="bag" class="bag" type="button">Корзина <span id="quantity">0</span></button>
+  </header>
+  <main id="catalog" aria-labelledby="catalog-title">
+    <div class="section-head">
+      <h1 class="catalog-title" id="catalog-title">Каталог</h1>
+      <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="query" type="search" aria-label="Поиск по названию или бренду" placeholder="Название или бренд"></label>
+    </div>
+    <div id="filters" class="filters" aria-label="Разделы каталога">
+      <button type="button" aria-pressed="true">Все</button><button type="button" aria-pressed="false">Парфюмерия</button><button type="button" aria-pressed="false">Косметика</button><button type="button" aria-pressed="false">Диффузоры</button>
+    </div>
+    <p class="empty" id="status" role="status">Готовим каталог магазина.</p>
+    <div id="products" class="grid"></div>
+  </main>
+  <footer><a class="back-link" href="./?v=8">На главную</a><a class="back-link" href="./?v=8#shop">Самовывоз</a></footer>
+  <dialog id="cart" aria-labelledby="cart-title"><div class="section-head"><h2 id="cart-title">Корзина</h2><form method="dialog"><button class="close" aria-label="Закрыть корзину">×</button></form></div>
+    <div id="lines"></div><p id="total"></p><small>Предпросмотр. Отправка заявок появится после подключения магазина.</small>
+  </dialog>
+</body>
+</html>

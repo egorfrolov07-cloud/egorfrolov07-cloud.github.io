@@ -1,54 +1,91 @@
 {
-  const season = select('#winter');
-  const stage = season.querySelector('.season-stage');
-  const story = select('#season-story');
-  const link = select('#season-link');
-  const controls = season.querySelector('.season-controls');
-  const choices = season.querySelector('.season-choices');
-  const picks = [
-    { id: 'dries-van-noten-soie-malaquais', shot: 'soie', notes: 'Каштан и какао в мягком аккорде шёлка.' },
-    { id: 'boadicea-the-victorious-bodacious', shot: 'bodacious', notes: 'Вишня в коньяке, пряная гвоздика и дымный табак.' },
-    { id: 'hfc-devils-intrigue', shot: 'intrigue', notes: 'Белый чай, сливочный сандал и ваниль.' },
-  ].flatMap(pick => {
-    const item = products.find(product => product.id === pick.id);
-    return item ? [{ ...pick, item, visual: stage.querySelector(`[data-shot="${pick.shot}"]`) }] : [];
-  });
+  const stage = select('.season-stage');
+  const slides = [...stage.querySelectorAll('.winter-shot')];
+  const counter = select('#season-page');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const displayNumber = numeral => String(numeral).padStart(2, '0');
   let current = -1;
-  let pointer = null;
+  let inView = false;
+  let frame = 0;
+  let drag = null;
 
-  function show(index, direction = 1) {
-    if (index === current) return;
-    const { item, notes } = picks[index];
-    stage.style.setProperty('--entry-x', direction < 0 ? '-14%' : '14%');
-    stage.style.setProperty('--entry-angle', direction < 0 ? '-16deg' : '16deg');
-    current = index;
-    for (const [position, pick] of picks.entries()) {
-      const active = position === index;
-      pick.visual.toggleAttribute('data-current', active);
-      if (active && pick.visual.hasAttribute('data-live')) {
-        for (const effect of pick.visual.getAnimations({ subtree: true })) {
-          if (effect instanceof CSSAnimation) effect.currentTime = 0;
-        }
-      }
-      if (active) pick.visual.setAttribute('data-live', '');
-      pick.visual.inert = !active;
-      pick.button.setAttribute('aria-pressed', active);
+  function syncVideo() {
+    const video = slides[current]?.querySelector('video');
+    if (!video) return;
+    if (motion.matches || document.hidden || !inView) {
+      video.pause();
+      if (motion.matches) video.removeAttribute('data-ready');
+    } else if (video.paused && !video.ended) {
+      video.play().catch(() => {});
     }
-    story.replaceChildren(
-      node('p', item.brand, 'season-brand'), node('h2', item.name),
-      node('p', notes, 'season-notes'), node('p', money.format(item.price) + ' / ' + item.unit, 'season-price'),
-    );
-    story.setAttribute('data-live', '');
-    const params = new URLSearchParams({ v: previewVersion, id: item.id, from: 'winter' });
-    link.href = 'aroma.html?' + params;
-    link.setAttribute('aria-label', 'Об аромате ' + item.name);
   }
 
-  function step(direction) {
-    show((current + direction + picks.length) % picks.length, direction);
+  function activate(index) {
+    if (index === current) return;
+    const previous = slides[current];
+    if (previous) {
+      previous.removeAttribute('data-current');
+      previous.removeAttribute('data-live');
+      previous.inert = true;
+      const video = previous.querySelector('video');
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
+    }
+    const slide = slides[index];
+    current = index;
+    slide.inert = false;
+    slide.setAttribute('data-current', '');
+    slide.setAttribute('data-live', '');
+    counter.textContent = displayNumber(index + 1) + ' / ' + displayNumber(slides.length);
+    syncVideo();
   }
 
-  // Частицы веером выходят из сопла и исчезают. Каждый запуск выглядит одинаково.
+  function go(index, behavior = motion.matches ? 'instant' : 'smooth') {
+    const target = Math.min(slides.length - 1, Math.max(0, index));
+    stage.scrollTo({ left: target * stage.clientWidth, behavior });
+    if (behavior === 'instant') activate(target);
+  }
+
+  stage.addEventListener('scroll', () => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (!drag) activate(Math.min(slides.length - 1, Math.max(0, Math.round(stage.scrollLeft / stage.clientWidth))));
+    });
+  }, { passive: true });
+  stage.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    go(current + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+
+  // На телефоне работает нативный горизонтальный свайп. Мышью кадр можно перетащить.
+  stage.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a')) return;
+    event.preventDefault();
+    drag = { start: event.clientX, left: stage.scrollLeft, slide: current };
+    stage.setPointerCapture(event.pointerId);
+    stage.classList.add('is-dragging');
+  });
+  stage.addEventListener('pointermove', event => {
+    if (!drag) return;
+    stage.scrollLeft = drag.left + drag.start - event.clientX;
+  });
+  function endDrag(event) {
+    if (!drag) return;
+    const distance = drag.start - event.clientX;
+    const step = event.type === 'pointerup' && Math.abs(distance) > 40 ? Math.sign(distance) : 0;
+    const target = drag.slide + step;
+    drag = null;
+    stage.classList.remove('is-dragging');
+    go(target);
+  }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
   const spray = stage.querySelector('.winter-droplets');
   for (let index = 0; index < 36; index++) {
     const grain = node('i', '');
@@ -60,40 +97,24 @@
     spray.append(grain);
   }
 
-  for (const [index, pick] of picks.entries()) {
-    const button = node('button', '');
-    button.type = 'button';
-    button.setAttribute('aria-controls', story.id);
-    const number = node('span', String(index + 1).padStart(2, '0'));
-    number.setAttribute('aria-hidden', 'true');
-    button.append(number, pick.item.name);
-    button.addEventListener('click', () => show(index, index < current ? -1 : 1));
-    choices.append(button);
-    pick.button = button;
+  for (const slide of slides) {
+    slide.removeAttribute('data-current');
+    slide.inert = true;
+    const item = products.find(product => product.id === slide.dataset.product);
+    const link = slide.querySelector('.film-info a');
+    if (item) link.setAttribute('aria-label', 'Об аромате ' + item.name);
+    const video = slide.querySelector('video');
+    if (video) {
+      video.addEventListener('playing', () => video.setAttribute('data-ready', ''));
+      video.addEventListener('error', () => video.removeAttribute('data-ready'));
+    }
   }
-  for (const button of controls.querySelectorAll('[data-step]')) {
-    button.addEventListener('click', () => step(Number(button.dataset.step)));
-  }
-  choices.addEventListener('keydown', event => {
-    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-    event.preventDefault();
-    step(event.key === 'ArrowLeft' ? -1 : 1);
-    picks[current].button.focus();
-  });
-  stage.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'touch' || !event.isPrimary) return;
-    pointer = { x: event.clientX, y: event.clientY };
-  });
-  stage.addEventListener('pointercancel', () => { pointer = null; });
-  stage.addEventListener('pointerup', event => {
-    if (!pointer || !event.isPrimary) return;
-    const deltaX = event.clientX - pointer.x;
-    const deltaY = event.clientY - pointer.y;
-    pointer = null;
-    if (Math.abs(deltaX) > Math.max(42, Math.abs(deltaY) * 1.5)) step(deltaX < 0 ? 1 : -1);
-  });
-  if (picks.length) {
-    show(Math.max(0, picks.findIndex(pick => pick.id === pageParams.get('pick'))));
-    controls.hidden = picks.length < 2;
-  }
+  document.addEventListener('visibilitychange', syncVideo);
+  motion.addEventListener('change', syncVideo);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .42;
+    syncVideo();
+  }, { threshold: .42 }).observe(stage);
+  go(Math.max(0, slides.findIndex(slide => slide.dataset.product === pageParams.get('pick'))), 'instant');
+  new ResizeObserver(() => go(current, 'instant')).observe(stage);
 }

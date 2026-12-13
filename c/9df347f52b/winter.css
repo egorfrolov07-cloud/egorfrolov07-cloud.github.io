@@ -1,34 +1,64 @@
-#winter, #cosmetics, #guide, #bloom { scroll-margin-block-start: var(--bar) }
-.season { --stage-dark: #211726; padding: 18px var(--pad) 0; border-bottom: 1px solid var(--line) }
-.season-main {
-  display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr);
-  grid-template-areas: 'heading stage' 'story stage'; grid-template-rows: 1fr auto;
-  column-gap: clamp(24px, 5vw, 104px);
+.film-header {
+  position: absolute; inset: 0 0 auto; color: #fff; z-index: 3;
+  border-color: #f7eaf340; background: transparent;
 }
-.season-heading { grid-area: heading; align-self: end; padding: 24px 0 0 }
-.season-heading h1 { font-size: clamp(61px, 7.7vw, 126px); line-height: .80; letter-spacing: -.075em }
-.season-story { grid-area: story; padding: clamp(25px, 5vh, 60px) 0 clamp(22px, 7vh, 96px) }
-.season-copy { display: grid; min-height: 180px; align-content: start; max-width: 33rem }
-.season-brand { margin: 0 0 3px; color: var(--plum); font-size: .79rem; font-weight: 650 }
-.season-copy h2 { font-size: clamp(32px, 3.75vw, 59px); line-height: .93; letter-spacing: -.048em }
-.season-notes { margin: 13px 0 10px; max-width: 36ch; color: #534255; font-size: .96rem }
-.season-price { margin: 0; color: var(--plum); font-size: .86rem; font-weight: 700 }
-.season-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 21px; margin-top: 12px }
-.season-actions .cta { justify-content: space-between; min-width: 154px; padding-inline: 14px }
-.season-actions .cta:hover { background-color: #583b5a; border-color: #583b5a }
-.season-all { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; font-weight: 650; text-decoration: underline; text-underline-offset: .31em }
+.film-header-actions { display: flex; align-items: center; gap: clamp(12px, 3vw, 44px) }
+.film-header .bag { border-color: #f7eaf370; white-space: nowrap }
+.film-header .bag:hover { background: #ede3f22b; border-color: #fff }
+.film-header .bag span { color: #fff; background: #f8eafb3d }
+.film-catalog { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; font-weight: 700; text-underline-offset: .35em }
+.film-catalog:hover { text-decoration: underline }
+#bloom { --bar: 0px }
+.season { position: relative; isolation: isolate; color: #fff; background: #211726 }
+.season > h1 {
+  position: absolute; top: max(94px, 16svh); z-index: 2; left: var(--pad); pointer-events: none;
+  font: 500 clamp(20px, 2.45vw, 39px)/1 var(--display); font-style: italic; letter-spacing: -.016em;
+  color: #f6eaf5; margin: 0;
+}
 .season-stage {
-  grid-area: stage; position: relative; isolation: isolate; overflow: hidden; background: var(--stage-dark);
-  min-height: 495px; height: clamp(495px, calc(100svh - 192px), 790px); touch-action: pan-y pinch-zoom;
+  position: relative; display: flex; width: 100%; height: 100svh; min-height: 520px;
+  overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  scrollbar-width: none; cursor: grab; -webkit-tap-highlight-color: transparent; touch-action: pan-x pan-y pinch-zoom;
 }
+.season-stage::-webkit-scrollbar { display: none }
+.season-stage.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none }
+.season-stage:focus-visible { outline: 2px solid #f6eaf5; outline-offset: -5px }
+.season :focus-visible, .film-header :focus-visible { outline-color: #f6eaf5 }
+.film-caption {
+  position: absolute; z-index: 2; inset: max(135px, 22svh) var(--pad) 90px;
+  width: min(52%, 840px); pointer-events: none; text-shadow: 0 2px 18px #2413226e;
+}
+.film-caption h2 { max-width: 8ch; font: italic 500 clamp(73px, 10.4vw, 172px)/.79 var(--display); letter-spacing: -.055em; padding-inline-end: .12em }
+.film-info { margin-top: clamp(21px, 5vh, 50px) }
+.film-info p { margin: 0 0 9px; font-size: .93rem; color: #faeef7 }
+.film-info a, .film-footer a {
+  display: inline-flex; align-items: center; min-height: 44px; pointer-events: auto;
+  font-size: .86rem; font-weight: 650; text-decoration: underline; text-underline-offset: .38em;
+}
+.film-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; position: absolute; inset: auto var(--pad) 0;
+  z-index: 2; min-height: 65px; padding-bottom: max(0px, env(safe-area-inset-bottom)); border-top: 1px solid #f7eaf34d;
+  color: #fff; pointer-events: none;
+}
+.film-progress, .film-footer a { display: flex; align-items: center; gap: 13px }
+.film-progress { font-size: .78rem; font-variant-numeric: tabular-nums }
+#season-page { min-width: 50px }
+#season-help span { font-size: 1rem; margin-inline-end: 4px }
+.season-all { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; font-weight: 650; text-decoration: underline; text-underline-offset: .31em }
 .winter-shot {
-  --light-x: 58%; --light: #b691b2; --middle: #795878; --shade: #211726;
-  position: absolute; inset: 0; overflow: hidden; opacity: 0; z-index: 0;
-  transition: opacity .55s ease; pointer-events: none;
+  --light-x: 65%; --light: #b691b2; --middle: #795878; --shade: #211726;
+  position: relative; flex: 0 0 100%; min-width: 0; overflow: hidden; isolation: isolate;
+  scroll-snap-align: start; scroll-snap-stop: always;
 }
-.winter-shot[data-current] { opacity: 1; z-index: 1; transition-duration: .85s }
-.winter-shot[data-shot='bodacious'] { --light-x: 51%; --light: #c1a8af; --middle: #8d727d; --shade: #271a27 }
-.winter-shot[data-shot='intrigue'] { --light-x: 49%; --light: #c6b5d3; --middle: #857193; --shade: #1d1727 }
+.winter-shot[data-shot='bodacious'] { --light: #c1a8af; --middle: #8d727d; --shade: #271a27 }
+.winter-shot[data-shot='intrigue'] { --light: #c6b5d3; --middle: #857193; --shade: #1d1727 }
+.winter-art { position: absolute; inset: 0; pointer-events: none }
+.winter-art::after {
+  content: ''; position: absolute; z-index: 2; inset: 0;
+  background: linear-gradient(90deg, #190e20d6, #190e2048 48%, transparent 72%), linear-gradient(0deg, #1d1029d9, transparent 26%, transparent 77%, #190e20a3);
+}
+.winter-video { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; opacity: 0 }
+.winter-video[data-ready] { opacity: 1 }
 .winter-set {
   position: absolute; inset: 0;
   background:
@@ -46,12 +76,12 @@
   background: #100917a8; filter: blur(19px);
 }
 .winter-bottle {
-  position: absolute; z-index: 1; top: 50%; left: 52%; height: 68%; width: auto;
+  position: absolute; z-index: 1; top: 52%; left: 70%; height: 66%; width: auto;
   transform: translate(-50%, -50%) rotate(-7deg); aspect-ratio: 252 / 642;
   filter: drop-shadow(24px 25px 27px #190e2099);
 }
 .winter-bottle img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain }
-[data-shot='bodacious'] .winter-bottle { height: 61%; aspect-ratio: 463 / 664; top: 54%; transform: translate(-50%, -50%) rotate(5deg) }
+[data-shot='bodacious'] .winter-bottle { height: 58%; aspect-ratio: 463 / 664; top: 55%; transform: translate(-50%, -50%) rotate(5deg) }
 [data-shot='intrigue'] .winter-bottle { height: 65%; aspect-ratio: 409 / 606; transform: translate(-50%, -50%) rotate(9deg) }
 .bottle-base { clip-path: inset(16.6% 0 0) }
 .bottle-cap { clip-path: inset(0 0 83.3%); z-index: 3; transform-origin: 50% 15% }
@@ -82,10 +112,8 @@
 .winter-shot[data-live] .bottle-cap { animation: winter-cap 1.65s cubic-bezier(.22,.75,.22,1) both }
 .winter-shot[data-live] .winter-plume { animation: winter-plume 1.55s .78s ease-out both }
 .winter-shot[data-live] .winter-droplets i { animation: winter-droplet 1.55s var(--entry) cubic-bezier(.18,.71,.22,1) both }
-.season-copy[data-live] > * { animation: winter-copy .55s cubic-bezier(.19,.7,.25,1) both }
-.season-copy[data-live] > :nth-child(2) { animation-delay: .06s }
-.season-copy[data-live] > :nth-child(3) { animation-delay: .12s }
-.season-copy[data-live] > :nth-child(4) { animation-delay: .16s }
+.winter-shot[data-live] .film-caption h2 { animation: winter-title .95s .12s cubic-bezier(.19,.7,.25,1) both }
+.winter-shot[data-live] .film-info { animation: winter-copy .8s .31s cubic-bezier(.19,.7,.25,1) both }
 @keyframes winter-bottle-in {
   from { opacity: 0; translate: var(--entry-x, 6%) 11%; scale: .87; rotate: var(--entry-angle, 13deg) }
   27% { opacity: 1 }
@@ -97,7 +125,11 @@
   29% { opacity: .8 }
   100% { opacity: 0; background-position: 0 0 }
 }
-@keyframes winter-copy { from { opacity: 0; transform: translateY(11px) } to { opacity: 1; transform: none } }
+@keyframes winter-copy { from { opacity: 0 } to { opacity: 1 } }
+@keyframes winter-title {
+  from { opacity: 0; clip-path: inset(-15% 100% -30% -3%); transform: translate(-13px, 8px) }
+  to { opacity: 1; clip-path: inset(-15% -6% -30% -3%); transform: none }
+}
 @keyframes winter-cap {
   0%, 31% { transform: none }
   65% { transform: translate(-5%, -18%) rotate(-11deg) }
@@ -114,21 +146,6 @@
   18% { opacity: .8 }
   100% { opacity: 0; transform: translate(var(--x),var(--y)) scale(.65) }
 }
-.season-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 24px; min-height: 66px }
-.season-controls[hidden] { display: none }
-.season-choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(10px, 3vw, 44px) }
-.season-choices button, .season-arrows button {
-  display: flex; align-items: center; color: #5e4d60; background: transparent; border: 0;
-}
-.season-choices button { position: relative; padding: 11px 1px; min-height: 48px; gap: clamp(6px, 1vw, 17px); text-align: left; font-size: .83rem }
-.season-choices button::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: transparent }
-.season-choices button[aria-pressed='true'] { color: var(--plum); font-weight: 750 }
-.season-choices button[aria-pressed='true']::after { background: var(--plum) }
-.season-choices button:hover, .season-arrows button:hover { color: var(--ink) }
-.season-choices span { color: #6d5870; font-size: .7rem; font-variant-numeric: tabular-nums }
-.season-arrows { display: flex; align-items: center }
-.season-arrows button { justify-content: center; width: 45px; height: 45px; font-size: 1.15rem }
-.season-arrows button + button { border-left: 1px solid var(--line) }
 .home-cosmetics, .home-guide {
   padding: clamp(38px, 7vw, 112px) var(--pad); display: grid; align-items: center;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 7vw, 112px); border-block-start: 1px solid var(--line);
@@ -143,43 +160,36 @@
 .cosmetics-visual i:nth-child(3) { inset: -33% -14% -26% 57%; rotate: -37deg; opacity: .56 }
 .cosmetics-copy p { margin: 16px 0 10px; max-width: 35ch; color: #534255 }
 .home-guide { align-items: start }
+.guide-intro h2 { font-style: italic }
+.guide-intro p { max-width: 35ch; margin: 17px 0 21px; color: #534255 }
 .guide-answers details { border-bottom: 1px solid var(--line) }
 .guide-answers details:first-child { border-top: 1px solid var(--line) }
 .guide-answers summary { cursor: pointer; min-height: 47px; padding: 14px 0; color: var(--plum); font-weight: 650 }
 .guide-answers p { margin: 0 0 17px; max-width: 52ch; color: #534255 }
 .intro h2 { font-size: clamp(56px, 8vw, 119px) }
-@media (max-width: 900px) {
-  .season-heading h1 { font-size: clamp(50px, 8.6vw, 100px) }
-  .season-main { column-gap: 22px }
-}
 @media (max-width: 700px) {
-  .season { padding: 0 var(--pad) }
-  .season-main { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'heading' 'stage' 'story'; grid-template-rows: auto auto auto }
-  .season-heading { padding: 23px 0 21px }
-  .season-heading h1 { font-size: clamp(49px, 11vw, 75px); line-height: .85 }
-  .season-heading br { display: none }
-  .season-stage { height: clamp(250px, 42svh, 430px); min-height: 0 }
-  .winter-bottle { height: 72% }
-  [data-shot='intrigue'] .winter-bottle { height: 66% }
-  .season-story { padding: 17px 0 6px }
-  .season-copy { min-height: 130px }
-  .season-copy h2 { font-size: clamp(31px, 9.2vw, 42px) }
-  .season-notes { margin: 7px 0 5px; font-size: .82rem }
-  .season-price, .season-brand { font-size: .75rem }
-  .season-actions { margin-top: 4px; gap: 2px 14px }
-  .season-actions .cta { min-height: 41px; min-width: 132px; font-size: .82rem }
-  .season-controls { min-height: 52px; gap: 6px }
-  .season-choices { gap: 8px }
-  .season-choices button { font-size: .66rem; line-height: 1.2; gap: 5px }
-  .season-choices span { display: none }
-  .season-arrows button { width: 40px; height: 44px }
+  .film-header .wordmark { font-size: clamp(24px, 7vw, 31px) }
+  .film-header .bag { padding: 6px 7px; font-size: .76rem }
+  .film-header .bag span { min-width: 18px; min-height: 18px; margin-left: 1px }
+  .film-catalog { font-size: .78rem }
+  .season > h1 { top: max(82px, 12svh); font-size: 25px }
+  .film-caption { inset: max(119px, 17svh) var(--pad) 66px; width: auto; display: flex; flex-direction: column; justify-content: space-between }
+  .film-caption h2 { font-size: clamp(43px, 13vw, 75px); max-width: none; line-height: .87 }
+  .film-info p { font-size: .8rem; margin: 0 }
+  .film-info a, .film-footer a { font-size: .76rem }
+  .film-footer { min-height: 54px }
+  .film-progress { font-size: .69rem; gap: 7px }
+  #season-page { min-width: 39px }
+  .winter-shot { --light-x: 53% }
+  .winter-art::after { background: linear-gradient(0deg, #1b1123e8, transparent 35%, transparent 60%, #1b1123c9 94%) }
+  .winter-bottle { left: 52%; top: 52%; height: 44%; max-width: 70vw }
+  [data-shot='bodacious'] .winter-bottle { left: 51%; top: 54%; height: 36% }
+  [data-shot='intrigue'] .winter-bottle { height: 42% }
   .home-cosmetics, .home-guide { grid-template-columns: minmax(0,1fr); gap: 20px }
   .cosmetics-copy { grid-row: 1 }
 }
 @media (prefers-reduced-motion: reduce) {
-  .winter-shot, .winter-shot[data-current] { transition: none }
-  .winter-shot[data-live] :is(.winter-bottle, .bottle-cap, .winter-plume, .winter-droplets i),
+  .winter-shot[data-live] :is(.winter-bottle, .bottle-cap, .winter-plume, .winter-droplets i, .film-caption h2, .film-info),
   .winter-shot[data-live] .winter-set::before,
-  .winter-shot[data-live][data-shot='intrigue'] .winter-bottle::after,
-  .season-copy[data-live] > * { animation: none }
+  .winter-shot[data-live][data-shot='intrigue'] .winter-bottle::after { animation: none }
 }

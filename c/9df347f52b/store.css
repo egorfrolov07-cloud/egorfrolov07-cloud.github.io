@@ -90,7 +90,7 @@ h1 { font-size: clamp(55px, 7.3vw, 118px); letter-spacing: -.062em; line-height:
 }
 .bloom-hint span { display: grid; place-items: center; width: 25px; height: 29px; font-size: 1.1rem; color: var(--plum) }
 #catalog, footer { padding: clamp(32px, 4vw, 64px) var(--pad) }
-h2 { font-size: clamp(40px, 4.7vw, 74px); line-height: 1.04; letter-spacing: -.042em }
+h2, .catalog-title { font-size: clamp(40px, 4.7vw, 74px); line-height: 1.04; letter-spacing: -.042em }
 .search {
   display: flex; align-items: center; gap: 12px; padding: 0 3px;
   border-bottom: 1px solid #a48da2;

@@ -28,7 +28,7 @@
 
   function configure() {
     hero.classList.toggle('has-bloom', !motion.matches);
-    const headerHeight = header.offsetHeight;
+    const headerHeight = getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
     const fits = scene.offsetHeight <= Math.max(0, window.innerHeight - headerHeight) + 2;
     const pinned = !motion.matches && fits;
     hero.classList.toggle('is-pinned', pinned);

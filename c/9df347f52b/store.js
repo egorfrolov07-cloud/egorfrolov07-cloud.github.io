@@ -4,7 +4,7 @@ const money = new Intl.NumberFormat('ru-RU', {
 });
 const storageKey = 'siren-cart-v1';
 const pageParams = new URLSearchParams(location.search);
-const previewVersion = '7';
+const previewVersion = '8';
 let category = 'Все';
 let bag = readBag();
 
@@ -149,10 +149,10 @@ function renderAroma() {
   const back = select('#aroma-back');
   if (pageParams.get('from') === 'winter') {
     context.set('pick', item.id);
-    back.href = './?' + context + '#winter';
+    back.href = './?' + context;
     back.lastChild.textContent = ' К зимней подборке';
   } else {
-    back.href = './?' + context + '#product-' + item.id;
+    back.href = 'catalog.html?' + context + '#product-' + item.id;
   }
   document.title = item.brand + ' ' + item.name + ' — Сирень';
   select('#aroma-brand').textContent = item.brand;
@@ -188,6 +188,9 @@ if (select('#products')) {
   }
 }
 if (select('#aroma-detail')) renderAroma();
+if (select('#winter') && (location.hash === '#catalog' || location.hash.startsWith('#product-'))) {
+  location.replace('catalog.html?' + catalogParams(pageParams.get('q'), pageParams.get('category')) + location.hash);
+}
 select('#bag').onclick = () => select('#cart').showModal();
 renderBag();
 window.addEventListener('pageshow', event => {

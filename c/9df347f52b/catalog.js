@@ -19,5 +19,5 @@ const products = [
   ["boadicea-the-victorious-heroine", "Boadicea the Victorious", "Heroine", 3500],
   ["boadicea-the-victorious-bodacious", "Boadicea the Victorious", "Bodacious", 2000]
 ].map(([id, brand, name, price, photoTone = '']) => ({
-  id, brand, name, price, photoTone, category: 'Парфюмерия', unit: '5 мл', image: 'products/' + id + '.webp',
+  id, brand, name, price, photoTone, category: 'Парфюмерия', unit: '5 мл', image: 'products/' + id + '.webp?v=10',
 }));

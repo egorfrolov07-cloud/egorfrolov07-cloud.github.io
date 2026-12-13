@@ -105,7 +105,9 @@
     if (item) link.setAttribute('aria-label', 'Об аромате ' + item.name);
     const video = slide.querySelector('video');
     if (video) {
-      video.addEventListener('playing', () => video.setAttribute('data-ready', ''));
+      video.addEventListener('playing', () => {
+        if (slide === slides[current] && !motion.matches) video.setAttribute('data-ready', '');
+      });
       video.addEventListener('error', () => video.removeAttribute('data-ready'));
     }
   }

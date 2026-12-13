@@ -4,7 +4,7 @@ const money = new Intl.NumberFormat('ru-RU', {
 });
 const storageKey = 'siren-cart-v1';
 const pageParams = new URLSearchParams(location.search);
-const previewVersion = '6';
+const previewVersion = '7';
 let category = 'Все';
 let bag = readBag();
 
@@ -146,7 +146,14 @@ function renderAroma() {
     return;
   }
   const context = catalogParams(pageParams.get('q'), pageParams.get('category'));
-  select('#aroma-back').href = './?' + context + '#product-' + item.id;
+  const back = select('#aroma-back');
+  if (pageParams.get('from') === 'winter') {
+    context.set('pick', item.id);
+    back.href = './?' + context + '#winter';
+    back.lastChild.textContent = ' К зимней подборке';
+  } else {
+    back.href = './?' + context + '#product-' + item.id;
+  }
   document.title = item.brand + ' ' + item.name + ' — Сирень';
   select('#aroma-brand').textContent = item.brand;
   select('#aroma-name').textContent = item.name;

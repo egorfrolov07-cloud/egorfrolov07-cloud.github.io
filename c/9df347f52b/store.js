@@ -3,14 +3,21 @@ const money = new Intl.NumberFormat('ru-RU', {
   style: 'currency', currency: 'RUB', minimumFractionDigits: 0, maximumFractionDigits: 2,
 });
 const storageKey = 'siren-cart-v1';
+const pageParams = new URLSearchParams(location.search);
+const previewVersion = '4';
 let category = 'Все';
-let bag = {};
-try {
-  const saved = JSON.parse(localStorage.getItem(storageKey));
-  for (const { id } of products) {
-    if (Number.isSafeInteger(saved?.[id]) && saved[id] > 0) bag[id] = saved[id];
-  }
-} catch { /* Корзина доступна и без локального хранения. */ }
+let bag = readBag();
+
+function readBag() {
+  const result = {};
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    for (const { id } of products) {
+      if (Number.isSafeInteger(saved?.[id]) && saved[id] > 0) result[id] = saved[id];
+    }
+  } catch { /* Корзина доступна и без локального хранения. */ }
+  return result;
+}
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -57,10 +64,51 @@ function renderBag() {
   select('#total').textContent = units ? 'Итого ' + money.format(sum) : '';
 }
 
+function addButton(item, label = 'В корзину') {
+  const button = node('button', label, 'cta');
+  button.type = 'button';
+  button.setAttribute('aria-label', label + ': ' + item.brand + ' ' + item.name);
+  button.onclick = () => change(item, 1);
+  return button;
+}
+
+function productPhoto(item, expanded = false) {
+  const photo = node('div', '', 'card-photo');
+  const image = new Image();
+  image.loading = expanded ? 'eager' : 'lazy';
+  image.decoding = 'async';
+  image.alt = expanded ? 'Флакон ' + item.brand + ' ' + item.name : '';
+  image.src = item.image;
+  image.dataset.tone = item.photoTone || '';
+  photo.append(image);
+  return photo;
+}
+
+function catalogParams(query, filter) {
+  const params = new URLSearchParams({ v: previewVersion });
+  if (query) params.set('q', query);
+  if (filter && filter !== 'Все') params.set('category', filter);
+  return params;
+}
+
+function selectCategory(requested) {
+  const buttons = [...select('#filters').querySelectorAll('button')];
+  category = buttons.find(button => button.textContent === requested)?.textContent || 'Все';
+  for (const button of buttons) button.setAttribute('aria-pressed', button.textContent === category);
+}
+
+function searchText(value) {
+  return value.toLocaleLowerCase('ru').replace(/['’]/g, '');
+}
+
 function renderCatalog() {
-  const query = select('#query').value.trim().toLocaleLowerCase('ru');
-  const items = products.filter(item => (category === 'Все' || category === item.category)
-    && [item.brand, item.name].join(' ').toLocaleLowerCase('ru').includes(query));
+  const query = select('#query').value.trim();
+  const context = catalogParams(query, category);
+  const words = searchText(query).split(/\s+/).filter(Boolean);
+  const items = products.filter(item => {
+    const name = searchText(item.brand + ' ' + item.name);
+    return (category === 'Все' || category === item.category) && words.every(word => name.includes(word));
+  });
   select('#products').replaceChildren();
   const status = select('#status');
   status.hidden = items.length > 0;
@@ -68,36 +116,75 @@ function renderCatalog() {
     : category === 'Все' ? 'Готовим каталог магазина.' : 'Готовим раздел «' + category + '».';
   for (const item of items) {
     const card = node('article', '', 'card');
-    if (item.image) {
-      const photo = node('div', '', 'card-photo');
-      const image = new Image();
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      image.alt = '';
-      image.src = item.image;
-      image.dataset.tone = item.photoTone || '';
-      photo.append(image);
-      card.append(photo);
+    card.id = 'product-' + item.id;
+    const title = node('h3', item.name);
+    const brand = node('small', item.brand, 'card-brand');
+    let heading = card;
+    if (item.category === 'Парфюмерия') {
+      const link = node('a', '', 'card-link');
+      const params = new URLSearchParams(context);
+      params.set('id', item.id);
+      link.href = 'aroma.html?' + params;
+      link.addEventListener('click', () => history.replaceState(history.state, '', '?' + context + location.hash));
+      card.append(link);
+      heading = link;
     }
-    const button = node('button', 'В корзину', 'cta');
-    button.type = 'button';
-    button.setAttribute('aria-label', 'В корзину: ' + item.brand + ' ' + item.name);
-    button.onclick = () => change(item, 1);
+    if (item.image) heading.append(productPhoto(item));
+    heading.append(brand, title);
     const price = node('p', '', 'card-price');
     price.append(node('strong', money.format(item.price)), node('span', ' / ' + item.unit));
-    card.append(node('small', item.brand, 'card-brand'), node('h3', item.name), price, button);
+    card.append(price, addButton(item));
     select('#products').append(card);
   }
 }
 
-select('#filters').onclick = event => {
-  const button = event.target.closest('button');
-  if (!button) return;
-  category = button.textContent;
-  for (const other of select('#filters').children) other.setAttribute('aria-pressed', other === button);
+function renderAroma() {
+  const item = products.find(product => product.id === pageParams.get('id'));
+  const profile = item && aromaProfiles[item.id];
+  if (!profile) {
+    select('#aroma-missing').hidden = false;
+    return;
+  }
+  const context = catalogParams(pageParams.get('q'), pageParams.get('category'));
+  select('#aroma-back').href = './?' + context + '#product-' + item.id;
+  document.title = item.brand + ' ' + item.name + ' — Сирень';
+  select('#aroma-brand').textContent = item.brand;
+  select('#aroma-name').textContent = item.name;
+  select('#aroma-photo').append(productPhoto(item, true));
+  select('#aroma-description').textContent = profile.description;
+  select('#aroma-country').textContent = aromaCountries[item.brand] || 'Уточняйте в магазине';
+  select('#aroma-concentration').textContent = profile.concentration || 'Парфюмерная вода (Eau de Parfum)';
+  select('#aroma-volume').textContent = item.unit;
+  select('#aroma-price').textContent = money.format(item.price);
+  select('#aroma-actions').append(addButton(item, 'Добавить ' + item.unit + ' в корзину'));
+  const [top, heart, base] = profile.notes;
+  select('#aroma-top').textContent = top;
+  select('#aroma-heart').textContent = heart;
+  select('#aroma-base').textContent = base;
+  select('#aroma-detail').hidden = false;
+}
+
+if (select('#products')) {
+  select('#query').value = pageParams.get('q') || '';
+  selectCategory(pageParams.get('category'));
+  select('#filters').onclick = event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    selectCategory(button.textContent);
+    renderCatalog();
+  };
+  select('#query').oninput = renderCatalog;
   renderCatalog();
-};
-select('#query').oninput = renderCatalog;
+  if (location.hash.startsWith('#product-')) {
+    const card = document.getElementById(location.hash.slice(1));
+    requestAnimationFrame(() => (card || select('#catalog')).scrollIntoView());
+  }
+}
+if (select('#aroma-detail')) renderAroma();
 select('#bag').onclick = () => select('#cart').showModal();
-renderCatalog();
 renderBag();
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  bag = readBag();
+  renderBag();
+});

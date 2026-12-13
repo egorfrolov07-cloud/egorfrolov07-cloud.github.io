@@ -69,7 +69,10 @@ h2 { font-size: clamp(32px, 3.8vw, 66px); line-height: 1.1; letter-spacing: -.05
 .card {
   display: flex; flex-direction: column; min-width: 0;
   padding: clamp(10px, 1.15vw, 18px); border: 1px solid #e6dfe4; border-radius: 6px; background: #fff;
+  scroll-margin-block-start: 94px;
 }
+.card-link { display: block }
+.card-link:hover h3, .card-link:focus-visible h3 { color: var(--plum); text-decoration: underline; text-underline-offset: .15em }
 .card-photo { aspect-ratio: 1; min-height: 0; margin-bottom: 14px; background: #fff }
 .card-photo img { display: block; width: 100%; height: 100%; padding: 6%; object-fit: contain }
 /* Осветляем серый фон исходного кадра до белого только у нужных фотографий. */
@@ -97,6 +100,41 @@ dialog h2 { font-size: 2rem }
 .line { padding: 16px 0; border-bottom: 1px solid var(--line) }
 .line button { margin-right: 6px }
 #total { font-weight: 600 }
+.aroma-page { max-width: 1480px; margin-inline: auto; padding: 28px var(--pad) clamp(48px, 7vw, 112px) }
+.back-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-bottom: 20px; font-size: .9rem }
+.back-link:hover { text-decoration: underline }
+.aroma-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .94fr);
+  grid-template-areas: "photo heading" "photo info";
+  grid-template-rows: auto 1fr; column-gap: clamp(32px, 6vw, 92px); row-gap: 22px;
+}
+.aroma-heading { grid-area: heading }
+.aroma-heading h1, .aroma-missing { font-size: clamp(39px, 5vw, 74px); line-height: 1; overflow-wrap: anywhere }
+.aroma-brand { margin: 0 0 9px; color: var(--plum); font-size: .85rem }
+.aroma-photo {
+  grid-area: photo; align-self: start; border: 1px solid #e6dfe4; border-radius: 6px; background: #fff;
+}
+.aroma-photo .card-photo { margin: 0 auto; max-width: 510px }
+.aroma-info { grid-area: info }
+.aroma-description { max-width: 56ch; margin: 0 0 24px; font-size: clamp(1rem, 1.35vw, 1.18rem); line-height: 1.55 }
+.aroma-facts { margin: 0; border-top: 1px solid var(--line) }
+.aroma-facts div {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .91rem;
+}
+.aroma-facts dt, .aroma-caption { color: #615660 }
+.aroma-facts dd, .note-list dd { margin: 0 }
+.aroma-purchase { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-block: 22px 10px }
+.aroma-cost { display: grid; row-gap: 2px; min-width: 100px }
+.aroma-cost span { color: #615660; font-size: .86rem }
+.aroma-cost strong { font-size: 1.5rem; line-height: 1.2 }
+.aroma-caption { margin: 0; font-size: .78rem }
+.aroma-notes { margin-top: clamp(32px, 5vw, 70px) }
+.aroma-notes h2 { font-size: clamp(30px, 3.2vw, 50px) }
+.note-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 18px 0 0 }
+.note-list div { padding: clamp(16px, 2vw, 26px); background: #fff; border: 1px solid #e6dfe4; border-radius: 6px }
+.note-list dt { margin-bottom: 6px; color: var(--plum); font-weight: 600; font-size: .91rem }
+.note-list dd { color: #3e3541; line-height: 1.48 }
 @media (max-width: 700px) {
   header { gap: 8px }
   nav { display: none }
@@ -112,5 +150,12 @@ dialog h2 { font-size: 2rem }
   .filters button { padding: 8px 11px }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
   .card .cta { padding-inline: 8px }
+  .aroma-page { padding-top: 14px }
+  .back-link { margin-bottom: 10px }
+  .aroma-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "photo" "info"; gap: 16px }
+  .aroma-photo .card-photo { max-width: min(76vw, 320px) }
+  .aroma-purchase { gap: 10px 16px }
+  .aroma-purchase .cta { padding-inline: 12px; font-size: .9rem }
+  .note-list { grid-template-columns: 1fr; gap: 10px }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Аромат — Сирень</title>
+  <link rel="icon" href="brand.jpg">
+  <link rel="stylesheet" href="store.css?v=4">
+  <script defer src="catalog.js?v=4"></script>
+  <script defer src="aromas.js?v=4"></script>
+  <script defer src="store.js?v=4"></script>
+</head>
+<body>
+  <header>
+    <a class="wordmark" href="./?v=4" aria-label="Сирень — на главную">СИРЕНЬ</a>
+    <nav aria-label="Главное меню"><a href="./?v=4#catalog">Каталог</a><a href="./?v=4#shop">Самовывоз</a></nav>
+    <button id="bag" class="bag" type="button">Корзина <span id="quantity">0</span></button>
+  </header>
+  <main class="aroma-page">
+    <a id="aroma-back" class="back-link" href="./?v=4#catalog"><span aria-hidden="true">←</span> В каталог</a>
+    <article id="aroma-detail" hidden>
+      <div class="aroma-layout">
+        <div class="aroma-heading">
+          <p id="aroma-brand" class="aroma-brand"></p>
+          <h1 id="aroma-name"></h1>
+        </div>
+        <div id="aroma-photo" class="aroma-photo"></div>
+        <div class="aroma-info">
+          <p id="aroma-description" class="aroma-description"></p>
+          <dl class="aroma-facts">
+            <div><dt>Страна производства</dt><dd id="aroma-country"></dd></div>
+            <div><dt>Концентрация</dt><dd id="aroma-concentration"></dd></div>
+          </dl>
+          <div class="aroma-purchase">
+            <div class="aroma-cost">
+              <span>Распив <span id="aroma-volume"></span></span>
+              <strong id="aroma-price"></strong>
+            </div>
+            <div id="aroma-actions"></div>
+          </div>
+          <p class="aroma-caption">На фото — полноразмерный флакон.</p>
+        </div>
+      </div>
+      <section class="aroma-notes" aria-labelledby="notes-title">
+        <h2 id="notes-title">Как раскрывается аромат</h2>
+        <dl class="note-list">
+          <div><dt>Верхние ноты</dt><dd id="aroma-top"></dd></div>
+          <div><dt>Ноты сердца</dt><dd id="aroma-heart"></dd></div>
+          <div><dt>Базовые ноты</dt><dd id="aroma-base"></dd></div>
+        </dl>
+      </section>
+    </article>
+    <h1 id="aroma-missing" class="aroma-missing" hidden>Аромат не найден</h1>
+    <noscript><p>Для просмотра карточки аромата нужен JavaScript.</p></noscript>
+  </main>
+  <dialog id="cart" aria-labelledby="cart-title"><div class="section-head"><h2 id="cart-title">Корзина</h2><form method="dialog"><button class="close" aria-label="Закрыть корзину">×</button></form></div>
+    <div id="lines"></div><p id="total"></p><small>Предпросмотр. Отправка заявок появится после подключения магазина.</small>
+  </dialog>
+</body>
+</html>

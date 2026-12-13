@@ -69,12 +69,15 @@ function renderCatalog() {
   for (const item of items) {
     const card = node('article', '', 'card');
     if (item.image) {
+      const photo = node('div', '', 'card-photo');
       const image = new Image();
       image.loading = 'lazy';
       image.decoding = 'async';
       image.alt = '';
       image.src = item.image;
-      card.append(image);
+      image.dataset.tone = item.photoTone || '';
+      photo.append(image);
+      card.append(photo);
     }
     const button = node('button', 'В корзину', 'cta');
     button.type = 'button';

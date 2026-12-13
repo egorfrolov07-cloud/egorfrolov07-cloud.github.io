@@ -8,9 +8,11 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Сирень — парфюмерия, косметика и диффузоры</title>
   <link rel="icon" href="brand.jpg">
-  <link rel="stylesheet" href="store.css?v=4">
-  <script defer src="catalog.js?v=4"></script>
-  <script defer src="store.js?v=4"></script>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="store.css?v=5">
+  <script defer src="catalog.js?v=5"></script>
+  <script defer src="store.js?v=5"></script>
+  <script defer src="bloom.js?v=5"></script>
 </head>
 <body>
   <header>
@@ -19,20 +21,41 @@
     <button id="bag" class="bag" type="button">Корзина <span id="quantity">0</span></button>
   </header>
   <main id="top">
-    <section class="hero" aria-labelledby="headline">
-      <div class="intro">
-        <h1 id="headline">Парфюмерия<br><i>и косметика</i></h1>
-        <p class="sub">Попробуйте новый аромат в объёме 5&nbsp;мл. В «Сирени» также есть косметика и диффузоры.</p>
-        <a class="cta" href="#catalog">Открыть каталог <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="still" aria-hidden="true">
-        <div class="halo"></div><div class="box"><img src="brand.jpg" alt=""></div>
-        <div class="flacon"><div class="lid"></div><div class="neck"></div><div class="glass"><span>Сирень</span></div></div>
+    <section class="hero" aria-labelledby="headline" id="bloom">
+      <div class="hero-scene">
+        <div class="intro">
+          <h1 id="headline">Парфюмерия<br>на распив</h1>
+          <p class="sub">Начните с 5&nbsp;мл, чтобы познакомиться с ароматом. В каталоге также есть косметика и диффузоры.</p>
+          <a class="cta hero-cta" href="#catalog">Открыть каталог <span class="cta-arrow" aria-hidden="true"></span></a>
+        </div>
+        <div class="monogram-stage" aria-hidden="true">
+          <div class="monogram-plate">
+            <svg class="monogram" viewBox="308 166 627 660" focusable="false" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <clipPath id="flower-band"><rect x="310" y="245" width="216" height="521"/></clipPath>
+                <linearGradient id="flower-reveal" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="225" y2="245">
+                  <stop offset="0" stop-color="white" stop-opacity="0"/>
+                  <stop offset="1" stop-color="white"/>
+                </linearGradient>
+                <mask id="flower-cover" maskUnits="userSpaceOnUse" x="310" y="245" width="216" height="521">
+                  <rect x="310" y="245" width="216" height="521" fill="url(#flower-reveal)"/>
+                </mask>
+              </defs>
+              <image href="brand.jpg" width="1280" height="1280"/>
+              <g class="monogram-cover" clip-path="url(#flower-band)" mask="url(#flower-cover)">
+                <rect x="310" y="245" width="216" height="521" fill="#e5d8e2"/>
+                <path d="M526 231C417 280 347 374 347 496C347 613 418 712 526 760V691C450 643 412 574 412 496C412 410 454 337 526 291Z" fill="#050405"/>
+              </g>
+            </svg>
+          </div>
+          <div class="bloom-track"><span></span></div>
+        </div>
+        <p class="bloom-hint"><span aria-hidden="true">↓</span> Листайте, чтобы раскрыть сирень</p>
       </div>
     </section>
     <section id="catalog" aria-labelledby="catalog-title">
       <div class="section-head"><h2 id="catalog-title">Каталог</h2>
-        <label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" aria-label="Поиск по названию или бренду" placeholder="Название или бренд"></label>
+        <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="query" type="search" aria-label="Поиск по названию или бренду" placeholder="Название или бренд"></label>
       </div>
       <div id="filters" class="filters" aria-label="Разделы каталога">
         <button type="button" aria-pressed="true">Все</button><button type="button" aria-pressed="false">Парфюмерия</button><button type="button" aria-pressed="false">Косметика</button><button type="button" aria-pressed="false">Диффузоры</button>

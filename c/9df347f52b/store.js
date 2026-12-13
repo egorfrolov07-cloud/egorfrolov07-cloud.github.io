@@ -1,5 +1,7 @@
 const select = (selector) => document.querySelector(selector);
-const money = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 2 });
+const money = new Intl.NumberFormat('ru-RU', {
+  style: 'currency', currency: 'RUB', minimumFractionDigits: 0, maximumFractionDigits: 2,
+});
 const storageKey = 'siren-cart-v1';
 let category = 'Все';
 let bag = {};
@@ -69,14 +71,18 @@ function renderCatalog() {
     if (item.image) {
       const image = new Image();
       image.loading = 'lazy';
+      image.decoding = 'async';
       image.alt = '';
       image.src = item.image;
       card.append(image);
     }
     const button = node('button', 'В корзину', 'cta');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'В корзину: ' + item.brand + ' ' + item.name);
     button.onclick = () => change(item, 1);
-    card.append(node('small', item.brand), node('h3', item.name),
-      node('p', money.format(item.price) + ' / ' + item.unit), button);
+    const price = node('p', '', 'card-price');
+    price.append(node('strong', money.format(item.price)), node('span', ' / ' + item.unit));
+    card.append(node('small', item.brand, 'card-brand'), node('h3', item.name), price, button);
     select('#products').append(card);
   }
 }

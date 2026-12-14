@@ -105,14 +105,6 @@ function sample(name) {
   photo.style.backgroundPosition = (index % 3) * 50 + '% ' + Math.floor(index / 3) * 50 + '%';
   return photo;
 }
-function scentLink(raw) {
-  const name = noteName(raw);
-  const link = node('a', raw, 'scent-link');
-  link.href = 'catalog.html?' + new URLSearchParams({v: previewVersion, note: name});
-  const image = sample(name);
-  if (image) link.prepend(image);
-  return link;
-}
 function purchase(item) {
   const bar = node('div', '', 'purchase');
   const price = node('p', '', 'card-price');
@@ -256,13 +248,19 @@ function renderCatalog(initial = false) {
     : onlySaved && !saved.size ? 'Здесь появятся ароматы, которые вы отметите сердечком.'
     : 'Таких ароматов пока нет. Попробуйте снять один из фильтров или изменить запрос.';
   catalog.replaceChildren(...items.map(item => cardFor(item, state, true)));
-  const recent = select('#recent');
-  const viewed = readIds(seenKey);
-  recent.hidden = !perfume || onlySaved || !viewed.length || Boolean(query.value || active.size);
-  const recentGrid = recent.querySelector('.grid');
-  recentGrid.replaceChildren(...viewed.map(id => cardFor(products.find(p => p.id === id))));
+  renderRecent(!perfume || onlySaved || Boolean(query.value || active.size));
   refreshSaved();
 }
+
+function renderRecent(hide = false) {
+  const recent = select('#recent');
+  const currentId = catalog ? null : pageParams.get('id');
+  const ids = readIds(seenKey).filter(id => id !== currentId).slice(0, 4);
+  recent.hidden = hide || !ids.length;
+  if (recent.hidden) return;
+  recent.querySelector('.grid').replaceChildren(...ids.map(id => cardFor(products.find(p => p.id === id))));
+}
+
 function setupCatalog() {
   if (onlySaved) {
     select('#catalog-title').textContent = 'Избранное';
@@ -358,87 +356,19 @@ function setupCatalog() {
   }
 }
 
-function renderAroma() {
-  const item = products.find(product => product.id === pageParams.get('id'));
-  const profile = item && library.get(item.id);
-  if (!profile) {
-    select('#aroma-missing').hidden = false;
-    return;
-  }
-  saveIds(seenKey, [item.id, ...readIds(seenKey).filter(id => id !== item.id)].slice(0, 4));
-  const context = catalogParams(pageParams.get('q'), pageParams.get('category'));
-  const back = select('#aroma-back');
-  if (pageParams.get('from') === 'quiz' && /^[0-3]{5}$/.test(pageParams.get('blend'))) {
-    context.set('blend', pageParams.get('blend'));
-    back.href = './?' + context + '#quiz';
-    back.lastChild.textContent = ' К результатам теста';
-  } else if (pageParams.get('from') === 'winter') {
-    context.set('pick', item.id);
-    back.href = './?' + context;
-    back.lastChild.textContent = ' К зимней подборке';
-  } else {
-    for (const [k,v] of pageParams) if ([...fields, 'saved', 'sort', 'large'].includes(k)) context.append(k,v);
-    back.href = 'catalog.html?' + context + '#product-' + item.id;
-    if (context.has('saved')) back.lastChild.textContent = ' В избранное';
-  }
-  document.title = item.brand + ' ' + item.name + ' — Сирень';
-  const actions = select('.detail-tools');
-  actions.append(favorite(item), iconButton('share', 'Поделиться ароматом', async () => {
-    const url = new URL('aroma.html', location.href);
-    url.search = new URLSearchParams({v: previewVersion, id: item.id});
-    try {
-      if (navigator.share) await navigator.share({title: document.title, url: url.href});
-      else {
-        await navigator.clipboard.writeText(url.href);
-        notify('Ссылка скопирована');
-      }
-    } catch (error) {
-      if (error.name !== 'AbortError') window.prompt('Скопируйте ссылку', url.href);
-    }
-  }));
-  select('#aroma-brand').textContent = item.brand;
-  select('#aroma-name').textContent = item.name;
-  for (const raw of profile.signature) select('#signature').append(scentLink(noteName(raw)));
-  select('#aroma-photo').append(productPhoto(item, true));
-  select('#aroma-description').textContent = profile.description;
-  select('#aroma-country').textContent = aromaCountries[item.brand] || 'Уточняйте в магазине';
-  select('#aroma-concentration').textContent = profile.concentration || 'Парфюмерная вода (Eau de Parfum)';
-  select('#aroma-volume').textContent = item.unit;
-  select('#aroma-price').textContent = money.format(item.price);
-  select('#aroma-actions').append(addButton(item, 'Добавить ' + item.unit + ' в корзину'));
-  for (const [i, id] of ['#aroma-top','#aroma-heart','#aroma-base'].entries()) {
-    profile.levels[i].forEach((raw,index) => {
-      if (index) select(id).append(', ');
-      select(id).append(scentLink(raw));
-    });
-  }
-  const similar = products.filter(p => p !== item && library.has(p.id)).map(p => ({
-    product: p, common: library.get(p.id).notes.filter(n => profile.notes.includes(n))
-  })).filter(p => p.common.length).sort((a,b) => b.common.length - a.common.length).slice(0,4);
-  for (const {product,common} of similar) {
-    const card = cardFor(product);
-    card.querySelector('.card-notes').textContent = common.slice(0,3).join(' · ');
-    select('#related .grid').append(card);
-  }
-  select('#related').hidden = !similar.length;
-  select('#aroma-detail').hidden = false;
-  const bar = select('#buy-bar');
-  bar.append(purchase(item));
-  new IntersectionObserver(([entry]) => {
-    bar.hidden = entry.isIntersecting || entry.boundingClientRect.top > 0;
-  }).observe(select('.aroma-purchase'));
-  refreshSaved();
-}
-
 if (catalog) setupCatalog();
-else renderAroma();
 function reloadSelection() {
   saved = new Set(readIds(favKey));
   if (catalog) renderCatalog(true);
   else refreshSaved();
 }
-window.addEventListener('pageshow', event => { if (event.persisted) reloadSelection(); });
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  if (!catalog) renderRecent();
+  reloadSelection();
+});
 window.addEventListener('storage', event => {
   if (event.key === favKey) reloadSelection();
+  if (event.key === seenKey && !catalog) { renderRecent(); refreshSaved(); }
   if (event.key === storageKey) { bag = readBag(); renderBag(); }
 });

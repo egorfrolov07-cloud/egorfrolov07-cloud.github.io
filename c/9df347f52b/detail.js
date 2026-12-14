@@ -1,0 +1,193 @@
+function renderAroma() {
+  const item = products.find(product => product.id === pageParams.get('id'));
+  const profile = item && library.get(item.id);
+  if (!profile) {
+    select('#aroma-missing').hidden = false;
+    return;
+  }
+  saveIds(seenKey, [item.id, ...readIds(seenKey).filter(id => id !== item.id)].slice(0, 5));
+  const context = catalogParams(pageParams.get('q'), pageParams.get('category'));
+  const back = select('#aroma-back');
+  if (pageParams.get('from') === 'quiz' && /^[0-3]{5}$/.test(pageParams.get('blend'))) {
+    context.set('blend', pageParams.get('blend'));
+    back.href = './?' + context + '#quiz';
+    back.lastChild.textContent = ' К результатам теста';
+  } else if (pageParams.get('from') === 'winter') {
+    context.set('pick', item.id);
+    back.href = './?' + context;
+    back.lastChild.textContent = ' К зимней подборке';
+  } else {
+    for (const [k,v] of pageParams) if ([...fields, 'saved', 'sort', 'large'].includes(k)) context.append(k,v);
+    back.href = 'catalog.html?' + context + '#product-' + item.id;
+    if (context.has('saved')) back.lastChild.textContent = ' В избранное';
+  }
+  document.title = item.brand + ' ' + item.name + ' — Сирень';
+  const actions = select('.detail-tools');
+  actions.append(favorite(item), iconButton('share', 'Поделиться ароматом', async () => {
+    const url = new URL('aroma.html', location.href);
+    url.search = new URLSearchParams({v: previewVersion, id: item.id});
+    try {
+      if (navigator.share) await navigator.share({title: document.title, url: url.href});
+      else {
+        await navigator.clipboard.writeText(url.href);
+        notify('Ссылка скопирована');
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') window.prompt('Скопируйте ссылку', url.href);
+    }
+  }));
+  select('#aroma-brand').textContent = item.brand;
+  select('#aroma-name').textContent = item.name;
+  renderBottle(item);
+  renderPurchase(item);
+  renderNotes(profile);
+  renderCharacter(item);
+  select('#aroma-description').textContent = profile.description;
+  select('#aroma-country').textContent = aromaCountries[item.brand] || 'Уточняйте в магазине';
+  select('#aroma-concentration').textContent = profile.concentration || 'Парфюмерная вода (Eau de Parfum)';
+  const similar = products.filter(p => p !== item && library.has(p.id)).map(p => ({
+    product: p, common: library.get(p.id).notes.filter(n => profile.notes.includes(n))
+  })).filter(p => p.common.length).sort((a,b) => b.common.length - a.common.length).slice(0,4);
+  for (const {product,common} of similar) {
+    const card = cardFor(product);
+    card.querySelector('.card-notes').textContent = common.slice(0,3).join(' · ');
+    select('#related .grid').append(card);
+  }
+  select('#related').hidden = !similar.length;
+  renderRecent();
+  select('#aroma-detail').hidden = false;
+  refreshSaved();
+}
+
+// Редакторская шкала от 1 до 5. Сладость, свежесть, насыщенность и повод.
+const impressions = {
+  'hfc-musk-flower': [2,3,3,'Весной днём, когда хочется прохлады ревеня и мягкого мускуса.'],
+  'hfc-devils-intrigue': [3,3,3,'Зимним днём. Белый чай оттеняет сливочное тепло рисового молока.'],
+  'hfc-chic-blossom': [2,4,3,'Весенним утром, если нравится жасмин с кислинкой лимонной цедры.'],
+  'hfc-pink-moon': [3,4,3,'В начале весны, от утреннего кофе до вечерней прогулки.'],
+  'hfc-wear-love': [4,2,3,'Весенним вечером, когда хочется ягод, розы и мягкой ванили.'],
+  'hfc-sweet-spoiled': [4,1,5,'Для прохладного осеннего вечера. Ром согревает, полынь оттеняет сладость.'],
+  'hfc-dazzling-girls': [3,4,2,'Летним днём. Морская соль подчёркивает сочность спелого абрикоса.'],
+  'hfc-i-wanna-be-loved-by-you': [4,2,4,'Прохладным вечером в конце лета, когда хочется сочных ягод с дымной нотой.'],
+  'hfc-wrap-in-dreams': [5,1,4,'Зимним вечером, если любите вишню и сухофрукты в тёплом роме.'],
+  'hfc-or-noir': [1,4,4,'Осенним днём. За свежим лаймом чувствуются сухой кедр и кожа.'],
+  'dries-van-noten-soie-malaquais': [4,2,4,'В морозный вечер, когда хочется тепла каштана и горького какао.'],
+  'dries-van-noten-fleur-du-mal': [3,3,3,'Вечером в начале осени, когда персиковая сладость особенно хороша в паре с замшей.'],
+  'dries-van-noten-velvet-violet': [2,3,3,'Прохладным осенним утром, если любите зелёные и ореховые оттенки.'],
+  'dries-van-noten-vanille-camouflage': [4,3,4,'Зимним днём, когда хочется ванили с прохладной хвойной нотой.'],
+  'dries-van-noten-havana-gold': [3,2,5,'Для позднего осеннего вечера. Корица подчёркивает сухое тепло табака.'],
+  'dries-van-noten-rosa-carnivora': [1,3,4,'Осенним вечером, если в розе вам ближе пряность и зелень.'],
+  'boadicea-the-victorious-heroine': [3,4,3,'Весенним днём, под лёгкий шарф и прохладу цветущего сада.'],
+  'boadicea-the-victorious-bodacious': [4,1,5,'На зимний вечер. Вишня, миндаль и коньяк особенно хороши в холод.'],
+};
+
+function renderCharacter(item) {
+  const values = impressions[item.id];
+  if (!values) return;
+  select('#occasion').textContent = values[3];
+  const traits = select('#character-traits');
+  ['Сладость', 'Свежесть', 'Насыщенность'].forEach((label,i) => {
+    const row = node('div');
+    const scale = node('dd', values[i] + ' из 5');
+    scale.style.setProperty('--level', values[i] * 20 + '%');
+    row.append(node('dt', label), scale);
+    traits.append(row);
+  });
+  select('.character').hidden = false;
+}
+
+// Дополняем девять фотографий из каталога, не меняя набор его фильтров.
+const botanicalNames = [
+  'Белый чай','Личи','Уд','Ром','Османтус',
+  'Абрикос','Малина','Пачули','Лайм','Кедр',
+  'Кожа','Персиковый сок','Замша','Жареный кунжут','Бобы тонка',
+  'Аккорд инжира','Мандарин','Ветивер','Розовый перец','Ирис'
+];
+
+function hasIllustration(name) {
+  return illustrated.includes(name) || botanicalNames.includes(name) || name === 'Лесные ягоды';
+}
+
+function illustration(name) {
+  if (illustrated.includes(name)) return sample(name);
+  const index = botanicalNames.indexOf(name === 'Лесные ягоды' ? 'Малина' : name);
+  if (index < 0) return null;
+  const image = node('span', '', 'ingredient botanical');
+  image.style.backgroundPosition = (index % 5) * 25 + '% ' + Math.floor(index / 5) * 100 / 3 + '%';
+  return image;
+}
+
+function noteLink(raw) {
+  const name = noteName(raw);
+  const link = node('a', raw, 'scent-link');
+  link.href = 'catalog.html?' + new URLSearchParams({v: previewVersion, note: name});
+  link.title = 'Все ароматы с этой нотой';
+  return link;
+}
+
+function renderNotes(profile) {
+  const levels = document.querySelectorAll('.note-list dd');
+  profile.levels.forEach((group,i) => {
+    const target = levels[i];
+    const names = group.map(noteName);
+    const signature = noteName(profile.signature[i]);
+    const lead = names.includes(signature) && hasIllustration(signature)
+      ? signature : names.find(hasIllustration) || names[0];
+    const link = noteLink(lead);
+    const image = illustration(lead);
+    if (image) {
+      link.prepend(image);
+      const photo = noteLink(lead);
+      photo.className = 'note-photo';
+      photo.setAttribute('aria-label', 'Ароматы с нотой «' + lead + '»');
+      photo.replaceChildren(image.cloneNode());
+      target.previousElementSibling.prepend(photo);
+    }
+    select('#signature').append(link);
+    group.forEach((raw,index) => {
+      if (index) target.append(', ');
+      target.append(noteLink(raw));
+    });
+  });
+}
+
+function renderBottle(item) {
+  const photo = productPhoto(item, true);
+  photo.querySelector('img').fetchPriority = 'high';
+  select('#aroma-photo').prepend(photo);
+  const zoom = select('#zoom');
+  select('#enlarge').onclick = () => {
+    if (!zoom.querySelector('.card-photo')) zoom.append(productPhoto(item, true));
+    zoom.showModal();
+  };
+  zoom.onclick = event => {
+    if (event.target === zoom || event.target.closest('.card-photo')) zoom.close();
+  };
+}
+
+function renderPurchase(item) {
+  let count = 1;
+  const submit = select('#aroma-actions .cta');
+  const less = select('#less');
+  const more = select('#more');
+  select('#aroma-volume').textContent = item.unit;
+  function update() {
+    less.disabled = count === 1;
+    select('#portion-count').textContent = count + ' × ' + item.unit;
+    const total = money.format(item.price * count);
+    select('#aroma-price').textContent = total;
+    const amount = (count === 1 ? '' : count + ' × ') + item.unit;
+    submit.setAttribute('aria-label', 'Добавить ' + amount + ' в корзину за ' + total);
+  }
+  less.onclick = () => { if (count > 1) count--; update(); };
+  more.onclick = () => { count++; update(); };
+  submit.onclick = () => {
+    change(item, count);
+    notify(item.name + ' · ' + count + ' × ' + item.unit + ' в корзине');
+    count = 1;
+    update();
+  };
+  update();
+}
+
+renderAroma();

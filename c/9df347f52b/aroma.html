@@ -8,66 +8,86 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Аромат — Сирень</title>
   <link rel="icon" href="lilac.svg">
-  <link rel="stylesheet" href="fonts/fonts.css?v=14">
-  <link rel="stylesheet" href="store.css?v=14">
-  <link rel="stylesheet" href="collection.css?v=14">
-  <script defer src="catalog.js?v=14"></script>
-  <script defer src="aromas.js?v=14"></script>
-  <script defer src="store.js?v=14"></script>
-  <script defer src="moods.js?v=14"></script>
-  <script defer src="collection.js?v=14"></script>
+  <link rel="stylesheet" href="fonts/fonts.css?v=15">
+  <link rel="stylesheet" href="store.css?v=15">
+  <link rel="stylesheet" href="collection.css?v=15">
+  <link rel="stylesheet" href="detail.css?v=15">
+  <script defer src="catalog.js?v=15"></script>
+  <script defer src="aromas.js?v=15"></script>
+  <script defer src="store.js?v=15"></script>
+  <script defer src="moods.js?v=15"></script>
+  <script defer src="collection.js?v=15"></script>
+  <script defer src="detail.js?v=15"></script>
 </head>
 <body>
   <header class="boutique">
-    <a class="wordmark" href="./?v=14" aria-label="Сирень — на главную">СИРЕНЬ</a>
-    <nav aria-label="Главное меню"><a href="catalog.html?v=14">Каталог</a><a href="./?v=14#quiz">Подбор аромата</a><a href="./?v=14#shop">Самовывоз</a></nav>
+    <a class="wordmark" href="./?v=15" aria-label="Сирень — на главную">СИРЕНЬ</a>
+    <nav aria-label="Главное меню"><a href="catalog.html?v=15">Каталог</a><a href="./?v=15#quiz">Подбор аромата</a><a href="./?v=15#shop">Самовывоз</a></nav>
     <div class="tools">
-      <a id="saved" href="catalog.html?v=14&amp;saved=1" aria-label="Избранное"><svg aria-hidden="true"><use href="icons.svg#heart"/></svg><span></span></a>
+      <a id="saved" href="catalog.html?v=15&amp;saved=1" aria-label="Избранное"><svg aria-hidden="true"><use href="icons.svg#heart"/></svg><span></span></a>
       <button id="bag" class="bag" type="button" aria-label="Корзина"><svg aria-hidden="true"><use href="icons.svg#bag"/></svg><span id="quantity">0</span></button>
     </div>
   </header>
   <main class="aroma-page">
-    <a id="aroma-back" class="back-link" href="catalog.html?v=14"><span aria-hidden="true">←</span> В каталог</a>
+    <a id="aroma-back" class="back-link" href="catalog.html?v=15"><span aria-hidden="true">←</span> В каталог</a>
     <article id="aroma-detail" hidden>
       <div class="aroma-layout">
         <div class="aroma-heading">
           <div class="detail-tools"></div>
           <p id="aroma-brand" class="aroma-brand"></p>
           <h1 id="aroma-name"></h1>
-          <div id="signature"></div>
         </div>
-        <div id="aroma-photo" class="aroma-photo"></div>
+        <div id="aroma-photo" class="aroma-photo">
+          <button type="button" id="enlarge" aria-label="Увеличить фото флакона" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg>
+          </button>
+        </div>
         <div class="aroma-info">
+          <div id="signature"></div>
           <p id="aroma-description" class="aroma-description"></p>
           <dl class="aroma-facts">
             <div><dt>Страна производства</dt><dd id="aroma-country"></dd></div>
             <div><dt>Концентрация</dt><dd id="aroma-concentration"></dd></div>
           </dl>
-          <div class="aroma-purchase">
-            <div class="aroma-cost">
-              <span>Распив <span id="aroma-volume"></span></span>
-              <strong id="aroma-price"></strong>
+          <div class="aroma-purchase" id="buy-bar">
+            <div class="portions" role="group" aria-label="Количество порций">
+              <button type="button" id="less" aria-label="Убрать одну порцию">−</button>
+              <output id="portion-count" aria-live="polite"></output>
+              <button type="button" id="more" aria-label="Добавить одну порцию">+</button>
             </div>
-            <div id="aroma-actions"></div>
+            <div id="aroma-actions">
+              <button type="button" class="cta"><span>В корзину</span><strong id="aroma-price"></strong></button>
+            </div>
           </div>
-          <p class="aroma-caption">На фото — полноразмерный флакон.</p>
+          <p class="aroma-caption">Распив по <span id="aroma-volume"></span> под заказ. На фото полноразмерный флакон.</p>
         </div>
       </div>
-      <section class="aroma-notes" aria-labelledby="notes-title">
-        <h2 id="notes-title">Как раскрывается аромат</h2>
-        <dl class="note-list">
-          <div><dt>Верхние ноты</dt><dd id="aroma-top"></dd></div>
-          <div><dt>Ноты сердца</dt><dd id="aroma-heart"></dd></div>
-          <div><dt>Базовые ноты</dt><dd id="aroma-base"></dd></div>
-        </dl>
-      </section>
-      <section id="related" hidden><h2>С общими нотами</h2><div class="grid"></div></section>
-      <div id="buy-bar" hidden></div>
+      <div class="portrait">
+        <section class="aroma-notes" aria-labelledby="notes-title">
+          <h2 id="notes-title">Пирамида аромата</h2>
+          <dl class="note-list">
+            <div><dt>Верхние ноты</dt><dd id="aroma-top"></dd></div>
+            <div><dt>Ноты сердца</dt><dd id="aroma-heart"></dd></div>
+            <div><dt>Базовые ноты</dt><dd id="aroma-base"></dd></div>
+          </dl>
+        </section>
+        <section class="character" aria-labelledby="character-title" hidden>
+          <h2 id="character-title">Характер аромата</h2>
+          <p id="occasion"></p>
+          <dl id="character-traits"></dl>
+          <small>Наша оценка по нотам. На коже аромат может раскрыться иначе.</small>
+        </section>
+      </div>
+      <section id="related" hidden><h2>Похожие по нотам</h2><div class="grid"></div></section>
+      <section id="recent" hidden><h2>Недавно смотрели</h2><div class="grid"></div></section>
     </article>
     <h1 id="aroma-missing" class="aroma-missing" hidden>Аромат не найден</h1>
     <noscript><p>Для просмотра карточки аромата нужен JavaScript.</p></noscript>
   </main>
   <p id="notice" role="status"></p>
+  <dialog id="zoom" aria-label="Фото флакона">
+    <form method="dialog"><button class="close" aria-label="Закрыть фото">×</button></form>
+  </dialog>
   <dialog id="preview" aria-labelledby="quick-title">
     <form method="dialog"><button class="close" aria-label="Закрыть просмотр">×</button></form>
     <div id="quick-body"></div>

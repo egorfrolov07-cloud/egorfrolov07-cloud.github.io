@@ -4,7 +4,7 @@ const money = new Intl.NumberFormat('ru-RU', {
 });
 const storageKey = 'siren-cart-v1';
 const pageParams = new URLSearchParams(location.search);
-const previewVersion = '14';
+const previewVersion = '15';
 let category = 'Все';
 let bag = readBag();
 

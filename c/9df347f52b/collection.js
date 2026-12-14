@@ -181,7 +181,7 @@ const onlySaved = pageParams.get('saved') === '1';
 const options = select('#options');
 const query = select('#query');
 const sort = select('#sort');
-const fields = ['brand', 'note', 'min', 'max'];
+const fields = ['brand', 'note', 'min', 'max', 'mood'];
 let active = new URLSearchParams();
 function catalogState() {
   const state = catalogParams(query.value.trim(), category);
@@ -195,15 +195,17 @@ function matching(filters) {
   const words = normalize(query.value).split(/\s+/).filter(Boolean);
   const brands = filters.getAll('brand');
   const notes = filters.getAll('note');
+  const mood = moods[filters.get('mood')];
   const items = products.filter(item => {
     const profile = library.get(item.id);
     return profile && (!onlySaved || saved.has(item.id)) && (category === 'Все' || category === item.category)
+      && (!mood || mood.ids.includes(item.id))
       && (!brands.length || brands.includes(item.brand)) && (!notes.length || notes.some(n => profile.notes.includes(n)))
       && (!filters.get('min') || item.price >= Number(filters.get('min')))
       && (!filters.get('max') || item.price <= Number(filters.get('max')))
       && words.every(word => profile.search.includes(word));
   });
-  const featured = ['dries-van-noten-soie-malaquais', 'hfc-devils-intrigue', 'boadicea-the-victorious-bodacious', 'hfc-pink-moon'];
+  const featured = mood?.ids || ['dries-van-noten-soie-malaquais', 'hfc-devils-intrigue', 'boadicea-the-victorious-bodacious', 'hfc-pink-moon'];
   const rank = item => featured.includes(item.id) ? featured.indexOf(item.id) : featured.length;
   if (sort.value === 'name') items.sort((a,b) => a.name.localeCompare(b.name));
   else if (sort.value) items.sort((a,b) => (a.price-b.price) * (sort.value === 'asc' ? 1 : -1));
@@ -218,6 +220,9 @@ function plural(count) {
 function renderCatalog(initial = false) {
   const state = catalogState();
   const items = matching(active);
+  const mood = moods[active.get('mood')];
+  if (!onlySaved) select('#catalog-title').textContent = mood?.title || 'Каталог';
+  select('#mood-back').hidden = !mood;
   history.replaceState(history.state, '', '?' + state + (initial ? location.hash : ''));
   for (const button of select('#filters').children) button.setAttribute('aria-pressed', button.textContent === category);
   for (const button of select('#scents').children) button.setAttribute('aria-pressed', active.getAll('note').includes(button.textContent));
@@ -225,7 +230,8 @@ function renderCatalog(initial = false) {
   const tags = select('#refinements');
   tags.replaceChildren();
   for (const [key, val] of active) {
-    const text = key === 'min' ? 'От ' + money.format(val) : key === 'max' ? 'До ' + money.format(val) : val;
+    const text = key === 'mood' ? 'Подборка «' + mood.title + '»' :
+      key === 'min' ? 'От ' + money.format(val) : key === 'max' ? 'До ' + money.format(val) : val;
     const tag = node('button', text + ' ×');
     tag.setAttribute('aria-label', 'Снять фильтр ' + text);
     tag.onclick = () => { active.delete(key, val); renderCatalog(); };
@@ -315,9 +321,11 @@ function setupCatalog() {
   for (const [key,val] of pageParams) {
     if ((key === 'brand' && brands.has(val)) || (key === 'note' && notes.has(val))) active.append(key,val);
     if (['min','max'].includes(key) && /^\d+$/.test(val)) active.set(key,val);
+    if (key === 'mood' && Object.hasOwn(moods, val) && !onlySaved) active.set(key,val);
   }
   function draft() {
     const filters = new URLSearchParams(new FormData(options));
+    if (active.has('mood')) filters.set('mood', active.get('mood'));
     for (const key of ['min','max']) if (!filters.get(key)) filters.delete(key);
     return filters;
   }
@@ -360,7 +368,11 @@ function renderAroma() {
   saveIds(seenKey, [item.id, ...readIds(seenKey).filter(id => id !== item.id)].slice(0, 4));
   const context = catalogParams(pageParams.get('q'), pageParams.get('category'));
   const back = select('#aroma-back');
-  if (pageParams.get('from') === 'winter') {
+  if (pageParams.get('from') === 'quiz' && /^[0-3]{5}$/.test(pageParams.get('blend'))) {
+    context.set('blend', pageParams.get('blend'));
+    back.href = './?' + context + '#quiz';
+    back.lastChild.textContent = ' К результатам теста';
+  } else if (pageParams.get('from') === 'winter') {
     context.set('pick', item.id);
     back.href = './?' + context;
     back.lastChild.textContent = ' К зимней подборке';

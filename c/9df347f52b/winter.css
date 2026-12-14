@@ -110,19 +110,10 @@
   from { opacity: 0; clip-path: inset(-15% 100% -30% -3%); transform: translate(-13px, 8px) }
   to { opacity: 1; clip-path: inset(-15% -6% -30% -3%); transform: none }
 }
-.home-cosmetics, .home-guide {
+.home-guide {
   padding: clamp(38px, 7vw, 112px) var(--pad); display: grid; align-items: center;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 7vw, 112px); border-block-start: 1px solid var(--line);
 }
-.home-cosmetics { background: var(--tint) }
-.cosmetics-visual { position: relative; isolation: isolate; min-height: clamp(165px, 26vw, 345px); overflow: hidden; background: #e4d2e0 }
-.cosmetics-visual i {
-  position: absolute; inset: -35% 12%; border-radius: 51% 42% 52% 38%; rotate: -30deg;
-  background: linear-gradient(111deg, #e0c3d6 4%, #ae7797 31%, #f6e8ed 58%, #986078 88%);
-}
-.cosmetics-visual i:nth-child(2) { inset: -18% 44% -35% -11%; rotate: -36deg; opacity: .48 }
-.cosmetics-visual i:nth-child(3) { inset: -33% -14% -26% 57%; rotate: -37deg; opacity: .56 }
-.cosmetics-copy p { margin: 16px 0 10px; max-width: 35ch; color: #534255 }
 .home-guide { align-items: start }
 .guide-intro h2 { font-style: italic }
 .guide-intro p { max-width: 35ch; margin: 17px 0 21px; color: #534255 }
@@ -164,8 +155,7 @@
     mask-image: linear-gradient(transparent, #000 13% 87%, transparent);
   }
   [data-shot='bodacious'] :is(.winter-video,.winter-poster) { height: min(59%, 118vw); mask-image: linear-gradient(transparent, #000 8% 89%, transparent) }
-  .home-cosmetics, .home-guide { grid-template-columns: minmax(0,1fr); gap: 20px }
-  .cosmetics-copy { grid-row: 1 }
+  .home-guide { grid-template-columns: minmax(0,1fr); gap: 20px }
 }
 @media (max-width: 700px) and (max-height: 720px) {
   .film-header { min-height: 58px; padding-block: 6px }

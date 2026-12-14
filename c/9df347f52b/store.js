@@ -4,7 +4,7 @@ const money = new Intl.NumberFormat('ru-RU', {
 });
 const storageKey = 'siren-cart-v1';
 const pageParams = new URLSearchParams(location.search);
-const previewVersion = '15';
+const previewVersion = '16';
 let category = 'Все';
 let bag = readBag();
 
@@ -45,18 +45,24 @@ function renderBag() {
     sum += count * item.price;
     units += count;
     const row = node('div', '', 'line');
-    row.append(node('strong', [item.brand, item.name, item.unit].filter(Boolean).join(' · ')),
-      node('p', count + ' × ' + money.format(item.price)));
+    const copy = node('div', '', 'line-info');
+    const name = node('a', item.brand + ' · ' + item.name + (isBeauty(item) ? '' : ' · ' + item.unit));
+    name.href = productUrl(item);
+    copy.append(name, node('p', (isBeauty(item) ? count + ' шт.' : count + ' × ' + money.format(item.price))
+      + ' · ' + money.format(count * item.price)));
+    row.append(productPhoto(item), copy);
+    const actions = node('div', '', 'line-actions');
     for (const delta of [-1, 1]) {
       const button = node('button', delta < 0 ? '−' : '+');
       button.setAttribute('aria-label', (delta < 0 ? 'Убрать одну позицию ' : 'Добавить одну позицию ') + item.name);
       button.onclick = () => {
         change(item, delta);
         const next = [...lines.querySelectorAll('button')].find(el => el.ariaLabel === button.ariaLabel);
-        (next || select('.close')).focus();
+        (next || select('#cart .close')).focus();
       };
-      row.append(button);
+      actions.append(button);
     }
+    row.append(actions);
     lines.append(row);
   }
   if (!units) lines.append(node('p', 'Корзина пока пуста.'));
@@ -81,12 +87,19 @@ function addButton(item, label = 'В корзину') {
   return button;
 }
 
+function productUrl(item, context = catalogParams()) {
+  const params = new URLSearchParams(context);
+  params.set('id', item.id);
+  return (isBeauty(item) ? 'beauty.html?' : 'aroma.html?') + params;
+}
+
 function productPhoto(item, expanded = false) {
   const photo = node('div', '', 'card-photo');
+  if (isBeauty(item)) photo.dataset.sku = item.id;
   const image = new Image();
   image.loading = expanded ? 'eager' : 'lazy';
   image.decoding = 'async';
-  image.alt = expanded ? 'Флакон ' + item.brand + ' ' + item.name : '';
+  image.alt = expanded ? (isBeauty(item) ? '' : 'Флакон ') + item.brand + ' ' + item.name : '';
   image.src = item.image;
   image.dataset.tone = item.photoTone || '';
   photo.append(image);

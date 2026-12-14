@@ -1,0 +1,206 @@
+/* Размеры учитывают поля на оригинальных снимках. */
+[data-sku="prada-reveal"] { --pack: 119%; --tile: 0% 0%; --angle: 11deg }
+[data-sku="charlotte-beautiful-skin"] { --pack: 93%; --tile: 50% 0%; --angle: -9deg }
+[data-sku="rhode-highlight-milk"] { --pack: 134%; --tile: 100% 0%; --angle: 15deg }
+[data-sku="tarte-cc"] { --pack: 74%; --tile: 0% 100%; --angle: -10deg }
+[data-sku="color-wow-dream-coat"] { --pack: 88%; --tile: 50% 100%; --angle: -13deg }
+[data-sku="bum-bum-scrub"] { --pack: 178%; --tile: 100% 100%; --angle: 10deg }
+.card-photo[data-sku] { display: grid; place-items: center; grid-template: 100% / 100%; background: white }
+.card-photo[data-sku] img {
+  width: var(--pack); height: auto; aspect-ratio: 1; padding: 0; margin: 0;
+  object-fit: contain; max-width: none; pointer-events: none;
+}
+.texture {
+  background-size: 303% 202%; background-position: var(--tile); background-repeat: no-repeat;
+}
+.in-range .texture, #beauty-groups:not([hidden]) .texture, .beauty-guide .texture { background-image: url(textures.webp) }
+.beauty-link { display: inline-flex; min-height: 44px; align-items: center; font-size: .9rem; font-weight: 550 }
+.beauty-link:hover { text-decoration: underline; text-underline-offset: .4em }
+.film-header .bag .bag-text { background: none; color: inherit; margin: 0; padding: 0; font: inherit }
+.film-header .bag svg { display: none; width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.5 }
+.showcase { padding: clamp(32px, 5vw, 85px) var(--pad) 0 }
+.showcase .section-head { margin-bottom: clamp(20px, 2.8vw, 44px) }
+.showcase h2 { font: italic 500 clamp(43px, 6vw, 102px)/1 var(--display); letter-spacing: -.05em }
+.all-beauty { color: var(--plum); font-size: .91rem; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; gap: 12px }
+.all-beauty span { font-size: 1.32em }
+.all-beauty:hover { text-decoration: underline; text-underline-offset: 5px }
+.showcase-stage {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: 1fr auto;
+  background: #efe5ed; --gutter: clamp(28px, 4.3vw, 86px);
+}
+.showcase-info {
+  align-self: center; grid-area: 1 / 1; padding: var(--gutter) var(--gutter) 24px;
+}
+.showcase-info h3 {
+  font: italic 530 clamp(45px, 5vw, 94px)/.98 var(--display); text-wrap: balance;
+  letter-spacing: -.045em; overflow-wrap: anywhere;
+}
+.beauty-brand { font-size: clamp(.95rem, 1.2vw, 1.3rem); color: var(--plum); margin: 0 0 14px; font-weight: 600 }
+.beauty-effect { margin: 19px 0 0; font-size: clamp(.94rem, 1.15vw, 1.28rem); text-wrap: pretty; color: #59455b }
+.showcase-action { display: flex; align-items: center; margin-top: clamp(24px, 2.9vw, 50px); gap: 23px; flex-wrap: wrap }
+.showcase-action strong { font-size: 1rem; font-weight: 600; white-space: nowrap }
+.showcase-action .cta { border-radius: 40px; padding: 12px 26px; font-size: .9rem }
+.showcase-controls {
+  grid-area: 2 / 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  margin: 0 var(--gutter) calc(var(--gutter) * .68); padding-top: 21px; gap: 12px; border-top: 1px solid #d5c3d2;
+}
+.swatches { display: flex; margin-left: -5px }
+.swatches button { display: grid; place-items: center; padding: 0; border: 0; background: none; width: clamp(44px, 3.8vw, 63px); height: clamp(44px, 3.8vw, 63px) }
+.swatches .texture { width: 74%; aspect-ratio: 1; border-radius: 50% }
+.swatches [aria-pressed=true] span { outline: 1px solid var(--plum); outline-offset: 3px }
+.showcase-art {
+  position: relative; grid-area: 1 / 2 / 3; overflow: hidden; touch-action: pan-y pinch-zoom;
+  user-select: none; cursor: grab; min-height: clamp(490px, 43vw, 790px); isolation: isolate;
+}
+.showcase-art:active { cursor: grabbing }
+.showcase-art[href] { cursor: pointer }
+.beauty-shot { position: absolute; inset: 0; opacity: 0; pointer-events: none }
+.beauty-shot[data-front] { opacity: 1 }
+.beauty-shot .texture {
+  position: absolute; top: 50%; left: 50%; width: max(100%, 490px); aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.beauty-shot .card-photo {
+  background: transparent; position: absolute; margin: 0; top: 50%; left: 50%; translate: -50% -50%;
+  width: min(94%, 700px); rotate: var(--angle); overflow: visible;
+  filter: drop-shadow(13px 22px 15px #48182745);
+}
+/* Силуэты для студийных фото на белом фоне. */
+.beauty-shot [data-sku="prada-reveal"] img {
+  clip-path: polygon(42% 17.6%,44% 16.7%,49% 16.35%,54% 16.7%,56.25% 17.6%,56.25% 34.7%,57% 34.7%,57% 41%,56.5% 41%,56.4% 79.6%,54% 80%,44% 80%,41.6% 79.6%,41.6% 41%,41% 41%,41% 34.7%,42% 34.7%);
+}
+.beauty-shot [data-sku="color-wow-dream-coat"] img {
+  clip-path: polygon(43.2% 8.6%,46% 8%,54% 8%,56% 8.6%,56.5% 25.8%,57% 26%,57.5% 39.5%,64.5% 40%,66.8% 41.5%,67.8% 44%,68% 63%,67.3% 90%,66% 92%,63% 92.4%,35% 92.2%,32.7% 91%,32% 58%,32.1% 43.5%,33% 41%,36% 40%,42% 39.5%,42.5% 26%);
+}
+.beauty-shot [data-sku="bum-bum-scrub"] img {
+  clip-path: polygon(32% 35.2%,50% 34.9%,68% 35.2%,68.25% 48.3%,66.5% 48.4%,66.1% 55%,64.8% 59.1%,62.1% 62.3%,59.6% 63.9%,56% 65%,44% 65%,40.5% 63.9%,37.4% 62.3%,35.25% 59.1%,33.9% 55%,33.5% 48.4%,31.9% 48.3%);
+}
+
+#beauty-groups { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 12px 0 20px }
+#beauty-groups button { min-height: 48px; display: flex; align-items: center; gap: 9px; font-size: .9rem; color: var(--plum) }
+#beauty-groups .texture { width: 35px; aspect-ratio: 1; border-radius: 50% }
+#beauty-groups [aria-pressed=true] { text-decoration: underline; text-underline-offset: 6px; font-weight: 700 }
+.tone-compare { min-height: 44px; color: var(--plum); text-decoration: underline; text-underline-offset: 5px }
+.beauty-guide .tone-compare { margin-top: 12px; font-size: .92rem }
+#compare-body td { max-width: 290px }
+#compare-body a:hover { text-decoration: underline }
+#compare-body .card-photo { margin: 0 auto 10px }
+#compare-body .cta { padding-inline: 14px }
+#compare-body .foundations td { width: 270px; vertical-align: top }
+#compare-body .foundations tr:first-child td { text-align: center }
+@media (min-width: 1031px) {
+  .beauty-list .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .beauty-list .grid.large { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .beauty-list .grid:not(.large) .card-photo { max-width: 310px }
+}
+.beauty-page h1 { font-size: clamp(46px, 4.5vw, 77px) }
+#beauty-type { font: italic 600 clamp(23px, 2vw, 33px)/1.1 var(--display); color: var(--plum); margin: 16px 0 }
+.beauty-page .aroma-photo .card-photo { mix-blend-mode: normal; background: transparent; overflow: visible }
+.beauty-page #zoom .card-photo { height: min(91dvh, 94vw); aspect-ratio: 1; margin: auto }
+.beauty-page #zoom .card-photo img { padding: 0; width: calc(var(--pack) * 1.14); margin: 0 }
+.beauty-guide {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .94fr); gap: clamp(30px, 5vw, 88px);
+  align-items: center; margin: var(--space) auto;
+}
+.beauty-guide .texture { aspect-ratio: 1.65; background-size: 303% auto }
+.beauty-guide h2 { font: italic 550 clamp(38px, 3.7vw, 68px)/1.08 var(--display) }
+.beauty-guide h3 { font: 600 clamp(24px, 2vw, 34px)/1.15 var(--display); margin-top: 26px }
+.beauty-guide p { margin: 12px 0 0; text-wrap: pretty }
+#cart { width: min(500px, 95vw); max-height: 90dvh; overflow-y: auto }
+#cart .line { display: flex; gap: 14px; align-items: center }
+#cart .card-photo { flex: 0 0 68px; width: 68px; height: 68px; margin: 0; border-radius: 4px }
+.line-info { flex: 1; font-size: .92rem }
+.line-info a { font-weight: 620; overflow-wrap: anywhere }
+.line-info a:hover { text-decoration: underline }
+.line-info p { margin: 6px 0 0; font-size: .86rem }
+.line-actions { display: flex }
+.line-actions button { padding: 0; margin: 0; border-radius: 50%; font-size: 1.1rem }
+@media (prefers-reduced-motion: no-preference) {
+  .beauty-shot:not([data-front]) { animation: dissolve .68s ease both }
+  .beauty-shot[data-front] { animation: spread .83s cubic-bezier(.16,.76,.26,1) both }
+  .beauty-shot[data-front] .card-photo { animation: settle 1.05s cubic-bezier(.2,.8,.25,1) both }
+  .beauty-shot[data-front] .texture { animation: ripple 4.4s cubic-bezier(.15,.55,.3,1) both }
+  .showcase-info > div { animation: lift-copy .63s ease both }
+  .swatches .texture, #beauty-groups .texture { transition: transform .3s ease }
+  .swatches button:hover .texture, #beauty-groups button:hover .texture { transform: scale(1.09) }
+  @keyframes spread { from { clip-path: ellipse(12% 0 at 50% 105%) } to { clip-path: ellipse(125% 145% at 50% 105%) } }
+  @keyframes dissolve { from { opacity: 1 } to { opacity: 0 } }
+  @keyframes ripple { from { transform: scale(1.17) rotate(4deg) } }
+  @keyframes settle { from { transform: translateX(calc(var(--direction) * 25%)) translateY(14%) rotate(16deg) scale(.8) } }
+  @keyframes lift-copy { from { opacity: 0; transform: translateY(11px) } }
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  .showcase-stage { --gutter: 25px }
+  .showcase-controls { padding-top: 14px }
+  .showcase-controls .mood-arrows { display: none }
+  .showcase-info h3 { font-size: 4.9vw }
+  .showcase-action { gap: 13px }
+  .showcase-action .cta { padding-inline: 18px }
+}
+@media (max-width: 760px) {
+  #compare-body .foundations, #compare-body .foundations tbody { display: block }
+  #compare-body .foundations tr { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-top: 1px solid var(--line) }
+  #compare-body .foundations th, #compare-body .foundations td {
+    position: static; width: auto; max-width: none; min-width: 0; border: 0; padding: 6px 8px 10px;
+  }
+  #compare-body .foundations th { grid-column: span 2; padding-bottom: 0; color: #69536b }
+  #compare-body .foundations tr:first-child th, #compare-body .foundations tr:last-child th { display: none }
+  #compare-body .foundations .card-photo { width: min(94px,27vw) }
+  #compare-body .foundations .cta { width: 100%; justify-content: center; padding-inline: 5px }
+  .film-header-actions { gap: clamp(10px, 3.6vw, 24px) }
+  .film-header .bag svg { display: block }
+  .film-header .bag .bag-text { display: none }
+  .beauty-link { font-size: .79rem }
+  .showcase { padding: 30px 0 0 }
+  .showcase .section-head { padding-inline: var(--pad); gap: 8px; margin-bottom: 20px }
+  .showcase h2 { font-size: clamp(38px,10.6vw,60px) }
+  .all-beauty { font-size: .82rem; gap: 6px }
+  .showcase-stage { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto }
+  .showcase-art { grid-area: 1 / 1; min-height: 0; height: min(46svh, 92vw, 470px) }
+  .beauty-shot .texture { width: max(100%, 46svh); max-width: max(100%, 470px) }
+  .beauty-shot .card-photo { width: min(91vw, 46svh, 470px) }
+  .showcase-info { grid-area: 3 / 1; padding: 0 var(--pad) 29px; text-align: center; min-height: 218px }
+  .showcase-info h3 { font-size: clamp(34px, 8.9vw, 49px); max-width: 21ch; margin-inline: auto }
+  .beauty-brand { font-size: .92rem; margin-bottom: 7px }
+  .beauty-effect { margin-top: 10px; font-size: .86rem }
+  .showcase-action { justify-content: center; margin-top: 20px; gap: 16px }
+  .showcase-action .cta { min-height: 45px; font-size: .86rem; padding: 10px 24px }
+  .showcase-action strong { font-size: .93rem }
+  .showcase-controls { grid-area: 2 / 1; margin: 13px var(--pad) 15px; padding: 0; border: 0; justify-content: center }
+  .showcase-controls .mood-arrows { display: none }
+  .swatches { margin: 0 }
+  .swatches button { width: clamp(44px, 13.6vw, 58px); height: clamp(44px, 13.6vw, 58px) }
+  .beauty-list .toolbar:has(.tone-compare:not([hidden])) #count { display: none }
+  #beauty-groups { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; margin: 8px 0 14px }
+  #beauty-groups button:first-child::before { content: ''; width: 35px; height: 35px; background: var(--plum); mask: url(lilac.svg) center / contain no-repeat }
+  #beauty-groups button { flex-direction: column; font-size: .78rem; justify-content: center; gap: 6px; padding-block: 6px }
+  .beauty-page h1 { font-size: clamp(34px, 9.5vw, 52px) }
+  .beauty-page .aroma-photo .card-photo { width: min(100%,40svh); aspect-ratio: 1; height: auto }
+  .beauty-page .aroma-photo img { position: static }
+  .beauty-guide { grid-template-columns: minmax(0,1fr); gap: 24px }
+  .beauty-guide .texture { aspect-ratio: 2 }
+  #cart { padding: 18px }
+  #cart .line { gap: 10px }
+  #cart .card-photo { flex-basis: 50px; width: 50px; height: 50px }
+  .line-info { font-size: .82rem }
+  .line-info p { font-size: .79rem }
+}
+@media (max-width: 374px) {
+  .film-header .wordmark { font-size: 19px }
+  .film-header-actions { gap: 9px }
+  .film-header .bag { gap: 3px }
+  .film-header { padding-inline: 12px }
+  .showcase .section-head { padding-inline: 14px }
+  .all-beauty { font-size: .75rem }
+  .showcase-info h3 { font-size: 31px }
+  .showcase-info { min-height: 200px; padding-bottom: 24px }
+  .beauty-effect { font-size: .81rem }
+  .beauty-brand { font-size: .81rem }
+  .showcase-action { margin-top: 14px }
+  .showcase-art { height: min(40svh, 85vw) }
+  .beauty-shot .card-photo { width: min(40svh, 85vw) }
+  #cart { padding: 12px }
+  #cart .line { gap: 6px }
+  #cart .card-photo { display: none }
+  .beauty-list .toolbar { gap: 5px; font-size: .76rem }
+}

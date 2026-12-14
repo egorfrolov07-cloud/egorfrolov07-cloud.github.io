@@ -8,26 +8,27 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Каталог — Сирень</title>
   <link rel="icon" href="lilac.svg">
-  <link rel="stylesheet" href="fonts/fonts.css?v=15">
-  <link rel="stylesheet" href="store.css?v=15">
-  <link rel="stylesheet" href="collection.css?v=15">
-  <script defer src="catalog.js?v=15"></script>
-  <script defer src="aromas.js?v=15"></script>
-  <script defer src="store.js?v=15"></script>
-  <script defer src="moods.js?v=15"></script>
-  <script defer src="collection.js?v=15"></script>
+  <link rel="stylesheet" href="fonts/fonts.css?v=16">
+  <link rel="stylesheet" href="store.css?v=16">
+  <link rel="stylesheet" href="collection.css?v=16">
+  <script defer src="catalog.js?v=16"></script>
+  <script defer src="aromas.js?v=16"></script>
+  <script defer src="store.js?v=16"></script>
+  <script defer src="moods.js?v=16"></script>
+  <script defer src="collection.js?v=16"></script>
+  <link rel="stylesheet" href="beauty.css?v=16">
 </head>
 <body>
   <header class="boutique">
-    <a class="wordmark" href="./?v=15" aria-label="Сирень — на главную">СИРЕНЬ</a>
-    <nav aria-label="Главное меню"><a href="catalog.html?v=15">Каталог</a><a href="./?v=15#quiz">Подбор аромата</a><a href="./?v=15#shop">Самовывоз</a></nav>
+    <a class="wordmark" href="./?v=16" aria-label="Сирень — на главную">СИРЕНЬ</a>
+    <nav aria-label="Главное меню"><a href="catalog.html?v=16">Каталог</a><a href="./?v=16#quiz">Подбор аромата</a><a href="./?v=16#shop">Самовывоз</a></nav>
     <div class="tools">
-      <a id="saved" href="catalog.html?v=15&amp;saved=1" aria-label="Избранное"><svg aria-hidden="true"><use href="icons.svg#heart"/></svg><span></span></a>
+      <a id="saved" href="catalog.html?v=16&amp;saved=1" aria-label="Избранное"><svg aria-hidden="true"><use href="icons.svg#heart"/></svg><span></span></a>
       <button id="bag" class="bag" type="button" aria-label="Корзина"><svg aria-hidden="true"><use href="icons.svg#bag"/></svg><span id="quantity">0</span></button>
     </div>
   </header>
   <main id="catalog" aria-labelledby="catalog-title">
-    <a id="mood-back" class="back-link" href="./?v=15#moods" hidden>← Все настроения</a>
+    <a id="mood-back" class="back-link" href="./?v=16#moods" hidden>← Все настроения</a>
     <div class="section-head">
       <h1 class="catalog-title" id="catalog-title">Каталог</h1>
       <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="query" type="search" aria-label="Поиск по названию, бренду или ноте" placeholder="Название, бренд или нота"></label>
@@ -36,9 +37,11 @@
       <button type="button" aria-pressed="true">Все</button><button type="button" aria-pressed="false">Парфюмерия</button><button type="button" aria-pressed="false">Косметика</button><button type="button" aria-pressed="false">Диффузоры</button>
     </div>
     <div id="scents" role="group" aria-label="Подбор по нотам"></div>
+    <div id="beauty-groups" role="group" aria-label="Категории косметики" hidden></div>
     <div class="toolbar">
       <button id="open-filters" aria-haspopup="dialog"><svg aria-hidden="true"><use href="icons.svg#filter"/></svg>Фильтры</button>
       <span id="count" role="status"></span>
+      <button type="button" class="tone-compare" aria-haspopup="dialog" hidden>Сравнить основы</button>
       <label class="sort"><svg aria-hidden="true"><use href="icons.svg#sort"/></svg>
         <select id="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select>
       </label>
@@ -52,7 +55,7 @@
       <form method="dialog"><div class="section-head"><h2 id="filter-title">Фильтры</h2><button class="close" aria-label="Закрыть фильтры">×</button></div></form>
       <form id="options">
         <fieldset><legend>Бренд</legend><div id="brands"></div></fieldset>
-        <fieldset><legend>Цена за 5 мл, ₽</legend>
+        <fieldset><legend id="price-label">Цена, ₽</legend>
           <div class="range"><label>От <input name="min" type="number" min="0" inputmode="numeric"></label><label>До <input name="max" type="number" min="0" inputmode="numeric"></label></div>
         </fieldset>
         <fieldset><legend>Ноты</legend><p>Достаточно одной из выбранных нот</p><div id="notes"></div></fieldset>
@@ -64,7 +67,7 @@
       <div id="compare-body"></div>
     </dialog>
   </main>
-  <footer><a class="back-link" href="./?v=15">На главную</a><a class="back-link" href="./?v=15#shop">Самовывоз</a></footer>
+  <footer><a class="back-link" href="./?v=16">На главную</a><a class="back-link" href="./?v=16#shop">Самовывоз</a></footer>
   <p id="notice" role="status"></p>
   <dialog id="preview" aria-labelledby="quick-title">
     <form method="dialog"><button class="close" aria-label="Закрыть просмотр">×</button></form>

@@ -1,6 +1,6 @@
 {
   const list = select('#mood-list');
-  const [left, right] = document.querySelectorAll('.mood-arrows button');
+  const [left, right] = document.querySelectorAll('#moods .mood-arrows button');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   function ingredient(index, deferred = false) {

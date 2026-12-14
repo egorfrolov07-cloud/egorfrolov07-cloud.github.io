@@ -10,26 +10,29 @@
   <link rel="icon" href="lilac.svg">
   <link rel="preload" as="image" href="winter/soie-poster-mobile.webp?v=15" media="(max-width: 700px)" fetchpriority="high">
   <link rel="preload" as="image" href="winter/soie-poster.webp?v=15" media="(width > 700px)" fetchpriority="high">
-  <link rel="stylesheet" href="fonts/fonts.css?v=15">
-  <link rel="stylesheet" href="store.css?v=15">
-  <link rel="stylesheet" href="winter.css?v=15">
-  <link rel="stylesheet" href="discovery.css?v=15">
-  <script defer src="catalog.js?v=15"></script>
-  <script defer src="store.js?v=15"></script>
-  <script defer src="winter.js?v=15"></script>
-  <script defer src="bloom.js?v=15"></script>
-  <script defer src="aromas.js?v=15" fetchpriority="low"></script>
-  <script defer src="moods.js?v=15" fetchpriority="low"></script>
-  <script defer src="matching.js?v=15" fetchpriority="low"></script>
-  <script defer src="discovery.js?v=15" fetchpriority="low"></script>
+  <link rel="stylesheet" href="fonts/fonts.css?v=16">
+  <link rel="stylesheet" href="store.css?v=16">
+  <link rel="stylesheet" href="winter.css?v=16">
+  <link rel="stylesheet" href="discovery.css?v=16">
+  <script defer src="catalog.js?v=16"></script>
+  <script defer src="store.js?v=16"></script>
+  <script defer src="winter.js?v=16"></script>
+  <script defer src="bloom.js?v=16"></script>
+  <script defer src="aromas.js?v=16" fetchpriority="low"></script>
+  <script defer src="moods.js?v=16" fetchpriority="low"></script>
+  <script defer src="matching.js?v=16" fetchpriority="low"></script>
+  <script defer src="discovery.js?v=16" fetchpriority="low"></script>
+  <link rel="stylesheet" href="beauty.css?v=16">
+  <script defer src="showcase.js?v=16"></script>
 </head>
 <body>
   <header class="film-header">
     <a class="wordmark" href="#top" aria-label="Сирень — на главную">СИРЕНЬ</a>
     <div class="film-header-actions">
       <a class="test-link" href="#quiz">Подобрать аромат</a>
-      <a class="film-catalog" href="catalog.html?v=15">Каталог</a>
-      <button id="bag" class="bag" type="button">Корзина <span id="quantity">0</span></button>
+      <a class="beauty-link" href="#cosmetics">Косметика</a>
+      <a class="film-catalog" href="catalog.html?v=16">Каталог</a>
+      <button id="bag" class="bag" type="button"><span class="bag-text">Корзина</span><svg aria-hidden="true"><use href="icons.svg#bag"/></svg><span id="quantity">0</span></button>
     </div>
   </header>
   <main id="top">
@@ -53,19 +56,19 @@
         <article class="winter-shot" data-shot="soie" data-product="dries-van-noten-soie-malaquais" data-current>
           <div class="film-caption">
             <h2>Soie Malaquais</h2>
-            <div class="film-info"><p>Каштан, какао и аккорд шёлка</p><a href="aroma.html?v=15&amp;id=dries-van-noten-soie-malaquais&amp;from=winter">Об аромате</a></div>
+            <div class="film-info"><p>Каштан, какао и аккорд шёлка</p><a href="aroma.html?v=16&amp;id=dries-van-noten-soie-malaquais&amp;from=winter">Об аромате</a></div>
           </div>
         </article>
         <article class="winter-shot" data-shot="bodacious" data-product="boadicea-the-victorious-bodacious" inert>
           <div class="film-caption">
             <h2>Bodacious</h2>
-            <div class="film-info"><p>Вишня, коньяк и дымный табак</p><a href="aroma.html?v=15&amp;id=boadicea-the-victorious-bodacious&amp;from=winter">Об аромате</a></div>
+            <div class="film-info"><p>Вишня, коньяк и дымный табак</p><a href="aroma.html?v=16&amp;id=boadicea-the-victorious-bodacious&amp;from=winter">Об аромате</a></div>
           </div>
         </article>
         <article class="winter-shot" data-shot="intrigue" data-product="hfc-devils-intrigue" inert>
           <div class="film-caption">
             <h2>Devil’s Intrigue</h2>
-            <div class="film-info"><p>Белый чай, сандал и ваниль</p><a href="aroma.html?v=15&amp;id=hfc-devils-intrigue&amp;from=winter">Об аромате</a></div>
+            <div class="film-info"><p>Белый чай, сандал и ваниль</p><a href="aroma.html?v=16&amp;id=hfc-devils-intrigue&amp;from=winter">Об аромате</a></div>
           </div>
         </article>
       </div>
@@ -78,6 +81,23 @@
         <div class="film-footer-actions">
           <button class="film-motion" type="button" aria-label="Воспроизвести ролик" hidden></button>
           <a href="#moods">Подборки <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="showcase" id="cosmetics" aria-labelledby="cosmetics-title">
+      <div class="section-head">
+        <h2 id="cosmetics-title">Косметика</h2>
+        <a class="all-beauty" href="catalog.html?v=16&amp;category=Косметика">Все средства <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="showcase-stage" role="group" aria-label="Витрина косметики">
+        <a class="showcase-art" tabindex="-1" draggable="false"></a>
+        <div class="showcase-info" aria-live="polite" aria-atomic="true"></div>
+        <div class="showcase-controls">
+          <div class="swatches" role="group" aria-label="Выбрать средство"></div>
+          <div class="mood-arrows">
+            <button type="button" aria-label="Предыдущее средство"></button>
+            <button type="button" aria-label="Следующее средство"></button>
+          </div>
         </div>
       </div>
     </section>
@@ -103,7 +123,7 @@
       <div class="guide-intro">
         <h2 id="guide-title">Начните с 5&nbsp;мл</h2>
         <p>Примерьте аромат на коже. Понаблюдайте, как он меняется от первых минут до вечера, прежде чем выбрать целый флакон.</p>
-        <a class="cta" href="catalog.html?v=15&amp;category=Парфюмерия">Выбрать аромат <span class="cta-arrow" aria-hidden="true"></span></a>
+        <a class="cta" href="catalog.html?v=16&amp;category=Парфюмерия">Выбрать аромат <span class="cta-arrow" aria-hidden="true"></span></a>
       </div>
       <div class="guide-answers">
         <details open><summary>Что такое распив?</summary><p>Парфюм из полноразмерного флакона переливают в маленький атомайзер. В каталоге цена указана за 5&nbsp;мл.</p></details>
@@ -111,20 +131,12 @@
         <details><summary>Когда готовят аромат?</summary><p>Аромат разливают под заказ. Готовность можно уточнить перед визитом в магазин.</p></details>
       </div>
     </section>
-    <section class="home-cosmetics" id="cosmetics" aria-labelledby="cosmetics-title">
-      <div class="cosmetics-visual" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="cosmetics-copy">
-        <h2 id="cosmetics-title">Косметика</h2>
-        <p>Первую подборку готовим для сайта. Пока познакомиться с косметикой можно в магазине.</p>
-        <a class="season-all" href="#shop">Адрес и часы работы</a>
-      </div>
-    </section>
     <section class="hero" aria-labelledby="headline" id="bloom">
       <div class="hero-scene">
         <div class="intro">
           <h2 id="headline">Сирень</h2>
           <p class="sub">Парфюмерия на распив, косметика и диффузоры.</p>
-          <a class="cta hero-cta" href="catalog.html?v=15">Открыть каталог <span class="cta-arrow" aria-hidden="true"></span></a>
+          <a class="cta hero-cta" href="catalog.html?v=16">Открыть каталог <span class="cta-arrow" aria-hidden="true"></span></a>
         </div>
         <div class="monogram-stage" aria-hidden="true">
           <div class="monogram">

@@ -1,14 +1,18 @@
-function renderAroma() {
+function renderDetail() {
   const item = products.find(product => product.id === pageParams.get('id'));
   const profile = item && library.get(item.id);
-  if (!profile) {
+  if (!profile || isBeauty(item) !== document.body.classList.contains('beauty-page')) {
     select('#aroma-missing').hidden = false;
     return;
   }
   saveIds(seenKey, [item.id, ...readIds(seenKey).filter(id => id !== item.id)].slice(0, 5));
   const context = catalogParams(pageParams.get('q'), pageParams.get('category'));
   const back = select('#aroma-back');
-  if (pageParams.get('from') === 'quiz' && /^[0-3]{5}$/.test(pageParams.get('blend'))) {
+  if (isBeauty(item) && pageParams.get('from') === 'showcase') {
+    context.set('beauty', item.id);
+    back.href = './?' + context + '#cosmetics';
+    back.lastChild.textContent = ' К витрине косметики';
+  } else if (pageParams.get('from') === 'quiz' && /^[0-3]{5}$/.test(pageParams.get('blend'))) {
     context.set('blend', pageParams.get('blend'));
     back.href = './?' + context + '#quiz';
     back.lastChild.textContent = ' К результатам теста';
@@ -23,9 +27,8 @@ function renderAroma() {
   }
   document.title = item.brand + ' ' + item.name + ' — Сирень';
   const actions = select('.detail-tools');
-  actions.append(favorite(item), iconButton('share', 'Поделиться ароматом', async () => {
-    const url = new URL('aroma.html', location.href);
-    url.search = new URLSearchParams({v: previewVersion, id: item.id});
+  actions.append(favorite(item), iconButton('share', 'Поделиться ' + item.name, async () => {
+    const url = new URL(productUrl(item), location.href);
     try {
       if (navigator.share) await navigator.share({title: document.title, url: url.href});
       else {
@@ -40,12 +43,44 @@ function renderAroma() {
   select('#aroma-name').textContent = item.name;
   renderBottle(item);
   renderPurchase(item);
+  select('#aroma-description').textContent = profile.description;
+  if (isBeauty(item)) renderBeauty(item);
+  else renderPerfume(item, profile);
+  renderRecent();
+  select('#aroma-detail').hidden = false;
+  refreshSaved();
+}
+
+function renderBeauty(item) {
+  toneCompare.hidden = item.group !== 'Тон';
+  select('#beauty-type').textContent = item.type;
+  select('#beauty-use').textContent = item.use;
+  select('#beauty-tip').textContent = item.tip;
+  select('.beauty-guide .texture').dataset.sku = item.id;
+  const facts = [['Эффект', item.effect]];
+  if (item.size) facts.push(['Объём', item.size]);
+  for (const [title,value] of facts) {
+    const row = node('div');
+    row.append(node('dt', title), node('dd', value));
+    select('.aroma-facts').append(row);
+  }
+  const note = ['Волосы','Тело'].includes(item.group)
+    ? item.size ? '' : ' Вес упаковки уточните в магазине.'
+    : ' Доступные оттенки уточните в магазине.';
+  select('.aroma-caption').textContent = 'Цена за 1 шт. — ' + money.format(item.price) + '.' + note;
+  const related = cosmetics.filter(p => p !== item)
+    .sort((a,b) => Number(b.id === item.pair) - Number(a.id === item.pair));
+  const context = catalogParams('', 'Косметика');
+  for (const product of related.slice(0,4)) select('#related .grid').append(cardFor(product,context));
+  select('#related').hidden = false;
+}
+
+function renderPerfume(item, profile) {
   renderNotes(profile);
   renderCharacter(item);
-  select('#aroma-description').textContent = profile.description;
   select('#aroma-country').textContent = aromaCountries[item.brand] || 'Уточняйте в магазине';
   select('#aroma-concentration').textContent = profile.concentration || 'Парфюмерная вода (Eau de Parfum)';
-  const similar = products.filter(p => p !== item && library.has(p.id)).map(p => ({
+  const similar = products.filter(p => p !== item && aromaProfiles[p.id]).map(p => ({
     product: p, common: library.get(p.id).notes.filter(n => profile.notes.includes(n))
   })).filter(p => p.common.length).sort((a,b) => b.common.length - a.common.length).slice(0,4);
   for (const {product,common} of similar) {
@@ -54,9 +89,6 @@ function renderAroma() {
     select('#related .grid').append(card);
   }
   select('#related').hidden = !similar.length;
-  renderRecent();
-  select('#aroma-detail').hidden = false;
-  refreshSaved();
 }
 
 // Редакторская шкала от 1 до 5. Сладость, свежесть, насыщенность и повод.
@@ -170,24 +202,25 @@ function renderPurchase(item) {
   const submit = select('#aroma-actions .cta');
   const less = select('#less');
   const more = select('#more');
-  select('#aroma-volume').textContent = item.unit;
+  if (!isBeauty(item)) select('#aroma-volume').textContent = item.unit;
+  const quantity = () => isBeauty(item) ? count + ' шт.' : count + ' × ' + item.unit;
   function update() {
     less.disabled = count === 1;
-    select('#portion-count').textContent = count + ' × ' + item.unit;
+    select('#portion-count').textContent = quantity();
     const total = money.format(item.price * count);
     select('#aroma-price').textContent = total;
-    const amount = (count === 1 ? '' : count + ' × ') + item.unit;
+    const amount = count === 1 ? item.unit : quantity();
     submit.setAttribute('aria-label', 'Добавить ' + amount + ' в корзину за ' + total);
   }
   less.onclick = () => { if (count > 1) count--; update(); };
   more.onclick = () => { count++; update(); };
   submit.onclick = () => {
     change(item, count);
-    notify(item.name + ' · ' + count + ' × ' + item.unit + ' в корзине');
+    notify(item.name + ' · ' + quantity() + ' в корзине');
     count = 1;
     update();
   };
   update();
 }
 
-renderAroma();
+renderDetail();

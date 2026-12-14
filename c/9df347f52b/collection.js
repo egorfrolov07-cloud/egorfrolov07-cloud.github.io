@@ -26,6 +26,11 @@ function noteName(raw) {
 }
 const library = new Map();
 for (const item of products) {
+  if (isBeauty(item)) {
+    const search = normalize([item.brand, item.name, item.type, item.group, item.effect, item.alias].join(' '));
+    library.set(item.id, { ...item, notes: [], search });
+    continue;
+  }
   const profile = aromaProfiles[item.id];
   if (!profile) continue;
   const levels = profile.notes.map(line => line.split(', '));
@@ -118,9 +123,11 @@ function quickView(item, href) {
   const title = node('h2', item.name);
   title.id = 'quick-title';
   const info = node('div', '', 'quick-info');
-  const link = node('a', 'Все ноты и описание →', 'more');
+  const link = node('a', isBeauty(item) ? 'Как использовать →' : 'Все ноты и описание →', 'more');
   link.href = href;
-  info.append(node('small', item.brand), title, node('p', profile.description), link, purchase(item));
+  info.append(node('small', item.brand), title);
+  if (isBeauty(item)) info.append(node('p', item.type + ' · ' + item.effect));
+  info.append(node('p', profile.description), link, purchase(item));
   select('#quick-body').replaceChildren(productPhoto(item, true), info, favorite(item));
   refreshSaved();
   panel.showModal();
@@ -130,12 +137,10 @@ function cardFor(item, context = catalogParams(), main = false) {
   const card = node('article', '', 'card');
   if (main) card.id = 'product-' + item.id;
   const link = node('a', '', 'card-link');
-  const params = new URLSearchParams(context);
-  params.set('id', item.id);
-  link.href = 'aroma.html?' + params;
+  link.href = productUrl(item, context);
   const profile = library.get(item.id);
   link.append(productPhoto(item), node('small', item.brand, 'card-brand'), node('h3', item.name),
-    node('p', profile.signature.map(noteName).join(' · '), 'card-notes'));
+    node('p', isBeauty(item) ? item.type : profile.signature.map(noteName).join(' · '), 'card-notes'));
   const bottom = node('div', '', 'card-bottom');
   const price = node('p', '', 'card-price');
   price.append(node('strong', money.format(item.price)), node('span', ' / ' + item.unit));
@@ -148,32 +153,50 @@ function cardFor(item, context = catalogParams(), main = false) {
 }
 function compare(items) {
   const table = node('table');
-  for (const [label, value] of [
-    ['Аромат', item => item.name], ['Бренд', item => item.brand], ['За 5 мл', item => money.format(item.price)],
-    ['Верхние ноты', item => aromaProfiles[item.id].notes[0]],
-    ['Сердце', item => aromaProfiles[item.id].notes[1]], ['База', item => aromaProfiles[item.id].notes[2]],
-    ['Страна', item => aromaCountries[item.brand]], ['Выбрать', item => addButton(item)]
-  ]) {
+  const foundations = items.every(item => item.group === 'Тон');
+  table.classList.toggle('foundations', foundations);
+  select('#compare-title').textContent = foundations ? 'Тональные основы' : 'Сравнение';
+  const rows = [
+    ['Товар', item => item.name], ['Бренд', item => item.brand],
+    ['Цена', item => money.format(item.price) + ' / ' + item.unit]
+  ];
+  if (items.some(isBeauty)) {
+    if (!foundations) rows.push(['Тип', item => item.type || 'Парфюмерия']);
+    rows.push(['Эффект', item => item.effect || '—'], ['Объём', item => isBeauty(item) ? item.size || '—' : item.unit]);
+    if (foundations) rows.push(['Покрытие', () => 'Среднее, можно наслаивать'], ['Особенности', item => item.description]);
+  }
+  if (items.some(item => !isBeauty(item))) {
+    ['Верхние ноты','Сердце','База'].forEach((label,i) => rows.push([label, item => aromaProfiles[item.id]?.notes[i] || '—']));
+    rows.push(['Страна', item => aromaCountries[item.brand] || '—']);
+  }
+  rows.push(['Выбрать', item => addButton(item)]);
+  for (const [label, value] of rows) {
     const row = table.insertRow();
     const heading = node('th', label);
     heading.scope = 'row';
     row.append(heading);
     for (const item of items) {
       const cell = row.insertCell();
-      if (label === 'Аромат') cell.append(productPhoto(item));
-      cell.append(value(item));
+      if (label === 'Товар') {
+        const link = node('a', value(item));
+        link.href = productUrl(item, catalog ? catalogState() : catalogParams('', item.category));
+        link.prepend(productPhoto(item));
+        cell.append(link);
+      } else cell.append(value(item));
     }
   }
   select('#compare-body').replaceChildren(table);
   select('#comparison').showModal();
 }
+const toneCompare = select('.tone-compare');
+if (toneCompare) toneCompare.onclick = () => compare(cosmetics.filter(item => item.group === 'Тон'));
 
 // Параметры хранятся в ссылке и переживают переход на страницу аромата.
 const onlySaved = pageParams.get('saved') === '1';
 const options = select('#options');
 const query = select('#query');
 const sort = select('#sort');
-const fields = ['brand', 'note', 'min', 'max', 'mood'];
+const fields = ['brand', 'note', 'min', 'max', 'mood', 'group'];
 let active = new URLSearchParams();
 function catalogState() {
   const state = catalogParams(query.value.trim(), category);
@@ -191,13 +214,13 @@ function matching(filters) {
   const items = products.filter(item => {
     const profile = library.get(item.id);
     return profile && (!onlySaved || saved.has(item.id)) && (category === 'Все' || category === item.category)
-      && (!mood || mood.ids.includes(item.id))
+      && (!mood || mood.ids.includes(item.id)) && (!filters.has('group') || filters.get('group') === item.group)
       && (!brands.length || brands.includes(item.brand)) && (!notes.length || notes.some(n => profile.notes.includes(n)))
       && (!filters.get('min') || item.price >= Number(filters.get('min')))
       && (!filters.get('max') || item.price <= Number(filters.get('max')))
       && words.every(word => profile.search.includes(word));
   });
-  const featured = mood?.ids || ['dries-van-noten-soie-malaquais', 'hfc-devils-intrigue', 'boadicea-the-victorious-bodacious', 'hfc-pink-moon'];
+  const featured = mood?.ids || ['dries-van-noten-soie-malaquais', 'hfc-devils-intrigue', 'boadicea-the-victorious-bodacious', 'hfc-pink-moon', ...cosmetics.map(item => item.id)];
   const rank = item => featured.includes(item.id) ? featured.indexOf(item.id) : featured.length;
   if (sort.value === 'name') items.sort((a,b) => a.name.localeCompare(b.name));
   else if (sort.value) items.sort((a,b) => (a.price-b.price) * (sort.value === 'asc' ? 1 : -1));
@@ -205,15 +228,20 @@ function matching(filters) {
   return items;
 }
 function plural(count) {
-  const end = count % 10;
-  return count + ' ' + ((count % 100 >= 11 && count % 100 <= 14) ? 'ароматов'
-    : end === 1 ? 'аромат' : end >= 2 && end <= 4 ? 'аромата' : 'ароматов');
+  const forms = category === 'Парфюмерия' ? ['аромат','аромата','ароматов'] : ['товар','товара','товаров'];
+  const form = new Intl.PluralRules('ru').select(count);
+  return count + ' ' + forms[form === 'one' ? 0 : form === 'few' ? 1 : 2];
 }
 function renderCatalog(initial = false) {
   const state = catalogState();
   const items = matching(active);
   const mood = moods[active.get('mood')];
-  if (!onlySaved) select('#catalog-title').textContent = mood?.title || 'Каталог';
+  const beauty = category === 'Косметика';
+  select('#catalog').classList.toggle('beauty-list', beauty);
+  toneCompare.hidden = !beauty || items.filter(item => item.group === 'Тон').length !== 2;
+  if (!onlySaved) select('#catalog-title').textContent = mood?.title || (category === 'Все' ? 'Каталог' : category);
+  query.placeholder = beauty ? 'Название, бренд или эффект' : 'Название, бренд или нота';
+  query.setAttribute('aria-label', 'Поиск по каталогу');
   select('#mood-back').hidden = !mood;
   history.replaceState(history.state, '', '?' + state + (initial ? location.hash : ''));
   for (const button of select('#filters').children) button.setAttribute('aria-pressed', button.textContent === category);
@@ -241,21 +269,31 @@ function renderCatalog(initial = false) {
   }
   const status = select('#status');
   status.hidden = Boolean(items.length);
-  const perfume = category === 'Все' || category === 'Парфюмерия';
-  select('#scents').hidden = !perfume;
-  select('.toolbar').hidden = !perfume;
-  status.textContent = !perfume ? 'Готовим раздел «' + category + '».'
-    : onlySaved && !saved.size ? 'Здесь появятся ароматы, которые вы отметите сердечком.'
-    : 'Таких ароматов пока нет. Попробуйте снять один из фильтров или изменить запрос.';
+  const pending = category === 'Диффузоры';
+  select('#scents').hidden = pending || beauty;
+  select('#beauty-groups').hidden = !beauty;
+  select('#notes').closest('fieldset').hidden = beauty;
+  select('#price-label').textContent = beauty ? 'Цена за штуку, ₽' : category === 'Парфюмерия' ? 'Цена за 5 мл, ₽' : 'Цена, ₽';
+  for (const button of select('#beauty-groups').children) {
+    button.setAttribute('aria-pressed', (active.get('group') || '') === button.dataset.group);
+  }
+  for (const input of select('#brands').querySelectorAll('input')) {
+    input.parentElement.hidden = category !== 'Все' && !products.some(item => item.brand === input.value && item.category === category);
+  }
+  select('.toolbar').hidden = pending;
+  status.textContent = pending ? 'Готовим раздел «' + category + '».'
+    : onlySaved && !saved.size ? 'Здесь появятся товары, которые вы отметите сердечком.'
+    : 'Товары не найдены. Попробуйте снять фильтр или изменить запрос.';
   catalog.replaceChildren(...items.map(item => cardFor(item, state, true)));
-  renderRecent(!perfume || onlySaved || Boolean(query.value || active.size));
+  renderRecent(pending || onlySaved || Boolean(query.value || active.size));
   refreshSaved();
 }
 
 function renderRecent(hide = false) {
   const recent = select('#recent');
   const currentId = catalog ? null : pageParams.get('id');
-  const ids = readIds(seenKey).filter(id => id !== currentId).slice(0, 4);
+  const ids = readIds(seenKey).filter(id => id !== currentId && (category === 'Все' ||
+    products.some(item => item.id === id && item.category === category))).slice(0, 4);
   recent.hidden = hide || !ids.length;
   if (recent.hidden) return;
   recent.querySelector('.grid').replaceChildren(...ids.map(id => cardFor(products.find(p => p.id === id))));
@@ -277,9 +315,28 @@ function setupCatalog() {
   select('#filters').onclick = event => {
     const button = event.target.closest('button');
     if (!button) return;
+    if (category === button.textContent) return;
     category = button.textContent;
+    active = new URLSearchParams();
+    query.value = '';
     renderCatalog();
   };
+  const groups = new Set(cosmetics.map(item => item.group));
+  for (const group of ['', ...groups]) {
+    const button = node('button', group || 'Все средства');
+    button.dataset.group = group;
+    if (group) {
+      const sample = node('span', '', 'texture');
+      sample.dataset.sku = cosmetics.find(item => item.group === group).id;
+      button.prepend(sample);
+    }
+    button.onclick = () => {
+      if (group && active.get('group') !== group) active.set('group', group);
+      else active.delete('group');
+      renderCatalog();
+    };
+    select('#beauty-groups').append(button);
+  }
   query.value = pageParams.get('q') || '';
   query.oninput = () => renderCatalog();
   sort.value = pageParams.get('sort') || '';
@@ -317,13 +374,15 @@ function setupCatalog() {
     }
   }
   for (const [key,val] of pageParams) {
-    if ((key === 'brand' && brands.has(val)) || (key === 'note' && notes.has(val))) active.append(key,val);
+    if ((key === 'brand' && brands.has(val)) || (key === 'note' && notes.has(val) && category !== 'Косметика')) active.append(key,val);
     if (['min','max'].includes(key) && /^\d+$/.test(val)) active.set(key,val);
-    if (key === 'mood' && Object.hasOwn(moods, val) && !onlySaved) active.set(key,val);
+    if (key === 'group' && category === 'Косметика' && groups.has(val)) active.set(key,val);
+    if (key === 'mood' && Object.hasOwn(moods, val) && !onlySaved && category !== 'Косметика') active.set(key,val);
   }
   function draft() {
     const filters = new URLSearchParams(new FormData(options));
     if (active.has('mood')) filters.set('mood', active.get('mood'));
+    if (active.has('group')) filters.set('group', active.get('group'));
     for (const key of ['min','max']) if (!filters.get(key)) filters.delete(key);
     return filters;
   }

@@ -1,20 +1,49 @@
 .film-header {
-  position: absolute; inset: 0 0 auto; color: #fff; z-index: 3;
-  border-color: #f7eaf340; background: transparent;
+  position: absolute; inset: 0 0 auto; z-index: 3; color: #fff;
+  background: transparent; padding-block: clamp(12px, 2.4svh, 28px); border: none;
 }
-.film-header-actions { display: flex; align-items: center; gap: clamp(12px, 3vw, 44px) }
-.film-header .bag { border-color: #f7eaf370; white-space: nowrap }
-.film-header .bag:hover { background: #ede3f22b; border-color: #fff }
-.film-header .bag span { color: #fff; background: #f8eafb3d }
-.film-catalog { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; font-weight: 700; text-underline-offset: .35em }
-.film-catalog:hover { text-decoration: underline }
+.film-header-actions, .film-catalog, .film-header .bag { display: flex; align-items: center }
+.film-header-actions { gap: clamp(18px, 3.4vw, 56px) }
+.film-catalog, .film-header .bag, .film-footer a { min-height: 44px; font-size: .9rem; font-weight: 550; pointer-events: auto }
+.film-catalog { gap: 10px }
+.film-catalog::before {
+  content: ''; width: 18px; height: 6px; border-block: 1px solid;
+}
+.film-header .bag { padding: 0; border: 0; gap: 6px }
+.film-header .bag span { color: #211726; background: #f5ecf5 }
+.film-header .bag:hover, .film-catalog:hover, .film-footer a:hover { color: #ede0f0; background: none; text-decoration: underline; text-underline-offset: .4em }
 #bloom { --bar: 0px }
 .season { position: relative; isolation: isolate; color: #fff; background: #211726 }
 .season > h1 {
-  position: absolute; top: max(94px, 16svh); z-index: 2; left: var(--pad); pointer-events: none;
-  font: 500 clamp(20px, 2.45vw, 39px)/1 var(--display); font-style: italic; letter-spacing: -.016em;
-  color: #f6eaf5; margin: 0;
+  position: absolute; top: max(94px, 18svh); z-index: 2; left: var(--pad); pointer-events: none;
+  font: 500 clamp(20px, 1.8vw, 32px)/1 var(--display); font-style: italic;
+  letter-spacing: -.012em; color: #ead9ea; display: flex; align-items: center; gap: 15px;
 }
+.season > h1::before { content: ''; width: 2em; height: 1px; background: currentColor; opacity: .7 }
+.film-caption {
+  position: absolute; inset: max(135px, 26svh) var(--pad) 82px; display: flex; flex-direction: column;
+  align-items: start; pointer-events: none; text-shadow: 0 2px 18px #2413226e; opacity: var(--caption-opacity, 1);
+}
+.film-caption h2 { max-width: 8ch; font: italic 500 min(10vw, 16svh, 178px)/.85 var(--display); letter-spacing: -.05em; padding-inline-end: .12em }
+.film-brand { margin-top: clamp(15px,3.8svh,40px); font-size: .85rem; font-weight: 550; letter-spacing: .08em; color: #f1e2f1 }
+.film-info { margin-top: auto; margin-bottom: 5svh; display: flex; align-items: center; flex-wrap: wrap; gap: 20px 24px }
+.film-info p { flex-basis: 100%; margin: 0; font: italic 500 clamp(23px, 2.1vw, 34px)/1.15 var(--display) }
+.film-info a {
+  display: inline-flex; align-items: center; gap: 26px; min-height: 50px; padding: 0 22px;
+  border-radius: 40px; background: #f9f2f8; color: #251626; text-shadow: none; pointer-events: auto;
+  font-size: .88rem; font-weight: 650;
+}
+.film-info a::after {
+  content: ''; width: 21px; height: 12px; background: linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat;
+}
+.film-info a::before {
+  content: ''; order: 2; width: 7px; height: 7px; border-top: 1px solid; border-right: 1px solid;
+  transform: rotate(45deg); margin-left: -35px;
+}
+.film-info a:hover { background: #e5d8e2 }
+.film-price { font-size: .94rem; font-weight: 550; white-space: nowrap }
+.film-track { width: clamp(70px, 9vw, 170px); height: 2px; background: #fff4 }
+.film-track i { display: block; width: calc(100% / 3); height: 100%; background: #fff }
 .season-stage {
   position: relative; z-index: 1; display: flex; width: 100%; height: 100svh; min-height: 520px;
   overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
@@ -24,21 +53,9 @@
 .season-stage.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none }
 .season-stage:focus-visible { outline: 2px solid #f6eaf5; outline-offset: -5px }
 .season :focus-visible, .film-header :focus-visible { outline-color: #f6eaf5 }
-.film-caption {
-  position: absolute; z-index: 2; inset: max(135px, 22svh) var(--pad) 90px;
-  width: min(52%, 840px); pointer-events: none; text-shadow: 0 2px 18px #2413226e;
-  opacity: var(--caption-opacity, 1);
-}
-.film-caption h2 { max-width: 8ch; font: italic 500 clamp(73px, 10.4vw, 172px)/.79 var(--display); letter-spacing: -.055em; padding-inline-end: .12em }
-.film-info { margin-top: clamp(21px, 5vh, 50px) }
-.film-info p { margin: 0 0 9px; font-size: .93rem; color: #faeef7 }
-.film-info a, .film-footer a {
-  display: inline-flex; align-items: center; min-height: 44px; pointer-events: auto;
-  font-size: .86rem; font-weight: 650; text-decoration: underline; text-underline-offset: .38em;
-}
 .film-footer {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; position: absolute; inset: auto var(--pad) 0;
-  z-index: 2; min-height: 65px; padding-bottom: max(0px, env(safe-area-inset-bottom)); border-top: 1px solid #f7eaf34d;
+  z-index: 2; min-height: 76px; padding-bottom: max(0px, env(safe-area-inset-bottom));
   color: #fff; pointer-events: none;
 }
 .film-progress, .film-footer a { display: flex; align-items: center; gap: 13px }
@@ -64,106 +81,32 @@
   content: ''; position: absolute; inset: -16% -40%; z-index: 1;
   background: linear-gradient(108deg, transparent 38%, #a67ca514 44%, #d7bcdf48 49%, #f6e1f751 51%, #bda0d32c 54%, transparent 62%);
   opacity: var(--light-opacity, 0); transform: translateX(var(--light-offset, 0));
-  filter: blur(18px); mix-blend-mode: screen;
 }
 .winter-art {
-  --light-x: 65%; --light: #b6a0bf; --middle: #63556e; --shade: #1f1929;
+  background: #1b1423;
   position: absolute; inset: 0; isolation: isolate; visibility: hidden; opacity: var(--art-opacity, 1);
 }
 .winter-art[data-visible] { visibility: visible }
-.winter-art[data-shot='bodacious'] { --light: #b497aa; --middle: #6a5569; --shade: #241a2c }
-.winter-art[data-shot='intrigue'] { --light: #b7aacd; --middle: #625475; --shade: #1d1828 }
+.winter-art[data-shot='bodacious'] { background: #230e19 }
+.winter-art[data-shot='intrigue'] { background: #09070e }
 .winter-art::after {
   content: ''; position: absolute; z-index: 2; inset: 0;
-  background: linear-gradient(90deg, #190e20d6, #190e2048 48%, transparent 72%), linear-gradient(0deg, #1d1029d9, transparent 26%, transparent 77%, #190e20a3);
+  background: linear-gradient(90deg, #190e20c7, #190e2048 39%, transparent 63%), linear-gradient(0deg, #1d1029d9, transparent 26%, transparent 77%, #190e20a3);
 }
-.winter-video {
-  position: absolute; inset: 0; z-index: 2; width: 110%; height: 100%; object-fit: cover; opacity: 0;
-  transition: opacity .32s ease;
+.winter-video, .winter-poster {
+  position: absolute; inset: 0 auto auto 66%; transform: translateX(-50%); z-index: 2;
+  width: min(110%, 178svh); height: 100%; object-fit: cover;
+  mask-image: linear-gradient(90deg, transparent, #000 18% 85%, transparent);
 }
+.winter-poster img { display: block; width: 100%; height: 100%; object-fit: cover }
+.winter-video { opacity: 0; transition: opacity .18s ease }
 .winter-video[data-ready] { opacity: 1 }
-.winter-art:is([data-shot='bodacious'], [data-shot='intrigue']) .winter-video { filter: saturate(.82) }
-.winter-set {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(168deg, transparent 61%, #ddd1e52a 69%, #76678215 77%, #15101da0),
-    linear-gradient(153deg, transparent 38%, #ebdafa17 44%, #beacca15 49%, transparent 55%),
-    radial-gradient(ellipse at var(--light-x) 40%, var(--light), var(--middle) 34%, var(--shade) 84%);
-}
-.winter-set::before, .winter-set::after { content: ''; position: absolute; pointer-events: none }
-.winter-set::before {
-  inset: -28% -30%; transform: rotate(-24deg); opacity: .46;
-  background: linear-gradient(90deg, transparent 27%, #120b1b8c 36%, transparent 46%, #ffeff92e 53%, transparent 64%, #25142c6b 76%, transparent 82%);
-  filter: blur(15px);
-}
-.winter-set::after {
-  inset: auto 12% 13%; height: 7%; border-radius: 50%; transform: rotate(-10deg);
-  background: #100917a8; filter: blur(19px);
-}
-.winter-bottle {
-  position: absolute; z-index: 1; top: 52%; left: 64%; height: 66%; width: auto;
-  transform: translate(-50%, -50%) rotate(-7deg); aspect-ratio: 252 / 642;
-  filter: drop-shadow(24px 25px 27px #190e2099);
-}
-.winter-bottle img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain }
-[data-shot='bodacious'] .winter-bottle { height: 58%; aspect-ratio: 598 / 856; top: 55%; transform: translate(-50%, -50%) rotate(5deg) }
-[data-shot='intrigue'] .winter-bottle { height: 65%; aspect-ratio: 865 / 1261; transform: translate(-50%, -50%) rotate(9deg) }
-.bottle-base { clip-path: inset(16.6% 0 0) }
-.bottle-cap { clip-path: inset(0 0 83.3%); z-index: 3; transform-origin: 50% 15% }
-[data-shot='intrigue'] .winter-bottle::after {
-  content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none;
-  mask: url('winter/intrigue.webp?v=10') center / contain no-repeat;
-  background: linear-gradient(113deg, transparent 43%, #d7bcf053 49%, #f9dcffad 51%, transparent 58%) 100% 0 / 240% 100%;
-  mix-blend-mode: screen;
-}
-.atomizer {
-  position: absolute; top: 11.6%; left: 46%; width: 8%; height: 6%; border-radius: 26% 26% 0 0;
-  background: radial-gradient(circle at 79% 27%, #443e42 0 8%, transparent 11%), linear-gradient(90deg, #71636c, #e0d9df 42%, #aca4ad 77%, #786e77);
-}
-.winter-plume {
-  position: absolute; pointer-events: none; top: 11.1%; left: 53.8%; width: 92%; height: 29%;
-  background: radial-gradient(ellipse at 32% 51%, #fff8f1d4, #f8e7ed56 43%, transparent 73%);
-  clip-path: polygon(0 49%, 76% 1%, 100% 24%, 98% 73%, 73% 100%); transform-origin: 0 50%;
-  filter: blur(2px); opacity: 0;
-}
-.winter-droplets { position: absolute; pointer-events: none; left: 53.5%; top: 12.5%; width: 65%; height: 49%; z-index: 2 }
-.winter-droplets i {
-  position: absolute; top: 0; left: 0; width: var(--size); height: var(--size); border-radius: 50%;
-  background: #fff2ef; opacity: 0; box-shadow: 0 0 5px #ffe2eb;
-}
-.winter-art[data-live] .winter-set::before { animation: winter-light 1.65s cubic-bezier(.17,.72,.26,1) both }
-.winter-art[data-live][data-shot='intrigue'] .winter-bottle::after { animation: winter-glint 1.55s .28s ease-out both }
-.winter-art[data-live] .bottle-cap { animation: winter-cap 1.65s cubic-bezier(.22,.75,.22,1) both }
-.winter-art[data-live] .winter-plume { animation: winter-plume 1.55s .78s ease-out both }
-.winter-art[data-live] .winter-droplets i { animation: winter-droplet 1.55s var(--entry) cubic-bezier(.18,.71,.22,1) both }
 .winter-shot[data-intro] .film-caption h2 { animation: winter-title .95s .12s cubic-bezier(.19,.7,.25,1) both }
 .winter-shot[data-intro] .film-info { animation: winter-copy .8s .31s cubic-bezier(.19,.7,.25,1) both }
-@keyframes winter-light { from { transform: translateX(26%) rotate(12deg) } to { transform: translateX(0) rotate(-24deg) } }
-@keyframes winter-glint {
-  0% { opacity: 0; background-position: 100% 0 }
-  29% { opacity: .8 }
-  100% { opacity: 0; background-position: 0 0 }
-}
 @keyframes winter-copy { from { opacity: 0 } to { opacity: 1 } }
 @keyframes winter-title {
   from { opacity: 0; clip-path: inset(-15% 100% -30% -3%); transform: translate(-13px, 8px) }
   to { opacity: 1; clip-path: inset(-15% -6% -30% -3%); transform: none }
-}
-@keyframes winter-cap {
-  0%, 31% { transform: none }
-  65% { transform: translate(-5%, -18%) rotate(-11deg) }
-  100% { transform: translate(-4%, -16%) rotate(-8deg) }
-}
-@keyframes winter-plume {
-  0% { opacity: 0; transform: translateY(-50%) rotate(-11deg) scale(.05,.07) }
-  27% { opacity: .85; transform: translateY(-50%) rotate(-13deg) scale(.47,.39) }
-  57% { opacity: .62; transform: translateY(-51%) rotate(-17deg) scale(.84,.72) }
-  100% { opacity: 0; transform: translateY(-67%) rotate(-21deg) scale(1.27,1.05) }
-}
-@keyframes winter-droplet {
-  0% { opacity: 0; transform: translate(0,0) scale(.25) }
-  18% { opacity: .8 }
-  100% { opacity: 0; transform: translate(var(--x),var(--y)) scale(.65) }
 }
 .home-cosmetics, .home-guide {
   padding: clamp(38px, 7vw, 112px) var(--pad); display: grid; align-items: center;
@@ -186,40 +129,66 @@
 .guide-answers summary { cursor: pointer; min-height: 47px; padding: 14px 0; color: var(--plum); font-weight: 650 }
 .guide-answers p { margin: 0 0 17px; max-width: 52ch; color: #534255 }
 .intro h2 { font-size: clamp(56px, 8vw, 119px) }
-@media (701px <= width <= 1000px) {
-  .winter-bottle { left: 71%; max-width: 46vw }
+@media (min-width: 701px) and (max-aspect-ratio: 11/10) {
+  .winter-video, .winter-poster {
+    width: 132%; height: 68%; top: 16%;
+    mask-image: linear-gradient(transparent, #000 10% 90%, transparent);
+  }
+  .film-caption h2 { font-size: 9vw }
 }
 @media (max-width: 700px) {
-  .film-header .wordmark { font-size: clamp(24px, 7vw, 31px) }
-  .film-header .bag { padding: 6px 7px; font-size: .76rem }
-  .film-header .bag span { min-width: 18px; min-height: 18px; margin-left: 1px }
-  .film-catalog { font-size: .78rem }
-  .season > h1 { top: max(82px, 12svh); font-size: 25px }
-  .film-caption { inset: max(119px, 17svh) var(--pad) 66px; width: auto; display: flex; flex-direction: column; justify-content: space-between }
-  .film-caption h2 { font-size: clamp(43px, 13vw, 75px); max-width: none; line-height: .87 }
-  .film-info p { font-size: .8rem; margin: 0 }
-  .film-info a, .film-footer a { font-size: .76rem }
-  .film-footer { min-height: 54px }
-  .film-footer-actions { gap: 0 }
-  .film-progress { font-size: .69rem; gap: 7px }
-  #season-page { min-width: 39px }
-  .winter-art { --light-x: 53% }
-  .winter-art::after { background: linear-gradient(0deg, #1b1123e8, transparent 35%, transparent 60%, #1b1123c9 94%) }
-  .winter-video { inset: 17% 0 auto; width: 100%; height: 71%; mask-image: linear-gradient(transparent, #000 14% 86%, transparent) }
-  [data-shot='bodacious'] .winter-video { mask-image: linear-gradient(transparent, #000 6% 88%, transparent) }
-  .winter-art:has(.winter-video[data-ready]) .winter-bottle { opacity: 0 }
-  .winter-bottle { left: 52%; top: 52%; height: 44%; max-width: 70vw }
-  .winter-art:has(.winter-video) .winter-bottle { transition: opacity .32s ease }
-  [data-shot='bodacious'] .winter-bottle { left: 51%; top: 54%; height: 36% }
-  [data-shot='intrigue'] .winter-bottle { height: 42% }
+  .film-header .wordmark { font-size: clamp(21px, 6vw, 31px) }
+  .film-header .bag, .film-catalog, .film-footer a { font-size: .79rem }
+  .film-header .bag span { min-width: 19px; min-height: 19px; margin: 0 }
+  .film-header-actions { gap: 16px }
+  .film-catalog::before { display: none }
+  .season > h1 { top: max(76px, 11svh); font-size: 20px; gap: 10px }
+  .film-caption { inset: max(105px, 15svh) var(--pad) 62px }
+  .film-caption h2 { font-size: clamp(43px, 14.5vw, 78px); max-width: none; line-height: .96 }
+  .film-brand { font-size: .73rem; margin-top: 10px }
+  .film-info { width: 100%; gap: 13px 15px; margin-bottom: 1.2svh }
+  .film-info p { font-size: clamp(20px, 5.85vw, 27px) }
+  .film-info a { min-height: 45px; font-size: .8rem; padding-inline: 18px }
+  .film-price { font-size: .83rem }
+  .film-footer { min-height: 55px }
+  .film-footer-actions { gap: 1px }
+  .film-progress { font-size: .72rem; gap: 7px }
+  #season-page { min-width: 42px }
+  #season-help { font-size: 0 }
+  #season-help span { font-size: 1.25rem }
+  .winter-art::after { background: linear-gradient(0deg,#1b1123e8,transparent 30%,transparent 68%,#1b1123c9 96%) }
+  .winter-video, .winter-poster {
+    inset: 52% 0 auto; transform: translateY(-50%); width: 100%; height: 60%;
+    mask-image: linear-gradient(transparent, #000 13% 87%, transparent);
+  }
+  [data-shot='bodacious'] :is(.winter-video,.winter-poster) { height: min(59%, 118vw); mask-image: linear-gradient(transparent, #000 8% 89%, transparent) }
   .home-cosmetics, .home-guide { grid-template-columns: minmax(0,1fr); gap: 20px }
   .cosmetics-copy { grid-row: 1 }
 }
+@media (max-width: 700px) and (max-height: 720px) {
+  .film-header { min-height: 58px; padding-block: 6px }
+  .season > h1 { top: 60px; font-size: 17px }
+  .film-caption { top: 87px; bottom: 52px }
+  .film-caption h2 { font-size: min(13.5vw, 7.5svh) }
+  .film-brand { margin-top: 5px }
+  .film-info { gap: 9px 14px }
+  .winter-video, .winter-poster, [data-shot='bodacious'] :is(.winter-video,.winter-poster) { height: 55%; top: 51% }
+}
+@media (min-width: 701px) and (max-height: 600px) {
+  .season > h1 { top: 78px }
+  .film-caption { top: 115px; bottom: 62px }
+  .film-caption h2 { font-size: min(9vw, 13svh) }
+  .film-info { gap: 12px 20px; margin-bottom: 12px }
+  .film-footer { min-height: 60px }
+}
+@media (min-width: 501px) and (max-width: 700px) {
+  .winter-video, .winter-poster, [data-shot='bodacious'] :is(.winter-video,.winter-poster) {
+    width: min(100%, 62svh); left: 50%; transform: translate(-50%,-50%);
+    mask-image: radial-gradient(ellipse 52% 56%, #000 74%, transparent 98%);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .season-art::after { display: none }
-  .winter-video, .winter-art:has(.winter-video) .winter-bottle { transition: none }
-  .winter-art[data-live] :is(.bottle-cap, .winter-plume, .winter-droplets i),
-  .winter-art[data-live] .winter-set::before,
-  .winter-art[data-live][data-shot='intrigue'] .winter-bottle::after,
+  .winter-video { transition: none }
   .winter-shot[data-intro] :is(.film-caption h2, .film-info) { animation: none }
 }

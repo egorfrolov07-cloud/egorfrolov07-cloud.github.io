@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 46" fill="#000">
+  <defs>
+    <path id="flower" d="M0 -1C-11 -9 -6 -15 -1 -12C5 -16 8 -8 0 -1M1 0C9 -10 15 -7 12 -1C16 6 8 8 1 0M0 1C11 9 6 15 1 12C-5 16 -8 8 0 1M-1 0C-9 10 -15 7 -12 1C-16 -6 -8 -8 -1 0"/>
+  </defs>
+  <use href="#flower" transform="translate(24 11) rotate(-17) scale(.8)"/>
+  <use href="#flower" transform="translate(13 27) rotate(25) scale(.94)"/>
+  <use href="#flower" transform="translate(33 27) rotate(-10) scale(.6)"/>
+  <path d="M10 45Q17 36 23 32Q18 38 10 45M18 42Q22 32 38 36Q31 44 18 42M8 16Q1 14 4 5Q12 10 8 16"/>
+</svg>

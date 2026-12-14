@@ -27,6 +27,10 @@ header {
 }
 #top, #catalog, #shop { scroll-margin-block-start: var(--bar) }
 .wordmark { display: inline-flex; align-items: center; min-height: 44px; font: 600 32px/1 var(--display); letter-spacing: .12em }
+.wordmark::before {
+  content: ''; width: 1em; height: 1.15em; margin-right: .26em;
+  mask: url('lilac.svg') center / contain no-repeat; background: currentColor;
+}
 nav { display: flex; gap: 28px }
 nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 650 }
 nav a:hover { color: var(--plum); text-decoration: underline; text-underline-offset: .3em }
@@ -42,15 +46,15 @@ nav a:hover { color: var(--plum); text-decoration: underline; text-underline-off
   display: inline-grid; place-items: center; min-width: 22px; min-height: 22px; margin-left: 4px; padding: 0 5px;
   background: var(--tint); color: var(--plum); border-radius: 50%; font-size: .73rem; font-variant-numeric: tabular-nums;
 }
-.hero { background: var(--paper); border-bottom: 1px solid var(--line) }
-.hero.is-pinned::after { content: ""; display: block; height: clamp(190px, 32svh, 340px) }
+.hero { background: var(--lilac) }
+.hero.has-bloom::after { content: ""; display: block; height: clamp(190px, 32svh, 340px) }
 .hero-scene {
   min-height: calc(100svh - var(--bar)); position: relative; display: grid;
   grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); align-items: center;
-  gap: clamp(24px, 4vw, 68px); padding: clamp(32px, 5vh, 68px) var(--pad) 75px;
-  background: var(--paper);
+  gap: clamp(24px, 4vw, 68px); padding: clamp(32px, 5svh, 68px) var(--pad) 75px;
+  background: var(--lilac);
 }
-.hero.is-pinned .hero-scene { position: sticky; top: var(--bar) }
+.hero.has-bloom .hero-scene { position: sticky; top: var(--bar) }
 .intro { align-self: center }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0 }
 h1 { font-size: clamp(55px, 7.3vw, 118px); letter-spacing: -.062em; line-height: .84 }
@@ -60,7 +64,7 @@ h1 { font-size: clamp(55px, 7.3vw, 118px); letter-spacing: -.062em; line-height:
   background: var(--plum); color: white; border: 1px solid var(--plum); padding: 10px 20px; border-radius: 2px;
   font-weight: 650;
 }
-.hero-cta { min-height: 50px; min-width: 196px; justify-content: space-between; padding-inline: 18px 22px }
+.hero-cta { min-height: 50px; min-width: 196px; justify-content: space-between; padding-inline: 18px 22px; border-radius: 40px }
 .cta-arrow { display: block; width: 8px; height: 8px; border-top: 1px solid; border-right: 1px solid; transform: rotate(45deg) }
 @media (hover: hover) {
   :is(.bag, .close, .line button):hover { background-color: var(--tint); border-color: var(--plum) }
@@ -76,9 +80,16 @@ h1 { font-size: clamp(55px, 7.3vw, 118px); letter-spacing: -.062em; line-height:
   width: min(100%, 630px, 69svh); aspect-ratio: 1.06; justify-self: end;
   background: var(--lilac);
 }
-.monogram { display: block; width: 65%; max-height: 100%; overflow: hidden }
-.monogram-cover, .bloom-track, .bloom-hint { display: none }
-.has-bloom .monogram-cover { display: block }
+.monogram { position: relative; width: 65%; aspect-ratio: 627 / 660; overflow: hidden }
+.monogram img { display: block; width: 100%; height: 100% }
+.monogram-reveal { position: absolute; inset: 0; overflow: hidden }
+.has-bloom .monogram-reveal {
+  transform: translateY(calc((var(--bloom, 0) - 1) * 100%));
+  mask-image: linear-gradient(#000 calc(100% - 9px), transparent);
+}
+.has-bloom .monogram-reveal img { transform: translateY(calc((1 - var(--bloom, 0)) * 100%)) }
+.has-bloom.is-near .monogram-reveal, .has-bloom.is-near .monogram-reveal img { will-change: transform }
+.bloom-track, .bloom-hint { display: none }
 .has-bloom .bloom-track {
   display: block; position: absolute; inset: auto 40% 7%; height: 1px; overflow: hidden;
   background: #b6a3b4;
@@ -186,12 +197,11 @@ dialog h2 { font-size: 2rem }
   header { gap: 8px }
   nav { display: none }
   .wordmark { font-size: 28px }
-  .hero-scene { grid-template-columns: 1fr; align-content: start; gap: 23px; padding-top: 36px; padding-bottom: 68px }
-  .intro h1 { font-size: clamp(50px, 14vw, 78px) }
-  .intro .sub { margin: 17px 0 15px; font-size: .92rem }
+  .hero-scene { grid-template-columns: 1fr; align-content: center; gap: 12px; padding-top: 12px; padding-bottom: 68px; text-align: center }
+  .intro .sub { margin: 14px auto 23px; font-size: .92rem; max-width: 26ch; text-wrap: balance }
   .hero-cta { min-height: 46px; padding-inline: 17px; font-size: .9rem }
-  .monogram-stage { width: min(100%, 365px, 47svh); justify-self: start }
-  .has-bloom .bloom-hint { bottom: 18px }
+  .monogram-stage { width: min(100%, 365px); grid-row: 1; justify-self: center }
+  .has-bloom .bloom-hint { bottom: 18px; justify-content: center }
   #catalog .section-head, footer { align-items: flex-start; flex-direction: column }
   .search, .search input { width: 100% }
   .filters { gap: 4px 10px; justify-content: space-between }

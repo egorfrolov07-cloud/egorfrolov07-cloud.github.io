@@ -1,8 +1,7 @@
 {
   const hero = document.querySelector('#bloom');
   const scene = hero.querySelector('.hero-scene');
-  const header = document.querySelector('header');
-  const reveal = hero.querySelector('#flower-reveal');
+  const stage = hero.querySelector('.monogram-stage');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
   let start = 0;
@@ -11,36 +10,42 @@
 
   function draw() {
     frame = 0;
-    if (motion.matches) return;
-    const passed = window.scrollY - start;
-    const progress = Math.round(Math.max(0, Math.min(1, passed / distance)) * 1000) / 1000;
+    const progress = Math.max(0, Math.min(1, (window.scrollY - start) / distance));
     if (progress === lastProgress) return;
     lastProgress = progress;
-    const edge = 224 + progress * 562;
-    reveal.setAttribute('y1', edge);
-    reveal.setAttribute('y2', edge + 20);
-    hero.style.setProperty('--bloom', progress);
+    stage.style.setProperty('--bloom', progress);
   }
 
   function requestDraw() {
-    if (!frame) frame = requestAnimationFrame(draw);
+    if (!frame && !motion.matches) frame = requestAnimationFrame(draw);
+  }
+
+  function measure() {
+    const bounds = hero.getBoundingClientRect();
+    start = window.scrollY + bounds.top;
+    distance = Math.max(1, bounds.height - scene.getBoundingClientRect().height);
+    requestDraw();
   }
 
   function configure() {
     hero.classList.toggle('has-bloom', !motion.matches);
-    const headerHeight = getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
-    const fits = scene.offsetHeight <= Math.max(0, window.innerHeight - headerHeight) + 2;
-    const pinned = !motion.matches && fits;
-    hero.classList.toggle('is-pinned', pinned);
-    start = window.scrollY + hero.getBoundingClientRect().top - headerHeight;
-    distance = pinned ? Math.max(1, hero.offsetHeight - scene.offsetHeight) : 220;
-    requestDraw();
+    measure();
   }
 
-  window.addEventListener('scroll', requestDraw, { passive: true });
-  window.addEventListener('resize', configure);
-  window.addEventListener('pageshow', configure);
+  // Закрепление и размеры задаёт CSS. При прокрутке меняется только трансформация слоёв.
+  const geometry = new ResizeObserver(measure);
+  geometry.observe(hero);
+  geometry.observe(hero.closest('main'));
+  new IntersectionObserver(([entry]) => {
+    hero.classList.toggle('is-near', entry.isIntersecting);
+    if (entry.isIntersecting) {
+      window.addEventListener('scroll', requestDraw, { passive: true });
+      requestDraw();
+    } else {
+      window.removeEventListener('scroll', requestDraw);
+    }
+  }, { rootMargin: '220px 0px' }).observe(hero);
+  window.addEventListener('pageshow', measure);
   motion.addEventListener('change', configure);
-  document.fonts.ready.then(configure);
   configure();
 }

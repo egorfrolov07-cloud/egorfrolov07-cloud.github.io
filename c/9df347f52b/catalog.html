@@ -8,29 +8,66 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Каталог — Сирень</title>
   <link rel="icon" href="lilac.svg">
-  <link rel="stylesheet" href="fonts/fonts.css?v=11">
-  <link rel="stylesheet" href="store.css?v=11">
-  <script defer src="catalog.js?v=11"></script>
-  <script defer src="store.js?v=11"></script>
+  <link rel="stylesheet" href="fonts/fonts.css?v=12">
+  <link rel="stylesheet" href="store.css?v=12">
+  <link rel="stylesheet" href="collection.css?v=12">
+  <script defer src="catalog.js?v=12"></script>
+  <script defer src="aromas.js?v=12"></script>
+  <script defer src="store.js?v=12"></script>
+  <script defer src="collection.js?v=12"></script>
 </head>
 <body>
-  <header>
-    <a class="wordmark" href="./?v=11" aria-label="Сирень — на главную">СИРЕНЬ</a>
-    <nav aria-label="Главное меню"><a href="catalog.html?v=11" aria-current="page">Каталог</a><a href="./?v=11#shop">Самовывоз</a></nav>
-    <button id="bag" class="bag" type="button">Корзина <span id="quantity">0</span></button>
+  <header class="boutique">
+    <a class="wordmark" href="./?v=12" aria-label="Сирень — на главную">СИРЕНЬ</a>
+    <nav aria-label="Главное меню"><a href="catalog.html?v=12">Каталог</a><a href="./?v=12#guide">О распиве</a><a href="./?v=12#shop">Самовывоз</a></nav>
+    <div class="tools">
+      <a id="saved" href="catalog.html?v=12&amp;saved=1" aria-label="Избранное"><svg aria-hidden="true"><use href="icons.svg#heart"/></svg><span></span></a>
+      <button id="bag" class="bag" type="button" aria-label="Корзина"><svg aria-hidden="true"><use href="icons.svg#bag"/></svg><span id="quantity">0</span></button>
+    </div>
   </header>
   <main id="catalog" aria-labelledby="catalog-title">
     <div class="section-head">
       <h1 class="catalog-title" id="catalog-title">Каталог</h1>
-      <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="query" type="search" aria-label="Поиск по названию или бренду" placeholder="Название или бренд"></label>
+      <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="query" type="search" aria-label="Поиск по названию, бренду или ноте" placeholder="Название, бренд или нота"></label>
     </div>
     <div id="filters" class="filters" aria-label="Разделы каталога">
       <button type="button" aria-pressed="true">Все</button><button type="button" aria-pressed="false">Парфюмерия</button><button type="button" aria-pressed="false">Косметика</button><button type="button" aria-pressed="false">Диффузоры</button>
     </div>
-    <p class="empty" id="status" role="status">Готовим каталог магазина.</p>
+    <div id="scents" role="group" aria-label="Подбор по нотам"></div>
+    <div class="toolbar">
+      <button id="open-filters" aria-haspopup="dialog"><svg aria-hidden="true"><use href="icons.svg#filter"/></svg>Фильтры</button>
+      <span id="count" role="status"></span>
+      <label class="sort"><svg aria-hidden="true"><use href="icons.svg#sort"/></svg>
+        <select id="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select>
+      </label>
+      <button id="layout" aria-label="Крупные карточки" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#grid"/></svg></button>
+    </div>
+    <div id="refinements"></div>
+    <p class="empty" id="status">Готовим каталог магазина.</p>
     <div id="products" class="grid"></div>
+    <section id="recent" hidden><h2>Вы смотрели</h2><div class="grid"></div></section>
+    <dialog id="refine" aria-labelledby="filter-title">
+      <form method="dialog"><div class="section-head"><h2 id="filter-title">Фильтры</h2><button class="close" aria-label="Закрыть фильтры">×</button></div></form>
+      <form id="options">
+        <fieldset><legend>Бренд</legend><div id="brands"></div></fieldset>
+        <fieldset><legend>Цена за 5 мл, ₽</legend>
+          <div class="range"><label>От <input name="min" type="number" min="0" inputmode="numeric"></label><label>До <input name="max" type="number" min="0" inputmode="numeric"></label></div>
+        </fieldset>
+        <fieldset><legend>Ноты</legend><p>Достаточно одной из выбранных нот</p><div id="notes"></div></fieldset>
+        <div class="sheet-actions"><button type="reset">Сбросить</button><button class="cta" id="apply">Показать</button></div>
+      </form>
+    </dialog>
+    <dialog id="comparison" aria-labelledby="compare-title">
+      <form method="dialog"><div class="section-head"><h2 id="compare-title">Сравнение</h2><button class="close" aria-label="Закрыть сравнение">×</button></div></form>
+      <div id="compare-body"></div>
+    </dialog>
   </main>
-  <footer><a class="back-link" href="./?v=11">На главную</a><a class="back-link" href="./?v=11#shop">Самовывоз</a></footer>
+  <footer><a class="back-link" href="./?v=12">На главную</a><a class="back-link" href="./?v=12#shop">Самовывоз</a></footer>
+  <p id="notice" role="status"></p>
+  <dialog id="preview" aria-labelledby="quick-title">
+    <form method="dialog"><button class="close" aria-label="Закрыть просмотр">×</button></form>
+    <div id="quick-body"></div>
+  </dialog>
   <dialog id="cart" aria-labelledby="cart-title"><div class="section-head"><h2 id="cart-title">Корзина</h2><form method="dialog"><button class="close" aria-label="Закрыть корзину">×</button></form></div>
     <div id="lines"></div><p id="total"></p><small>Предпросмотр. Отправка заявок появится после подключения магазина.</small>
   </dialog>

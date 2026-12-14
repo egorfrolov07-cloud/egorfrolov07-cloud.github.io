@@ -1,0 +1,203 @@
+[hidden] { display: none !important }
+:root { --pad: clamp(18px, 5vw, 110px); --paper: #f8f5f8 }
+body:has(dialog[open]) { overflow: hidden }
+svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round }
+button, .tools a { background: none; padding: 0; border: 0 }
+.tools, .tools a, .tools .bag, .toolbar, .toolbar button, .sort, .detail-tools, .purchase, .card-bottom, .sheet-actions { display: flex; align-items: center }
+.tools { gap: 12px }
+.tools a, .tools .bag { gap: 5px; font-size: .85rem; min-width: 44px; min-height: 44px; border: none; justify-content: center }
+.tools .bag span { margin: 0; padding: 0; background: none; color: inherit; min-width: 10px; font-size: inherit }
+.tools .bag:hover { background: transparent }
+.tools [aria-current] svg, .heart[aria-pressed=true] svg { fill: var(--plum) }
+.boutique { background: #fcf9fc; z-index: 4 }
+.boutique nav { position: absolute; left: 50%; transform: translateX(-50%) }
+.boutique nav a { font-weight: 500 }
+#catalog { padding-top: clamp(24px, 2.8vw, 50px) }
+.catalog-title { font-style: italic; font-size: clamp(56px, 6vw, 98px); letter-spacing: -.05em; font-weight: 500 }
+.search input { width: min(320px, 40vw); font-size: 1rem }
+.filters { margin: 16px 0 0; column-gap: clamp(12px, 2.5vw, 50px); border-bottom: none }
+.filters button { font-weight: 500 }
+.filters [aria-pressed=true] { font-weight: 650 }
+#scents {
+  display: flex; align-items: start; justify-content: space-between; overflow-x: auto;
+  padding: 12px 6px 21px; gap: clamp(14px, 2vw, 52px); scrollbar-width: thin; scrollbar-color: #cab7cd transparent;
+}
+#scents button { display: grid; justify-items: center; gap: 8px; flex-shrink: 0; font-size: .86rem; font-weight: 550; color: var(--plum) }
+.ingredient {
+  display: inline-block; flex: none; width: clamp(70px, 7.6vw, 124px); aspect-ratio: 1; border-radius: 50%;
+  background: url(ingredients.webp) no-repeat; background-size: 301% 301%;
+}
+#scents [aria-pressed=true] .ingredient { outline: 1.5px solid var(--plum); outline-offset: 4px }
+#scents [aria-pressed=true] { font-weight: 750 }
+.toolbar { gap: clamp(12px, 2.4vw, 36px); border-top: 1px solid var(--line); padding-block: 10px; font-size: .9rem }
+.toolbar button { gap: 9px; min-height: 44px; font-weight: 600 }
+.toolbar svg { width: 19px }
+#count { color: #655366; font-variant-numeric: tabular-nums }
+.sort { position: relative; margin-left: auto; gap: 6px }
+.sort select { cursor: pointer; min-height: 44px; font: inherit; border: none; background: none; color: var(--ink); field-sizing: content }
+#layout { width: 44px; justify-content: center; margin-right: -10px }
+#layout[aria-pressed=true] svg { fill: var(--plum) }
+#refinements { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
+#refinements:not(:empty) { padding-bottom: 15px }
+#refinements button { padding: 8px 14px; background: #eadeeb; border-radius: 26px; font-size: .84rem; min-height: 40px }
+#refinements .clear { background: none; text-decoration: underline; text-underline-offset: .25em }
+#refinements .compare { background: var(--plum); color: white; margin-left: auto }
+.grid { display: grid; gap: clamp(12px, 1.6vw, 30px); grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.grid.large { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.card {
+  position: relative; display: flex; flex-direction: column; min-width: 0; background: white;
+  padding: clamp(10px, 1.5vw, 26px); scroll-margin-top: calc(var(--bar) + 10px);
+}
+.card-link { display: block; flex: 1; text-align: center }
+.card .card-photo { margin: 0 auto 10px; max-width: 380px }
+.card .card-photo img { padding: 10% }
+.card-brand, .aroma-brand, .quick-info small { display: block; color: #6a546b; font-size: .8rem; letter-spacing: .025em }
+.card h3 { font: 600 clamp(24px, 2vw, 36px)/1.07 var(--display); letter-spacing: -.035em; margin: 4px 0 8px; overflow-wrap: anywhere }
+.card-notes { margin: 0 0 20px; font-size: .8rem; line-height: 1.5; color: #6a5a68; text-wrap: balance }
+.card-bottom { justify-content: space-between; gap: 6px; border-top: 1px solid #eee6ee; padding-top: 12px }
+.card-price { margin: 0; white-space: nowrap; font-size: 1rem }
+.card-price span { font-size: .81rem; color: #655366 }
+.cta { border-radius: 50px; font-size: .9rem }
+.card .cta, .icon, .close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; flex: none; border: none; border-radius: 50% }
+.card .cta { background: var(--plum); color: white }
+.card .cta svg:last-child, .card .added svg:first-child { display: none }
+.card .added svg:last-child { display: block }
+.card .icon, #quick-body .icon { position: absolute; top: 7px; color: var(--plum); background: #fffd }
+.card .heart { right: 7px }
+.card .eye, #quick-body .icon { left: 7px }
+#notice {
+  position: fixed; bottom: max(86px, 12svh); left: 50%; transform: translateX(-50%); padding: 12px 22px;
+  max-width: 90vw; width: max-content; z-index: 6; background: #351f38; color: #fff; margin: 0;
+  pointer-events: none; border-radius: 25px; font-size: .88rem; text-align: center;
+}
+#notice:empty, body:has(dialog[open]) #notice { display: none }
+#recent, #related { margin-top: clamp(44px, 6vw, 102px) }
+#recent h2, #related h2, .aroma-notes h2 { font: italic 550 clamp(35px, 3.65vw, 58px)/1.08 var(--display); margin-bottom: 22px }
+dialog { border: none; padding: clamp(18px, 3vw, 40px); max-height: 92dvh; overscroll-behavior: contain }
+.close { font-size: 1.75rem; font-weight: 400 }
+#refine { width: min(470px, 100%); height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding-block: 0 }
+#refine .section-head, .sheet-actions { position: sticky; z-index: 1; padding-block: 16px; background: var(--paper); justify-content: space-between }
+#refine .section-head { top: 0; border-bottom: 1px solid var(--line) }
+.sheet-actions { bottom: 0; padding-bottom: max(18px,env(safe-area-inset-bottom)); border-top: 1px solid var(--line) }
+.sheet-actions button { min-height: 46px }
+fieldset { border: 0; padding: 0; margin: 22px 0 }
+legend { font-size: 1rem; font-weight: 700; padding: 0; margin-bottom: 4px }
+fieldset p { margin: 0 0 8px; font-size: .82rem; color: #665266 }
+fieldset label { display: flex; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; font-size: .9rem }
+input[type=checkbox] { width: 18px; height: 18px; margin: 0; accent-color: var(--plum); flex: none }
+.range, #notes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 13px }
+.range input { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--line); font-size: 1rem }
+#preview { width: min(880px, 94vw); padding: 0 }
+#preview .close { position: absolute; top: 6px; right: 6px; z-index: 1 }
+#quick-body { display: grid; grid-template-columns: 42% 1fr; align-items: center; background: white }
+.quick-info { padding: 55px 30px 35px }
+.quick-info h2 { margin: 6px 0; font: italic 550 3rem/1 var(--display) }
+.more { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px }
+.purchase { gap: 12px; margin-top: 18px; flex-wrap: wrap; justify-content: space-between }
+#comparison { width: fit-content; max-width: 96vw; min-width: min(680px, 96vw) }
+#compare-body { overflow: auto; max-height: 70dvh }
+table { border-collapse: separate; border-spacing: 0; font-size: .85rem }
+td, th { min-width: clamp(145px, 20vw, 225px); padding: 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line) }
+th { min-width: 102px; position: sticky; left: 0; background: var(--paper) }
+tr:first-child td { font-weight: bold }
+td .card-photo { width: 106px }
+.aroma-heading { position: relative }
+.detail-tools { position: absolute; top: -12px; right: 0 }
+.aroma-brand { margin: 0 95px 15px 0 }
+.aroma-photo { align-self: stretch; display: grid; align-items: center }
+.aroma-photo .card-photo { width: 100% }
+#signature { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 18px }
+.scent-link { color: var(--plum); text-underline-offset: 4px }
+.scent-link:hover { text-decoration: underline }
+.scent-link .ingredient { width: 30px; vertical-align: middle; margin-right: 7px }
+#signature .scent-link { display: inline-flex; align-items: center; font-size: .88rem; min-height: 44px; text-decoration: underline; text-decoration-color: #b7a3b8 }
+.note-list dd { line-height: 2.4 }
+.note-list dt { font: 600 1.5rem/1.1 var(--display); margin-bottom: 12px }
+#buy-bar { display: none }
+@media (hover: hover) {
+  .card:has(.card-link:hover) { box-shadow: 0 14px 36px #45204310 }
+  .card-link:hover img { transform: translateY(-4px) scale(1.045) }
+  .card .cta:hover { background: #725078 }
+  .icon:hover, .card .icon:hover { background: #f1e7f2 }
+  #scents button:hover .ingredient { transform: scale(1.06) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card, .ingredient, .icon { transition: transform .36s ease, box-shadow .3s ease, background-color .25s ease }
+  .heart[aria-pressed=true] svg { animation: beat .36s ease }
+  @keyframes beat { 45% { transform: scale(1.2) } }
+  dialog[open], #notice:not(:empty) { animation: arrive .23s ease-out }
+  @keyframes arrive { from { opacity: 0; translate: 0 12px } }
+}
+@media (max-width: 1030px) {
+  .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .grid.large { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .boutique nav { position: static; transform: none; gap: 16px }
+}
+@media (max-width: 760px) {
+  .boutique nav { display: none }
+  #catalog > .section-head { align-items: stretch; gap: 12px }
+  .search { flex: 1 }
+  .search input { width: 100% }
+  .filters { margin-top: 6px; gap: 4px 8px }
+  #scents { margin-inline: calc(-1 * var(--pad)); padding: 14px var(--pad); gap: 17px; scrollbar-width: none }
+  #scents button { font-size: .79rem }
+  .ingredient { width: 67px }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
+  .grid.large { grid-template-columns: 1fr }
+  .card h3 { font-size: 1.34rem }
+  .card-brand { font-size: .75rem; line-height: 1.25; letter-spacing: 0 }
+  .card-notes { font-size: .75rem; line-height: 1.4; margin-bottom: 12px }
+  .card-bottom { padding-top: 6px }
+  .card-price { font-size: .9rem }
+  .card-price span { font-size: .75rem }
+  .card .icon { top: 1px }
+  .card .heart { right: 0 }
+  .card .eye { left: 0 }
+  .card .card-photo { margin: 18px auto 4px }
+  .card .cta { width: 36px; height: 36px; min-height: 36px; margin-block: 4px; position: relative }
+  .card .cta::before { content: ''; position: absolute; inset: -4px }
+  .toolbar { padding: 4px 0; gap: 10px; font-size: .8rem }
+  .sort { width: 44px; height: 44px; justify-content: center }
+  .sort select { position: absolute; inset: 0; width: 100%; opacity: 0 }
+  .sort:focus-within { outline: 2px solid var(--plum) }
+  .sort:has(option:not(:first-child):checked) { background: var(--tint); border-radius: 50% }
+  #layout { margin-left: -8px }
+  #refine { height: auto; max-height: 89dvh; width: 100%; max-width: 100%; margin-top: auto; border-radius: 22px 22px 0 0 }
+  #quick-body { grid-template-columns: 1fr }
+  #quick-body .card-photo { width: min(60vw, 260px); margin: 12px auto 0 }
+  #comparison { padding: 12px }
+  #compare-body table { font-size: .79rem }
+  #compare-body td, #compare-body th { padding: 9px 5px; overflow-wrap: anywhere }
+  #compare-body th { min-width: 67px; max-width: 67px }
+  #compare-body td { min-width: calc(48vw - 46px); max-width: calc(48vw - 46px) }
+  #compare-body .card-photo { width: 90%; margin-inline: auto }
+  #compare-body .cta { padding: 6px 9px; font-size: .77rem }
+  .quick-info { padding: 12px 20px 24px }
+  .quick-info h2 { font-size: 2.4rem }
+  .quick-info p { font-size: .91rem; margin-bottom: 0 }
+  .purchase { margin-top: 10px }
+  .purchase .cta { font-size: .8rem; padding-inline: 14px }
+  #signature { margin-top: 8px; gap: 0 12px }
+  #signature .scent-link { font-size: .8rem }
+  .aroma-brand { margin-bottom: 12px }
+  .aroma-page { padding-bottom: 108px }
+  #buy-bar {
+    display: block; position: fixed; inset: auto 0 0; z-index: 3; background: white;
+    padding: 10px var(--pad) max(10px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line);
+  }
+  #buy-bar .purchase { margin: 0 }
+}
+@media (max-width: 374px) {
+  :root { --pad: 12px }
+  .filters { column-gap: 2px }
+  .grid { gap: 8px }
+  .card { padding-inline: 7px }
+  .card-bottom .card-price span { display: block }
+  .card h3 { font-size: 1.2rem }
+  .purchase .cta { font-size: .76rem; padding-inline: 10px }
+  .toolbar { gap: 5px }
+  #notes { grid-template-columns: 1fr }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-link:hover img, #scents button:hover .ingredient { transform: none }
+}

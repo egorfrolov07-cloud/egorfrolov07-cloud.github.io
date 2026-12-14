@@ -69,9 +69,7 @@ h1 { font-size: clamp(55px, 7.3vw, 118px); letter-spacing: -.062em; line-height:
 @media (hover: hover) {
   :is(.bag, .close, .line button):hover { background-color: var(--tint); border-color: var(--plum) }
   .cta:hover { background-color: #583b5a; border-color: #583b5a }
-  .card .cta:hover { background-color: var(--tint); border-color: var(--plum) }
-  .card:has(.card-link:hover) { border-color: #c3adc3 }
-  .card-link:hover img { transform: scale(1.025) }
+
 }
 :is(.bag, .close, .line button, .card .cta):active { background-color: var(--lilac) }
 .hero-cta:active, .aroma-purchase .cta:active { background-color: var(--ink); border-color: var(--ink) }
@@ -118,34 +116,14 @@ h2, .catalog-title { font-size: clamp(40px, 4.7vw, 74px); line-height: 1.04; let
 .filters button:hover { color: var(--plum); border-bottom-color: #b59ab5 }
 .filters [aria-pressed=true] { color: var(--plum); border-bottom-color: var(--plum); font-weight: 750 }
 .empty { padding: 24px 0; color: #615660; border-top: 1px solid var(--line) }
-.grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(200px,100%),1fr)); gap: 24px }
-.card {
-  display: flex; flex-direction: column; min-width: 0;
-  padding: clamp(10px, 1.15vw, 18px); border: 1px solid #e4d9e3; border-radius: 2px; background: #fff;
-  scroll-margin-block-start: 94px;
-  transition: border-color .18s ease;
-}
-.card-link { display: block }
-.card-link:hover h3, .card-link:focus-visible h3 { color: var(--plum); text-decoration: underline; text-underline-offset: .15em }
 .card-photo { aspect-ratio: 1; min-height: 0; margin-bottom: 14px; background: #fff; overflow: hidden }
 .card-photo img { display: block; width: 100%; height: 100%; padding: 6%; object-fit: contain; transition: transform .22s ease }
 /* Осветляем серый фон исходного кадра до белого только у нужных фотографий. */
 .card-photo [data-tone="gray"] { filter: brightness(1.06) }
 .card-photo [data-tone="warm"] { filter: brightness(1.12) }
 /* У этих исходников заметна линия вдоль правой кромки, за пределами флакона. */
-.card-photo img:is([src$="/hfc-musk-flower.webp"], [src$="/hfc-wear-love.webp"], [src$="/hfc-sweet-spoiled.webp"]) {
+.card-photo img:is([src*="/hfc-musk-flower.webp"], [src*="/hfc-wear-love.webp"], [src*="/hfc-sweet-spoiled.webp"]) {
   clip-path: inset(0 25% 0 0);
-}
-.card .card-brand { font-size: .75rem; line-height: 1.3; margin-bottom: 4px }
-.card h3 {
-  min-height: 2.24em; font-size: clamp(1.23rem, 2.3vw, 1.93rem);
-  line-height: 1.12; overflow-wrap: anywhere; margin-bottom: 10px;
-}
-.card-price { margin: auto 0 10px; white-space: nowrap }
-.card-price span { color: #615660; font-size: .81rem }
-.card .cta {
-  justify-content: center; min-height: 44px; padding: 8px 12px;
-  color: var(--plum); background: #fff; border-color: #a48da2; font-size: .85rem;
 }
 footer { background: var(--tint); border-top: 1px solid var(--line) }
 footer h2 { font-size: clamp(29px,3vw,52px) }
@@ -166,10 +144,10 @@ dialog h2 { font-size: 2rem }
   grid-template-rows: auto 1fr; column-gap: clamp(32px, 6vw, 92px); row-gap: 22px;
 }
 .aroma-heading { grid-area: heading }
-.aroma-heading h1, .aroma-missing { font-size: clamp(43px, 5.8vw, 88px); line-height: .93; overflow-wrap: anywhere }
+.aroma-heading h1, .aroma-missing { font-size: clamp(43px, 5.8vw, 88px); line-height: .98; font-style: italic; overflow-wrap: anywhere }
 .aroma-brand { margin: 0 0 9px; color: var(--plum); font-size: .85rem }
 .aroma-photo {
-  grid-area: photo; align-self: start; border: 1px solid #e6dfe4; border-radius: 2px; background: #fff;
+  grid-area: photo; align-self: start; background: #fff;
 }
 .aroma-photo .card-photo { margin: 0 auto; max-width: 510px }
 .aroma-info { grid-area: info }
@@ -202,16 +180,14 @@ dialog h2 { font-size: 2rem }
   .hero-cta { min-height: 46px; padding-inline: 17px; font-size: .9rem }
   .monogram-stage { width: min(100%, 365px); grid-row: 1; justify-self: center }
   .has-bloom .bloom-hint { bottom: 18px; justify-content: center }
-  #catalog .section-head, footer { align-items: flex-start; flex-direction: column }
+  #catalog > .section-head, footer { align-items: flex-start; flex-direction: column }
   .search, .search input { width: 100% }
   .filters { gap: 4px 10px; justify-content: space-between }
   .filters button { font-size: .77rem }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
-  .card .cta { padding-inline: 8px }
   .aroma-page { padding-top: 14px }
   .back-link { margin-bottom: 10px }
   .aroma-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "photo" "info"; gap: 16px }
-  .aroma-photo .card-photo { max-width: min(76vw, 320px) }
+  .aroma-photo .card-photo { max-width: min(70vw, 310px) }
   .aroma-purchase { gap: 10px 16px }
   .aroma-purchase .cta { padding-inline: 12px; font-size: .9rem }
   .note-list { grid-template-columns: 1fr; gap: 10px }

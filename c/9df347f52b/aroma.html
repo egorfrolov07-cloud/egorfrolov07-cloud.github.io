@@ -8,25 +8,32 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Аромат — Сирень</title>
   <link rel="icon" href="lilac.svg">
-  <link rel="stylesheet" href="fonts/fonts.css?v=11">
-  <link rel="stylesheet" href="store.css?v=11">
-  <script defer src="catalog.js?v=11"></script>
-  <script defer src="aromas.js?v=11"></script>
-  <script defer src="store.js?v=11"></script>
+  <link rel="stylesheet" href="fonts/fonts.css?v=12">
+  <link rel="stylesheet" href="store.css?v=12">
+  <link rel="stylesheet" href="collection.css?v=12">
+  <script defer src="catalog.js?v=12"></script>
+  <script defer src="aromas.js?v=12"></script>
+  <script defer src="store.js?v=12"></script>
+  <script defer src="collection.js?v=12"></script>
 </head>
 <body>
-  <header>
-    <a class="wordmark" href="./?v=11" aria-label="Сирень — на главную">СИРЕНЬ</a>
-    <nav aria-label="Главное меню"><a href="catalog.html?v=11">Каталог</a><a href="./?v=11#shop">Самовывоз</a></nav>
-    <button id="bag" class="bag" type="button">Корзина <span id="quantity">0</span></button>
+  <header class="boutique">
+    <a class="wordmark" href="./?v=12" aria-label="Сирень — на главную">СИРЕНЬ</a>
+    <nav aria-label="Главное меню"><a href="catalog.html?v=12">Каталог</a><a href="./?v=12#guide">О распиве</a><a href="./?v=12#shop">Самовывоз</a></nav>
+    <div class="tools">
+      <a id="saved" href="catalog.html?v=12&amp;saved=1" aria-label="Избранное"><svg aria-hidden="true"><use href="icons.svg#heart"/></svg><span></span></a>
+      <button id="bag" class="bag" type="button" aria-label="Корзина"><svg aria-hidden="true"><use href="icons.svg#bag"/></svg><span id="quantity">0</span></button>
+    </div>
   </header>
   <main class="aroma-page">
-    <a id="aroma-back" class="back-link" href="catalog.html?v=11"><span aria-hidden="true">←</span> В каталог</a>
+    <a id="aroma-back" class="back-link" href="catalog.html?v=12"><span aria-hidden="true">←</span> В каталог</a>
     <article id="aroma-detail" hidden>
       <div class="aroma-layout">
         <div class="aroma-heading">
+          <div class="detail-tools"></div>
           <p id="aroma-brand" class="aroma-brand"></p>
           <h1 id="aroma-name"></h1>
+          <div id="signature"></div>
         </div>
         <div id="aroma-photo" class="aroma-photo"></div>
         <div class="aroma-info">
@@ -53,10 +60,17 @@
           <div><dt>Базовые ноты</dt><dd id="aroma-base"></dd></div>
         </dl>
       </section>
+      <section id="related" hidden><h2>С общими нотами</h2><div class="grid"></div></section>
+      <div id="buy-bar" hidden></div>
     </article>
     <h1 id="aroma-missing" class="aroma-missing" hidden>Аромат не найден</h1>
     <noscript><p>Для просмотра карточки аромата нужен JavaScript.</p></noscript>
   </main>
+  <p id="notice" role="status"></p>
+  <dialog id="preview" aria-labelledby="quick-title">
+    <form method="dialog"><button class="close" aria-label="Закрыть просмотр">×</button></form>
+    <div id="quick-body"></div>
+  </dialog>
   <dialog id="cart" aria-labelledby="cart-title"><div class="section-head"><h2 id="cart-title">Корзина</h2><form method="dialog"><button class="close" aria-label="Закрыть корзину">×</button></form></div>
     <div id="lines"></div><p id="total"></p><small>Предпросмотр. Отправка заявок появится после подключения магазина.</small>
   </dialog>

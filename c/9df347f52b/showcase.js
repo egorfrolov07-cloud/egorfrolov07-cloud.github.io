@@ -4,7 +4,7 @@
   const info = select('.showcase-info');
   const rail = select('.swatches');
   const [prev,next] = stage.querySelectorAll('.mood-arrows button');
-  const picks = ['rhode-highlight-milk','charlotte-beautiful-skin','prada-reveal',
+  const picks = ['rhode-highlight-milk','charlotte-beautiful-skin',
     'tarte-cc','color-wow-dream-coat','bum-bum-scrub'].map(id => cosmetics.find(item => item.id === id));
   const initial = Math.max(0, picks.findIndex(item => item.id === pageParams.get('beauty')));
   let current = -1;

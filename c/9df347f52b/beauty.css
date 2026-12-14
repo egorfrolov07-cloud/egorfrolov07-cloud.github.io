@@ -94,6 +94,15 @@
   .beauty-list .grid:not(.large) .card-photo { max-width: 310px }
 }
 .beauty-page h1 { font-size: clamp(46px, 4.5vw, 77px) }
+.beauty-page .aroma-facts dd { margin-left: auto; text-align: right }
+.formula { border-bottom: 1px solid var(--line); font-size: .9rem }
+.formula summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 48px; color: var(--plum); font-weight: 650 }
+.formula summary::-webkit-details-marker { display: none }
+.formula summary::after { content: '+'; font-size: 1.4rem; font-weight: 400 }
+.formula[open] summary::after { content: '−' }
+.formula p { margin: 0 0 16px; line-height: 1.65 }
+#ingredients { font-size: .84rem; overflow-wrap: anywhere }
+.formula-note { font-size: .82rem; color: #665a67 }
 #beauty-type { font: italic 600 clamp(23px, 2vw, 33px)/1.1 var(--display); color: var(--plum); margin: 16px 0 }
 .beauty-page .aroma-photo .card-photo { mix-blend-mode: normal; background: transparent; overflow: visible }
 .beauty-page #zoom .card-photo { height: min(91dvh, 94vw); aspect-ratio: 1; margin: auto }

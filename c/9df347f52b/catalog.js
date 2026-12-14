@@ -26,6 +26,8 @@ const products = [
 const cosmetics = [
   {
     id: 'prada-reveal', brand: 'Prada', name: 'Reveal Skin Optimizing Foundation', price: 9500,
+    company: 'Sicos et Cie · L’Oréal', manufacturer: true, origin: 'Франция',
+    keyIngredients: 'Ниацинамид, глицерин, витамин Е и отдушка',
     type: 'Тональная основа', group: 'Тон', effect: 'Мягкий матовый финиш', size: '30 мл',
     alias: 'прада ревил тональный крем матовая матирование',
     description: 'Выравнивает тон и смягчает блеск. Покрытие средней плотности можно усилить вторым тонким слоем на отдельных участках.',
@@ -35,6 +37,8 @@ const cosmetics = [
   },
   {
     id: 'charlotte-beautiful-skin', brand: 'Charlotte Tilbury', name: 'Beautiful Skin Foundation', price: 8980,
+    company: 'Charlotte Tilbury Beauty Limited', manufacturer: true, origin: 'Италия',
+    keyIngredients: 'Яблочная вода, гиалуронат натрия и масло дамасской розы',
     type: 'Тональная основа', group: 'Тон', effect: 'Естественное сияние', size: '30 мл',
     alias: 'шарлотт шарлот тилбери тильбери бютифул скин увлажнение тональный крем сияющая',
     description: 'Увлажняющая основа со средним покрытием. Оставляет на коже лёгкий блеск, особенно заметный на скулах при дневном свете.',
@@ -44,6 +48,8 @@ const cosmetics = [
   },
   {
     id: 'rhode-highlight-milk', brand: 'rhode', name: 'Highlight Milk', price: 4900,
+    company: 'HRBeauty LLC', origin: 'США', brandOnly: true,
+    keyIngredients: 'Глицерин, слюда и керамиды NP, AP и EOP',
     type: 'Молочко-хайлайтер', group: 'Сияние', effect: 'Перламутровое сияние', size: '65 мл',
     alias: 'род роуд роуд хайлайт милк хайлайтер люминайзер сияющий',
     description: 'Жидкий хайлайтер с мелким перламутром. Нанесите тонким слоем на лицо или выделите светом только скулы.',
@@ -53,6 +59,8 @@ const cosmetics = [
   },
   {
     id: 'color-wow-dream-coat', brand: 'Color Wow', name: 'Dream Coat Supernatural Spray', price: 2500,
+    company: 'Federici Brands LLC', manufacturer: true, origin: 'Канада',
+    keyIngredients: 'Полисиликон-29, глицерин, экстракты ромашки и календулы',
     type: 'Спрей для волос', group: 'Волосы', effect: 'Гладкость и блеск', size: '50 мл',
     alias: 'колор вау дрим коат коут укладка пушистость влажность для волос',
     description: 'Спрей для укладки феном помогает сохранить гладкость волос во влажную погоду. Дорожный флакон удобно взять в поездку.',
@@ -61,6 +69,8 @@ const cosmetics = [
   },
   {
     id: 'tarte-cc', brand: 'tarte', name: 'Colored Clay CC Undereye Corrector', price: 3100,
+    company: 'Tarte, Inc.', manufacturer: true, origin: 'США', brandOnly: true,
+    keyIngredients: 'Касторовое масло, каолин, кофеин и сквалан',
     type: 'Корректор под глаза', group: 'Коррекция', effect: 'Цветокоррекция',
     alias: 'тарт тарте си си корректор консилер темные круги под глаза',
     description: 'Кремовый корректор с плотным покрытием помогает сделать менее заметными тёмные круги под глазами. В компактном футляре есть зеркало.',
@@ -70,6 +80,8 @@ const cosmetics = [
   },
   {
     id: 'bum-bum-scrub', brand: 'Sol de Janeiro', name: 'Bum Bum Body Scrub', price: 1400,
+    company: 'Sol de Janeiro USA, Inc.', manufacturer: true, origin: 'США',
+    keyIngredients: 'Сахар, кокосовое масло, порошок семян купуасу и экстракт гуараны',
     type: 'Скраб для тела', group: 'Тело', effect: 'Отшелушивание',
     alias: 'сол соль де жанейро джанейро бум бам скраб сахарный фисташка ваниль для тела',
     description: 'Сахарный скраб с измельчёнными семенами купуасу. У него зернистая кремовая текстура и тёплый аромат фисташки и ванили.',

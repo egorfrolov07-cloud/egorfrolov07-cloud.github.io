@@ -27,7 +27,8 @@ function noteName(raw) {
 const library = new Map();
 for (const item of products) {
   if (isBeauty(item)) {
-    const search = normalize([item.brand, item.name, item.type, item.group, item.effect, item.alias].join(' '));
+    const search = normalize([item.brand, item.name, item.type, item.group, item.effect, item.alias,
+      item.company, item.origin, item.keyIngredients].join(' '));
     library.set(item.id, { ...item, notes: [], search });
     continue;
   }
@@ -123,10 +124,11 @@ function quickView(item, href) {
   const title = node('h2', item.name);
   title.id = 'quick-title';
   const info = node('div', '', 'quick-info');
-  const link = node('a', isBeauty(item) ? 'Как использовать →' : 'Все ноты и описание →', 'more');
+  const link = node('a', isBeauty(item) ? 'Состав и применение →' : 'Все ноты и описание →', 'more');
   link.href = href;
   info.append(node('small', item.brand), title);
-  if (isBeauty(item)) info.append(node('p', item.type + ' · ' + item.effect));
+  if (isBeauty(item)) info.append(node('p', item.type + ' · ' + item.effect),
+    node('p', item.company + ' · ' + item.origin + (item.brandOnly ? ' (страна бренда)' : '')));
   info.append(node('p', profile.description), link, purchase(item));
   select('#quick-body').replaceChildren(productPhoto(item, true), info, favorite(item));
   refreshSaved();
@@ -162,13 +164,14 @@ function compare(items) {
   ];
   if (items.some(isBeauty)) {
     if (!foundations) rows.push(['Тип', item => item.type || 'Парфюмерия']);
-    rows.push(['Эффект', item => item.effect || '—'], ['Объём', item => isBeauty(item) ? item.size || '—' : item.unit]);
+    rows.push(['Эффект', item => item.effect || '—'], ['Объём', item => isBeauty(item) ? item.size || '—' : item.unit],
+      ['Компания', item => item.company || '—'], ['В составе', item => item.keyIngredients || '—']);
     if (foundations) rows.push(['Покрытие', () => 'Среднее, можно наслаивать'], ['Особенности', item => item.description]);
   }
   if (items.some(item => !isBeauty(item))) {
     ['Верхние ноты','Сердце','База'].forEach((label,i) => rows.push([label, item => aromaProfiles[item.id]?.notes[i] || '—']));
-    rows.push(['Страна', item => aromaCountries[item.brand] || '—']);
   }
+  rows.push(['Страна', item => isBeauty(item) ? item.origin + (item.brandOnly ? ' (бренд)' : '') : aromaCountries[item.brand] || '—']);
   rows.push(['Выбрать', item => addButton(item)]);
   for (const [label, value] of rows) {
     const row = table.insertRow();
@@ -211,16 +214,18 @@ function matching(filters) {
   const brands = filters.getAll('brand');
   const notes = filters.getAll('note');
   const mood = moods[filters.get('mood')];
+  // Остальные ароматы этого настроения участвуют в персональном подборе.
+  const edit = mood && [mood.beauty[0], mood.ids[0], mood.beauty[1], mood.ids[1]];
   const items = products.filter(item => {
     const profile = library.get(item.id);
     return profile && (!onlySaved || saved.has(item.id)) && (category === 'Все' || category === item.category)
-      && (!mood || mood.ids.includes(item.id)) && (!filters.has('group') || filters.get('group') === item.group)
+      && (!edit || edit.includes(item.id)) && (!filters.has('group') || filters.get('group') === item.group)
       && (!brands.length || brands.includes(item.brand)) && (!notes.length || notes.some(n => profile.notes.includes(n)))
       && (!filters.get('min') || item.price >= Number(filters.get('min')))
       && (!filters.get('max') || item.price <= Number(filters.get('max')))
       && words.every(word => profile.search.includes(word));
   });
-  const featured = mood?.ids || ['dries-van-noten-soie-malaquais', 'hfc-devils-intrigue', 'boadicea-the-victorious-bodacious', 'hfc-pink-moon', ...cosmetics.map(item => item.id)];
+  const featured = edit || ['dries-van-noten-soie-malaquais', 'hfc-devils-intrigue', 'boadicea-the-victorious-bodacious', 'hfc-pink-moon', ...cosmetics.map(item => item.id)];
   const rank = item => featured.includes(item.id) ? featured.indexOf(item.id) : featured.length;
   if (sort.value === 'name') items.sort((a,b) => a.name.localeCompare(b.name));
   else if (sort.value) items.sort((a,b) => (a.price-b.price) * (sort.value === 'asc' ? 1 : -1));
@@ -270,7 +275,7 @@ function renderCatalog(initial = false) {
   const status = select('#status');
   status.hidden = Boolean(items.length);
   const pending = category === 'Диффузоры';
-  select('#scents').hidden = pending || beauty;
+  select('#scents').hidden = pending || beauty || Boolean(mood);
   select('#beauty-groups').hidden = !beauty;
   select('#notes').closest('fieldset').hidden = beauty;
   select('#price-label').textContent = beauty ? 'Цена за штуку, ₽' : category === 'Парфюмерия' ? 'Цена за 5 мл, ₽' : 'Цена, ₽';

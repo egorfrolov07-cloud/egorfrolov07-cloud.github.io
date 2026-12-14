@@ -8,7 +8,11 @@ function renderDetail() {
   saveIds(seenKey, [item.id, ...readIds(seenKey).filter(id => id !== item.id)].slice(0, 5));
   const context = catalogParams(pageParams.get('q'), pageParams.get('category'));
   const back = select('#aroma-back');
-  if (isBeauty(item) && pageParams.get('from') === 'showcase') {
+  if (isBeauty(item) && pageParams.get('from') === 'effects') {
+    context.set('effect', item.id);
+    back.href = './?' + context + '#quiz';
+    back.lastChild.textContent = ' К выбору эффекта';
+  } else if (isBeauty(item) && pageParams.get('from') === 'showcase') {
     context.set('beauty', item.id);
     back.href = './?' + context + '#cosmetics';
     back.lastChild.textContent = ' К витрине косметики';
@@ -59,6 +63,13 @@ function renderBeauty(item) {
   select('.beauty-guide .texture').dataset.sku = item.id;
   const facts = [['Эффект', item.effect]];
   if (item.size) facts.push(['Объём', item.size]);
+  facts.push([item.manufacturer ? 'Производитель' : 'Компания бренда', item.company]);
+  if (item.brandOnly) facts.push(['Страна бренда', item.origin]);
+  facts.push([item.manufacturer ? 'Страна производства' : 'Производитель и страна выпуска',
+    item.brandOnly ? 'Уточните на упаковке' : item.origin]);
+  select('#key-ingredients').textContent = item.keyIngredients + '.';
+  select('#ingredients').textContent = formulas[item.id];
+  select('#pigments').hidden = !formulas[item.id].includes('±');
   for (const [title,value] of facts) {
     const row = node('div');
     row.append(node('dt', title), node('dd', value));

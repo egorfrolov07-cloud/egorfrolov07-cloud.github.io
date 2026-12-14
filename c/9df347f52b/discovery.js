@@ -22,7 +22,9 @@
     link.href = 'catalog.html?' + new URLSearchParams({v: previewVersion, mood: key});
     const label = node('div', '', 'mood-label');
     label.append(node('h3', mood.title), node('span', mood.caption));
-    link.append(ingredient(mood.image, true), label);
+    const art = mood.image % 2 ? node('span', '', 'texture mood-photo') : ingredient(mood.image, true);
+    if (mood.image % 2) art.dataset.sku = mood.beauty[0];
+    link.append(art, label);
     list.append(link);
   }
   // Сначала даём ролику набрать буфер. При прокрутке сразу показываем следующую рубрику.
@@ -32,6 +34,7 @@
   }, {rootMargin: '0px 0px -2px'});
   function loadArt() {
     upcoming.disconnect();
+    list.classList.add('in-range');
     season.removeEventListener('progress', buffered, true);
     for (const img of document.querySelectorAll('#mood-list img[data-src], .silk[data-src]')) {
       img.src = img.dataset.src;
@@ -66,6 +69,7 @@
   const step = select('#step');
   const previous = select('#previous');
   const position = select('#position');
+  const chooseBeauty = select('#choose-beauty');
   let answers = [];
   let page = 0;
 
@@ -151,18 +155,59 @@
     dialog.scrollTop = 0;
     title.focus({ preventScroll: true });
   }
+  function chooseEffect(selected) {
+    const visual = node('div', '', 'question-art texture');
+    const copy = node('div', '', 'question-copy');
+    const title = node('h2', 'Какого эффекта хочется?');
+    title.id = 'step-title';
+    title.tabIndex = -1;
+    const links = node('div', '', 'effect-options');
+    const showTexture = item => { visual.dataset.sku = item.id; };
+    for (const item of cosmetics) {
+      const link = node('a');
+      link.href = productUrl(item, new URLSearchParams({v:previewVersion, from:'effects'}));
+      const swatch = node('span', '', 'texture');
+      swatch.dataset.sku = item.id;
+      const name = node('span', item.effect);
+      name.append(node('small', item.type + ' · ' + item.brand));
+      link.append(swatch, name);
+      link.onfocus = link.onmouseenter = () => showTexture(item);
+      links.append(link);
+    }
+    showTexture(selected || cosmetics[0]);
+    copy.append(title, links);
+    position.textContent = 'Косметика';
+    previous.disabled = true;
+    dialog.classList.remove('finished');
+    dialog.classList.add('effects', 'in-range');
+    step.replaceChildren(visual, copy);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    if (selected) links.children[cosmetics.indexOf(selected)].focus();
+    else title.focus({preventScroll:true});
+  }
+  chooseBeauty.onclick = () => chooseEffect();
   previous.onclick = () => show(page - 1);
   select('#begin').onclick = () => {
     answers = [];
     show(0);
   };
   dialog.addEventListener('close', () => {
+    if (dialog.classList.contains('effects')) {
+      dialog.classList.remove('effects', 'in-range');
+      const url = new URL(location.href);
+      url.searchParams.delete('effect');
+      history.replaceState(history.state, '', url);
+      chooseBeauty.focus({preventScroll:true});
+      return;
+    }
     if (new URL(location.href).searchParams.has('blend')) setResult('');
     select('#begin').focus({ preventScroll: true });
   });
   const code = pageParams.get('blend');
+  const effect = cosmetics.find(item => item.id === pageParams.get('effect'));
   if (/^[0-3]{5}$/.test(code)) {
     answers = [...code].map(Number);
     show(questions.length);
-  }
+  } else if (effect) chooseEffect(effect);
 }

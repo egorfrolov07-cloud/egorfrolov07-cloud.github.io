@@ -62,7 +62,7 @@ function recommendations(answers) {
       }
     }
     const reason = [];
-    if (theme) reason.push('Из подборки «' + theme.title + '».');
+    if (theme) reason.push('Настроение — «' + theme.title + '».');
     const parts = ['в начале', 'в сердце', 'в базе'];
     const details = [];
     if (!matches.length) matches.push(levels[0][0], levels[2][0]);

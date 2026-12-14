@@ -9,6 +9,7 @@
   const playback = select('.film-motion');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const narrowScreen = matchMedia('(max-width: 700px)');
+  const sourceFor = video => narrowScreen.matches ? video.dataset.mobileSrc : video.dataset.src;
   const displayNumber = numeral => String(numeral).padStart(2, '0');
   let current = -1;
   let inView = false;
@@ -20,12 +21,19 @@
     const video = videos[index];
     if (!video || video.hasAttribute('src') || motion.matches || document.hidden) return;
     video.preload = 'auto';
-    video.src = narrowScreen.matches ? video.dataset.mobileSrc : video.dataset.src;
+    video.src = sourceFor(video);
   }
 
   function warmNext() {
     if (!inView || motion.matches || document.hidden) return;
     if (videos.some(video => video?.hasAttribute('src') && video.readyState < 2 && !video.error)) return;
+    // На медленной сети оставляем запас для текущего ролика перед загрузкой соседних.
+    const active = videos[current];
+    if (active && !active.paused && !active.error) {
+      const { buffered, currentTime, duration } = active;
+      const target = Math.min(duration, currentTime + 2.5);
+      if (!buffered.length || buffered.end(buffered.length - 1) + .05 < target) return;
+    }
     const next = [current + 1, current - 1, current + 2, current - 2]
       .find(index => videos[index] && !videos[index].hasAttribute('src'));
     if (next !== undefined) warm(next);
@@ -157,7 +165,13 @@
     }
     const video = videos[index];
     if (video) {
-      video.addEventListener('loadeddata', warmNext);
+      video.addEventListener('progress', () => {
+        if (index === current) warmNext();
+      });
+      video.addEventListener('loadeddata', () => {
+        if (video.currentTime > 0 && !motion.matches) video.setAttribute('data-ready', '');
+        warmNext();
+      });
       video.addEventListener('playing', () => {
         if (slide === slides[current] && !motion.matches) video.setAttribute('data-ready', '');
         updatePlayback();
@@ -178,6 +192,22 @@
     syncVideo();
   });
   document.addEventListener('visibilitychange', syncVideo);
+  // Меняем формат вместе с <picture>, сохраняя кадр даже на паузе.
+  narrowScreen.addEventListener('change', () => {
+    for (const [index, video] of videos.entries()) {
+      if (!video?.hasAttribute('src') || video.getAttribute('src') === sourceFor(video)) continue;
+      const time = video.currentTime;
+      const ended = video.ended;
+      video.pause();
+      video.removeAttribute('data-ready');
+      video.removeAttribute('src');
+      video.load();
+      if (index !== current || motion.matches || document.hidden) continue;
+      warm(index);
+      if (time) video.currentTime = time;
+      if (!ended) syncVideo();
+    }
+  });
   motion.addEventListener('change', () => {
     paint();
     syncVideo();

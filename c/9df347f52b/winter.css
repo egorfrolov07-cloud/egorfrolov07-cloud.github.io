@@ -99,8 +99,10 @@
   mask-image: linear-gradient(90deg, transparent, #000 18% 85%, transparent);
 }
 .winter-poster img { display: block; width: 100%; height: 100%; object-fit: cover }
-.winter-video { opacity: 0; transition: opacity .18s ease }
+/* Под полупрозрачными краями видео не должен проступать второй флакон. */
+.winter-video { opacity: 0 }
 .winter-video[data-ready] { opacity: 1 }
+.winter-art:has(.winter-video[data-ready]) .winter-poster { visibility: hidden }
 .winter-shot[data-intro] .film-caption h2 { animation: winter-title .95s .12s cubic-bezier(.19,.7,.25,1) both }
 .winter-shot[data-intro] .film-info { animation: winter-copy .8s .31s cubic-bezier(.19,.7,.25,1) both }
 @keyframes winter-copy { from { opacity: 0 } to { opacity: 1 } }
@@ -189,6 +191,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .season-art::after { display: none }
-  .winter-video { transition: none }
   .winter-shot[data-intro] :is(.film-caption h2, .film-info) { animation: none }
 }

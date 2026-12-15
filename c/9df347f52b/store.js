@@ -4,7 +4,7 @@ const money = new Intl.NumberFormat('ru-RU', {
 });
 const storageKey = 'siren-cart-v1';
 const pageParams = new URLSearchParams(location.search);
-const previewVersion = '17';
+const previewVersion = '18';
 let category = 'Все';
 let bag = readBag();
 
@@ -46,9 +46,9 @@ function renderBag() {
     units += count;
     const row = node('div', '', 'line');
     const copy = node('div', '', 'line-info');
-    const name = node('a', item.brand + ' · ' + item.name + (isBeauty(item) ? '' : ' · ' + item.unit));
+    const name = node('a', item.brand + ' · ' + item.name + (isPerfume(item) ? ' · ' + item.unit : ''));
     name.href = productUrl(item);
-    copy.append(name, node('p', (isBeauty(item) ? count + ' шт.' : count + ' × ' + money.format(item.price))
+    copy.append(name, node('p', (!isPerfume(item) ? count + ' шт.' : count + ' × ' + money.format(item.price))
       + ' · ' + money.format(count * item.price)));
     row.append(productPhoto(item), copy);
     const actions = node('div', '', 'line-actions');
@@ -90,12 +90,13 @@ function addButton(item, label = 'В корзину') {
 function productUrl(item, context = catalogParams()) {
   const params = new URLSearchParams(context);
   params.set('id', item.id);
-  return (isBeauty(item) ? 'beauty.html?' : 'aroma.html?') + params;
+  return (isDiffuser(item) ? 'diffuser.html?' : isBeauty(item) ? 'beauty.html?' : 'aroma.html?') + params;
 }
 
 function productPhoto(item, expanded = false) {
   const photo = node('div', '', 'card-photo');
   if (isBeauty(item)) photo.dataset.sku = item.id;
+  if (isDiffuser(item)) photo.classList.add('reed-photo');
   const image = new Image();
   image.loading = expanded ? 'eager' : 'lazy';
   image.decoding = 'async';

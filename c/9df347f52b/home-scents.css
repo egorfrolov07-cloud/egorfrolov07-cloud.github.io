@@ -1,0 +1,103 @@
+.house-link { display:inline-flex; align-items:center; min-height:44px; font-size:.9rem; font-weight:550; white-space:nowrap }
+.house-link:hover, .all-reeds:hover { text-decoration:underline; text-underline-offset:.32em }
+#home-scents {
+  margin:clamp(44px,6vw,100px) var(--pad) 0; background:#f0e9e4; color:#342027;
+  display:grid; grid-template-columns:1fr 1fr; scroll-margin-top:16px;
+}
+.room-gallery { position:relative; min-width:0; background:#755644 }
+#room-shots {
+  display:flex; position:absolute; inset:0; overflow-x:auto; scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain; scrollbar-width:none;
+}
+#room-shots::-webkit-scrollbar { display:none }
+#room-shots a { flex:0 0 100%; position:relative; overflow:hidden; scroll-snap-align:start; color:white }
+#room-shots a:focus-visible { outline-offset:-6px; outline-color:white }
+#room-shots img { width:100%; height:100%; display:block; object-fit:cover; object-position:50% 52% }
+#room-shots span {
+  position:absolute; inset:auto 0 0; background:linear-gradient(transparent,#20111b91 55%,#20111bdf);
+  padding:90px 108px 30px 32px; font:italic 550 clamp(26px,2.5vw,45px)/1.1 var(--display);
+}
+#room-shots small { display:block; font:500 .84rem/1.5 Manrope,sans-serif; color:white; margin-top:7px }
+#room-switch { position:absolute; right:22px; bottom:21px; display:flex }
+#room-switch button { padding:0; width:44px; height:44px; background:none; border:none; display:grid; place-items:center }
+#room-switch button::after { content:''; width:32px; height:3px; background:#fff7 }
+#room-switch [aria-pressed=true]::after { background:white }
+.room-choices { padding:clamp(32px,5vw,110px) clamp(30px,6vw,140px); align-self:center }
+.room-choices h2 { font:italic 500 clamp(62px,6.6vw,120px)/.9 var(--display); letter-spacing:-.05em }
+.room-choices p { margin:24px 0 18px; font-size:clamp(.93rem,1.12vw,1.25rem) }
+#room-links { display:grid; gap:0; border-top:1px solid #55343240 }
+#room-links a {
+  justify-content:space-between; border-bottom:1px solid #55343240; min-height:clamp(46px,4vw,82px);
+  font-size:clamp(.9rem,1.1vw,1.25rem); font-weight:550; text-decoration:none;
+}
+#room-links a::after { content:'→'; font-size:1.4em; font-weight:400 }
+.all-reeds { display:inline-flex; gap:18px; align-items:center; margin-top:24px; min-height:44px; font-weight:700; color:var(--plum) }
+.all-reeds span { font-size:1.25em }
+.quiz-choices a { display:inline-flex; align-items:center; justify-content:space-between; gap:24px; min-height:52px; border-radius:50px; padding:0 24px; background:#fff7fe; color:#301735; font-size:.96rem; font-weight:600 }
+.quiz-choices a:hover { background:#f0daef }
+.quiz-choices :is(a,button) { gap:16px; padding-inline:20px }
+#rooms { display:flex; gap:8px; flex-wrap:wrap; padding:14px 0 24px }
+#rooms button, .reed-links a {
+  color:var(--plum); border:1px solid var(--line); font-size:.88rem;
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:6px 17px; border-radius:30px;
+}
+#rooms [aria-pressed=true] { color:white; background:var(--plum) }
+#rooms button:hover, .reed-links a:hover { border-color:var(--plum) }
+.card-photo.reed-photo { background:white; mix-blend-mode:normal }
+.card-photo.reed-photo img { padding:0 }
+.diffuser-page .aroma-photo .reed-photo { mix-blend-mode:normal }
+.diffuser-page .aroma-photo::before, .diffuser-page .aroma-photo::after { display:none }
+#reed-type { font:italic 600 clamp(22px,2.1vw,32px)/1.12 var(--display); color:var(--plum); margin:16px 0 }
+.reed-guide section { align-self:center }
+.reed-guide p { color:#544355; max-width:50ch; text-wrap:pretty; line-height:1.65 }
+.reed-links { display:flex; gap:7px; flex-wrap:wrap; margin-top:22px }
+.reed-links .ingredient { width:32px; margin:-2px 8px -2px -10px }
+.reed-place { background:#f0e9e4; padding:clamp(24px,3vw,64px) }
+.reed-place details { margin-top:24px; border-top:1px solid #55343240 }
+.reed-place summary { cursor:pointer; padding-top:16px; min-height:44px; font-weight:600 }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  #room-links a::after, #room-shots img { transition:transform .65s cubic-bezier(.2,.8,.2,1) }
+  #room-links a:hover::after { transform:translateX(6px) }
+  #room-shots a:hover img { transform:scale(1.035) }
+}
+@media (max-width:1000px) {
+  .film-header-actions .test-link { display:none }
+  .quiz-choices :is(button,a) { gap:8px; padding-inline:14px }
+}
+@media (max-width:760px) {
+  .house-link { font-size:.79rem }
+  .film-header-actions { gap:clamp(8px,2.6vw,16px) }
+  .film-header .wordmark { font-size:clamp(18px,5.25vw,27px) }
+  #home-scents { margin:0; display:block; scroll-margin-top:0 }
+  .room-gallery { height:min(95vw,53svh,500px) }
+  #room-shots span { padding:74px 96px 17px var(--pad); font-size:clamp(22px,6.4vw,34px) }
+  #room-shots small { font-size:.76rem }
+  #room-switch { right:8px; bottom:10px }
+  .room-choices { padding:28px var(--pad) 18px }
+  .room-choices h2 { font-size:clamp(38px,10.6vw,65px); line-height:1 }
+  .room-choices br { display:none }
+  .room-choices p { margin:13px 0 12px; font-size:.88rem }
+  .all-reeds { margin-top:13px; font-size:.9rem }
+  #rooms { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:10px 0 15px }
+  #rooms button { font-size:.78rem; padding:4px 1px }
+  .quiz-choices { grid-template-columns:1fr }
+  .quiz-choices :is(button,a) { font-size:.92rem; padding-inline:22px; min-height:47px }
+  .reed-place { padding:23px 18px }
+  .reed-links a { font-size:.8rem; padding-inline:13px }
+  .reed-guide p { font-size:.91rem }
+}
+@media (max-width:440px) {
+  .film-header { padding-inline:12px; gap:5px }
+  .film-header .bag { position:relative; min-width:32px; justify-content:center }
+  .film-header .bag #quantity { position:absolute; top:1px; right:-6px; min-width:16px; min-height:16px; padding:0 3px; font-size:.64rem }
+  .film-header .wordmark { font-size:19px; letter-spacing:.075em }
+  .film-header-actions { gap:9px }
+}
+@media (max-width:374px) {
+  .film-header .wordmark::before { display:none }
+  .house-link, .film-header .beauty-link, .film-header .film-catalog { font-size:.71rem }
+  .film-header .wordmark { font-size:17px; letter-spacing:.04em }
+  .film-header-actions { gap:7px }
+  .film-header { gap:5px }
+  #rooms button { font-size:.71rem }
+}

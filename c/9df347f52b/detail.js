@@ -1,14 +1,18 @@
 function renderDetail() {
   const item = products.find(product => product.id === pageParams.get('id'));
   const profile = item && library.get(item.id);
-  if (!profile || isBeauty(item) !== document.body.classList.contains('beauty-page')) {
+  if (!profile || isBeauty(item) !== document.body.classList.contains('beauty-page')
+    || isDiffuser(item) !== document.body.classList.contains('diffuser-page')) {
     select('#aroma-missing').hidden = false;
     return;
   }
   saveIds(seenKey, [item.id, ...readIds(seenKey).filter(id => id !== item.id)].slice(0, 5));
   const context = catalogParams(pageParams.get('q'), pageParams.get('category'));
   const back = select('#aroma-back');
-  if (isBeauty(item) && pageParams.get('from') === 'effects') {
+  if (isDiffuser(item) && pageParams.get('from') === 'home') {
+    back.href = './?v=' + previewVersion + '&reed=' + item.id + '#home-scents';
+    back.lastChild.textContent = ' К ароматам для дома';
+  } else if (isBeauty(item) && pageParams.get('from') === 'effects') {
     context.set('effect', item.id);
     back.href = './?' + context + '#quiz';
     back.lastChild.textContent = ' К выбору эффекта';
@@ -49,10 +53,42 @@ function renderDetail() {
   renderPurchase(item);
   select('#aroma-description').textContent = profile.description;
   if (isBeauty(item)) renderBeauty(item);
+  else if (isDiffuser(item)) renderDiffuser(item);
   else renderPerfume(item, profile);
   renderRecent();
   select('#aroma-detail').hidden = false;
   refreshSaved();
+}
+
+function renderDiffuser(item) {
+  select('#reed-type').textContent = item.type + (item.edition ? ' · ' + item.edition : '');
+  const facts = [['Страна бренда', item.origin], ['Характер', item.family],
+    ['Объём', item.size || 'Уточните в магазине']];
+  if (item.size) facts.push(['Срок действия по данным бренда','75–90 дней']);
+  for (const [label,value] of facts) {
+    const row = node('div');
+    row.append(node('dt', label), node('dd', value));
+    select('.aroma-facts').append(row);
+  }
+  select('#placement').textContent = item.place;
+  const context = catalogParams('', item.category);
+  for (const [key, values] of [['note', item.notes], ['room', item.rooms]]) {
+    const target = select('#reed-' + key);
+    for (const value of values) {
+      const link = node('a',value);
+      const state = new URLSearchParams(context);
+      state.set(key, value);
+      link.href = 'catalog.html?' + state;
+      const picture = key === 'note' && illustration(value);
+      if (picture) link.prepend(picture);
+      target.append(link);
+    }
+  }
+  const score = other => other.notes.filter(n => item.notes.includes(n)).length * 2
+    + other.rooms.filter(room => item.rooms.includes(room)).length;
+  const related = diffusers.filter(other => other !== item).sort((a,b) => score(b) - score(a));
+  for (const product of related.slice(0,4)) select('#related .grid').append(cardFor(product,context));
+  select('#related').hidden = false;
 }
 
 function renderBeauty(item) {
@@ -213,8 +249,8 @@ function renderPurchase(item) {
   const submit = select('#aroma-actions .cta');
   const less = select('#less');
   const more = select('#more');
-  if (!isBeauty(item)) select('#aroma-volume').textContent = item.unit;
-  const quantity = () => isBeauty(item) ? count + ' шт.' : count + ' × ' + item.unit;
+  if (isPerfume(item)) select('#aroma-volume').textContent = item.unit;
+  const quantity = () => isPerfume(item) ? count + ' × ' + item.unit : count + ' шт.';
   function update() {
     less.disabled = count === 1;
     select('#portion-count').textContent = quantity();

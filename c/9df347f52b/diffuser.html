@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Диффузор — Сирень</title>
+  <link rel="icon" href="lilac.svg">
+  <link rel="stylesheet" href="fonts/fonts.css?v=18">
+  <link rel="stylesheet" href="store.css?v=18">
+  <link rel="stylesheet" href="collection.css?v=18">
+  <link rel="stylesheet" href="detail.css?v=18">
+  <script defer src="catalog.js?v=18"></script>
+  <script defer src="aromas.js?v=18"></script>
+  <script defer src="store.js?v=18"></script>
+  <script defer src="moods.js?v=18"></script>
+  <script defer src="collection.js?v=18"></script>
+  <script defer src="detail.js?v=18"></script>
+  <link rel="stylesheet" href="beauty.css?v=18">
+  <link rel="stylesheet" href="home-scents.css?v=18">
+</head>
+<body class="diffuser-page">
+  <header class="boutique">
+    <a class="wordmark" href="./?v=18" aria-label="Сирень — на главную">СИРЕНЬ</a>
+    <nav aria-label="Главное меню"><a href="catalog.html?v=18">Каталог</a><a href="./?v=18#quiz">Помощь с выбором</a><a href="./?v=18#shop">Самовывоз</a></nav>
+    <div class="tools">
+      <a id="saved" href="catalog.html?v=18&amp;saved=1" aria-label="Избранное"><svg aria-hidden="true"><use href="icons.svg#heart"/></svg><span></span></a>
+      <button id="bag" class="bag" type="button" aria-label="Корзина"><svg aria-hidden="true"><use href="icons.svg#bag"/></svg><span id="quantity">0</span></button>
+    </div>
+  </header>
+  <main class="aroma-page">
+    <a id="aroma-back" class="back-link" href="catalog.html?v=18"><span aria-hidden="true">←</span> В каталог</a>
+    <article id="aroma-detail" hidden>
+      <div class="aroma-layout">
+        <div class="aroma-heading">
+          <div class="detail-tools"></div>
+          <p id="aroma-brand" class="aroma-brand"></p>
+          <h1 id="aroma-name"></h1>
+        </div>
+        <div id="aroma-photo" class="aroma-photo">
+          <button type="button" id="enlarge" aria-label="Увеличить фото диффузора" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg>
+          </button>
+        </div>
+        <div class="aroma-info">
+          <p id="reed-type"></p>
+          <p id="aroma-description" class="aroma-description"></p>
+          <dl class="aroma-facts"></dl>
+          <div class="aroma-purchase" id="buy-bar">
+            <div class="portions" role="group" aria-label="Количество товаров">
+              <button type="button" id="less" aria-label="Уменьшить количество">−</button>
+              <output id="portion-count" aria-live="polite"></output>
+              <button type="button" id="more" aria-label="Увеличить количество">+</button>
+            </div>
+            <div id="aroma-actions">
+              <button type="button" class="cta"><span>В корзину</span><strong id="aroma-price"></strong></button>
+            </div>
+          </div>
+          <p class="aroma-caption">Цена за один диффузор. Упаковка на фото может отличаться.</p>
+        </div>
+      </div>
+      <div class="portrait reed-guide">
+        <section>
+          <h2>Ноты аромата</h2>
+          <div class="reed-links" id="reed-note"></div>
+          <p>Выберите ноту, чтобы найти диффузоры с таким же акцентом.</p>
+        </section>
+        <section class="reed-place">
+          <h2>Куда поставить</h2>
+          <p id="placement"></p>
+          <div class="reed-links" id="reed-room"></div>
+          <details><summary>Как использовать</summary>
+            <p>Снимите пробку, вставьте палочки и распределите их веером. Чем больше палочек, тем насыщеннее аромат. Учитывайте инструкцию на упаковке.</p>
+            <p>Поставьте на устойчивую подставку вдали от огня и нагрева, вне доступа детей и домашних животных.</p>
+          </details>
+        </section>
+      </div>
+      <section id="related" hidden><h2>Другие диффузоры</h2><div class="grid"></div></section>
+      <section id="recent" hidden><h2>Недавно смотрели</h2><div class="grid"></div></section>
+    </article>
+    <h1 id="aroma-missing" class="aroma-missing" hidden>Диффузор не найден</h1>
+    <noscript><p>Для просмотра карточки товара нужен JavaScript.</p></noscript>
+  </main>
+  <p id="notice" role="status"></p>
+  <dialog id="comparison" aria-labelledby="compare-title">
+    <form method="dialog"><div class="section-head"><h2 id="compare-title">Сравнение</h2><button class="close" aria-label="Закрыть сравнение">×</button></div></form>
+    <div id="compare-body"></div>
+  </dialog>
+  <dialog id="zoom" aria-label="Фото диффузора">
+    <form method="dialog"><button class="close" aria-label="Закрыть фото">×</button></form>
+  </dialog>
+  <dialog id="preview" aria-labelledby="quick-title">
+    <form method="dialog"><button class="close" aria-label="Закрыть просмотр">×</button></form>
+    <div id="quick-body"></div>
+  </dialog>
+  <dialog id="cart" aria-labelledby="cart-title"><div class="section-head"><h2 id="cart-title">Корзина</h2><form method="dialog"><button class="close" aria-label="Закрыть корзину">×</button></form></div>
+    <div id="lines"></div><p id="total"></p><small>Предпросмотр. Отправка заявок появится после подключения магазина.</small>
+  </dialog>
+</body>
+</html>

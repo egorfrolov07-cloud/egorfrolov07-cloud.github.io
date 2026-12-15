@@ -90,3 +90,42 @@
   }, {rootMargin:'100px'});
   observer.observe(stage);
 }
+
+{
+  const rail = select('#room-shots');
+  const controls = select('#room-switch');
+  const scenes = diffusers.filter(item => ['amber-sandalwood','velvet-wood'].includes(item.id));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const [i,item] of scenes.entries()) {
+    const link = node('a');
+    link.href = productUrl(item, new URLSearchParams({v:previewVersion, from:'home'}));
+    const photo = new Image(1160,1450);
+    photo.alt = '';
+    photo.decoding = 'async';
+    photo.loading = 'lazy';
+    photo.fetchPriority = 'low';
+    photo.src = 'products/' + item.id + '-room.webp';
+    const label = node('span', item.name);
+    label.append(node('small', item.brand + ' · ' + money.format(item.price)));
+    link.append(photo, label);
+    rail.append(link);
+    const button = node('button');
+    button.setAttribute('aria-label', 'Показать ' + item.name);
+    button.onclick = () => rail.scrollTo({left:rail.clientWidth * i, behavior:motion.matches ? 'instant' : 'smooth'});
+    controls.append(button);
+  }
+  function markScene() {
+    const current = Math.round(rail.scrollLeft / rail.clientWidth);
+    for (const [i,button] of [...controls.children].entries()) button.setAttribute('aria-pressed',i === current);
+  }
+  if (pageParams.get('reed') === scenes[1].id) rail.scrollLeft = rail.clientWidth;
+  markScene();
+  rail.addEventListener('scroll', markScene, {passive:true});
+  for (const room of rooms) {
+    const link = node('a',room);
+    const state = catalogParams('', 'Диффузоры');
+    state.set('room',room);
+    link.href = 'catalog.html?' + state;
+    select('#room-links').append(link);
+  }
+}

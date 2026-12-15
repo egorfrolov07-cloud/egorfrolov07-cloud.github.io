@@ -10,20 +10,21 @@
   <link rel="icon" href="lilac.svg">
   <link rel="preload" as="image" href="winter/soie-poster-mobile.webp?v=15" media="(max-width: 700px)" fetchpriority="high">
   <link rel="preload" as="image" href="winter/soie-poster.webp?v=15" media="(width > 700px)" fetchpriority="high">
-  <link rel="stylesheet" href="fonts/fonts.css?v=17">
-  <link rel="stylesheet" href="store.css?v=17">
-  <link rel="stylesheet" href="winter.css?v=17">
-  <link rel="stylesheet" href="discovery.css?v=17">
-  <script defer src="catalog.js?v=17"></script>
-  <script defer src="store.js?v=17"></script>
-  <script defer src="winter.js?v=17"></script>
-  <script defer src="bloom.js?v=17"></script>
-  <script defer src="aromas.js?v=17" fetchpriority="low"></script>
-  <script defer src="moods.js?v=17" fetchpriority="low"></script>
-  <script defer src="matching.js?v=17" fetchpriority="low"></script>
-  <script defer src="discovery.js?v=17" fetchpriority="low"></script>
-  <link rel="stylesheet" href="beauty.css?v=17">
-  <script defer src="showcase.js?v=17"></script>
+  <link rel="stylesheet" href="fonts/fonts.css?v=18">
+  <link rel="stylesheet" href="store.css?v=18">
+  <link rel="stylesheet" href="winter.css?v=18">
+  <link rel="stylesheet" href="discovery.css?v=18">
+  <script defer src="catalog.js?v=18"></script>
+  <script defer src="store.js?v=18"></script>
+  <script defer src="winter.js?v=18"></script>
+  <script defer src="bloom.js?v=18"></script>
+  <script defer src="aromas.js?v=18" fetchpriority="low"></script>
+  <script defer src="moods.js?v=18" fetchpriority="low"></script>
+  <script defer src="matching.js?v=18" fetchpriority="low"></script>
+  <script defer src="discovery.js?v=18" fetchpriority="low"></script>
+  <link rel="stylesheet" href="beauty.css?v=18">
+  <script defer src="showcase.js?v=18"></script>
+  <link rel="stylesheet" href="home-scents.css?v=18">
 </head>
 <body>
   <header class="film-header">
@@ -31,7 +32,8 @@
     <div class="film-header-actions">
       <a class="test-link" href="#quiz">Помощь с выбором</a>
       <a class="beauty-link" href="#cosmetics">Косметика</a>
-      <a class="film-catalog" href="catalog.html?v=17">Каталог</a>
+      <a class="house-link" href="#home-scents">Для дома</a>
+      <a class="film-catalog" href="catalog.html?v=18">Каталог</a>
       <button id="bag" class="bag" type="button"><span class="bag-text">Корзина</span><svg aria-hidden="true"><use href="icons.svg#bag"/></svg><span id="quantity">0</span></button>
     </div>
   </header>
@@ -56,19 +58,19 @@
         <article class="winter-shot" data-shot="soie" data-product="dries-van-noten-soie-malaquais" data-current>
           <div class="film-caption">
             <h2>Soie Malaquais</h2>
-            <div class="film-info"><p>Каштан, какао и аккорд шёлка</p><a href="aroma.html?v=17&amp;id=dries-van-noten-soie-malaquais&amp;from=winter">Об аромате</a></div>
+            <div class="film-info"><p>Каштан, какао и аккорд шёлка</p><a href="aroma.html?v=18&amp;id=dries-van-noten-soie-malaquais&amp;from=winter">Об аромате</a></div>
           </div>
         </article>
         <article class="winter-shot" data-shot="bodacious" data-product="boadicea-the-victorious-bodacious" inert>
           <div class="film-caption">
             <h2>Bodacious</h2>
-            <div class="film-info"><p>Вишня, коньяк и дымный табак</p><a href="aroma.html?v=17&amp;id=boadicea-the-victorious-bodacious&amp;from=winter">Об аромате</a></div>
+            <div class="film-info"><p>Вишня, коньяк и дымный табак</p><a href="aroma.html?v=18&amp;id=boadicea-the-victorious-bodacious&amp;from=winter">Об аромате</a></div>
           </div>
         </article>
         <article class="winter-shot" data-shot="intrigue" data-product="hfc-devils-intrigue" inert>
           <div class="film-caption">
             <h2>Devil’s Intrigue</h2>
-            <div class="film-info"><p>Белый чай, сандал и ваниль</p><a href="aroma.html?v=17&amp;id=hfc-devils-intrigue&amp;from=winter">Об аромате</a></div>
+            <div class="film-info"><p>Белый чай, сандал и ваниль</p><a href="aroma.html?v=18&amp;id=hfc-devils-intrigue&amp;from=winter">Об аромате</a></div>
           </div>
         </article>
       </div>
@@ -87,7 +89,7 @@
     <section class="showcase" id="cosmetics" aria-labelledby="cosmetics-title">
       <div class="section-head">
         <h2 id="cosmetics-title">Косметика</h2>
-        <a class="all-beauty" href="catalog.html?v=17&amp;category=Косметика">Все средства <span aria-hidden="true">↗</span></a>
+        <a class="all-beauty" href="catalog.html?v=18&amp;category=Косметика">Все средства <span aria-hidden="true">↗</span></a>
       </div>
       <div class="showcase-stage" role="group" aria-label="Витрина косметики">
         <a class="showcase-art" tabindex="-1" draggable="false"></a>
@@ -101,6 +103,18 @@
         </div>
       </div>
     </section>
+    <section id="home-scents" aria-labelledby="room-title">
+      <div class="room-gallery">
+        <div id="room-shots"></div>
+        <div id="room-switch" role="group" aria-label="Диффузор в интерьере"></div>
+      </div>
+      <div class="room-choices">
+        <h2 id="room-title">Ароматы <br>для дома</h2>
+        <p>В какой комнате поставить диффузор?</p>
+        <nav id="room-links" aria-label="Подбор по комнате"></nav>
+        <a class="all-reeds" href="catalog.html?v=18&amp;category=Диффузоры">Все диффузоры <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
     <section class="mood-section" id="moods" aria-labelledby="mood-title">
       <div class="section-head">
         <h2 id="mood-title">По настроению</h2>
@@ -109,17 +123,18 @@
           <button type="button" aria-label="Следующая подборка" aria-controls="mood-list"></button>
         </div>
       </div>
-      <p class="mood-intro">В каждой подборке два аромата и два средства для макияжа или ухода.</p>
+      <p class="mood-intro">Парфюм, косметика и диффузор в одном настроении.</p>
       <div id="mood-list"></div>
     </section>
     <section id="quiz" aria-labelledby="quiz-title">
       <img class="silk" data-src="silk.webp" width="1600" height="1000" alt="" decoding="async" fetchpriority="low">
       <div class="quiz-copy">
         <h2 id="quiz-title">Что вам<br>подобрать?</h2>
-        <p>Выберите косметику по желаемому эффекту или найдите аромат по любимым нотам и бюджету.</p>
+        <p>Для косметики важен эффект, для парфюма — любимые ноты, а для диффузора — комната.</p>
         <div class="quiz-choices">
           <button type="button" id="choose-beauty" aria-haspopup="dialog">Косметику <span aria-hidden="true">→</span></button>
           <button type="button" id="begin" aria-haspopup="dialog">Аромат <span aria-hidden="true">→</span></button>
+          <a href="#home-scents">Диффузор <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -127,12 +142,13 @@
       <div class="guide-intro">
         <h2 id="guide-title">О покупках</h2>
         <p>Сохраните понравившиеся товары в избранное, чтобы сравнить их перед визитом в магазин.</p>
-        <a class="cta" href="catalog.html?v=17&amp;saved=1">Открыть избранное <span class="cta-arrow" aria-hidden="true"></span></a>
+        <a class="cta" href="catalog.html?v=18&amp;saved=1">Открыть избранное <span class="cta-arrow" aria-hidden="true"></span></a>
       </div>
       <div class="guide-answers">
-        <details open><summary>Как сравнить тональные основы?</summary><p>В разделе <a href="catalog.html?v=17&amp;category=Косметика&amp;group=Тон">«Тон»</a> нажмите «Сравнить основы». Так можно увидеть разницу в покрытии и финише. Наличие оттенка уточните в магазине.</p></details>
+        <details open><summary>Как сравнить тональные основы?</summary><p>В разделе <a href="catalog.html?v=18&amp;category=Косметика&amp;group=Тон">«Тон»</a> нажмите «Сравнить основы». Так можно увидеть разницу в покрытии и финише. Наличие оттенка уточните в магазине.</p></details>
         <details><summary>Где посмотреть состав косметики?</summary><p>Откройте страницу средства и разверните «Состав». Формула может зависеть от оттенка и партии. Перед покупкой сверьте список с упаковкой.</p></details>
-        <details><summary>За какое количество указана цена?</summary><p>Косметика продаётся поштучно. Цена парфюма указана за порцию 5 мл. Аромат переливают из полного флакона в атомайзер под заказ.</p></details>
+        <details><summary>За какое количество указана цена?</summary><p>Косметика и диффузоры продаются поштучно. Цена парфюма указана за порцию 5 мл. Аромат переливают из полного флакона в атомайзер под заказ.</p></details>
+        <details><summary>Как настроить интенсивность диффузора?</summary><p>Начните с двух или трёх палочек. Если через день хочется более заметного аромата, добавьте ещё одну. Следуйте инструкции на флаконе.</p></details>
         <details><summary>Где забрать покупку?</summary><p>В магазине «Сирень» на Молодогвардейской, 131 с 10:00 до 20:00. Перед визитом уточните наличие и готовность покупки.</p></details>
       </div>
     </section>
@@ -141,7 +157,7 @@
         <div class="intro">
           <h2 id="headline">Сирень</h2>
           <p class="sub">Парфюмерия на распив, косметика и диффузоры.</p>
-          <a class="cta hero-cta" href="catalog.html?v=17">Открыть каталог <span class="cta-arrow" aria-hidden="true"></span></a>
+          <a class="cta hero-cta" href="catalog.html?v=18">Открыть каталог <span class="cta-arrow" aria-hidden="true"></span></a>
         </div>
         <div class="monogram-stage" aria-hidden="true">
           <div class="monogram">

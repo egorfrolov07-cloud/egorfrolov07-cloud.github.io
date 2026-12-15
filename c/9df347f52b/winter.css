@@ -68,6 +68,8 @@
 .film-motion:hover { opacity: 1 }
 .film-motion::before { content: ''; width: 10px; height: 12px; box-sizing: border-box; border-inline: 2px solid }
 .film-motion[data-paused]::before { border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%) }
+.film-motion[data-blocked] { display: flex; align-items: center; gap: 7px; opacity: 1; padding-inline: 8px }
+.film-motion[data-blocked]::after { content: 'Смотреть'; font-size: .78rem; font-weight: 600 }
 .film-progress { font-size: .78rem; font-variant-numeric: tabular-nums }
 #season-page { min-width: 50px }
 #season-help span { font-size: 1rem; margin-inline-end: 4px }

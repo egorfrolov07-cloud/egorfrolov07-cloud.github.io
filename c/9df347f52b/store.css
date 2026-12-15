@@ -80,19 +80,14 @@ h1 { font-size: clamp(55px, 7.3vw, 118px); letter-spacing: -.062em; line-height:
 }
 .monogram { position: relative; width: 65%; aspect-ratio: 627 / 660; overflow: hidden }
 .monogram img { display: block; width: 100%; height: 100% }
-.monogram-reveal { position: absolute; inset: 0; overflow: hidden }
-.has-bloom .monogram-reveal {
-  transform: translateY(calc((var(--bloom, 0) - 1) * 100%));
-  mask-image: linear-gradient(#000 calc(100% - 9px), transparent);
-}
-.has-bloom .monogram-reveal img { transform: translateY(calc((1 - var(--bloom, 0)) * 100%)) }
-.has-bloom.is-near .monogram-reveal, .has-bloom.is-near .monogram-reveal img { will-change: transform }
+.monogram-reveal, .monogram-reveal img { position: absolute; inset: 0 }
+.has-bloom.is-near .monogram-reveal img { will-change: opacity }
 .bloom-track, .bloom-hint { display: none }
 .has-bloom .bloom-track {
   display: block; position: absolute; inset: auto 40% 7%; height: 1px; overflow: hidden;
   background: #b6a3b4;
 }
-.bloom-track span { display: block; width: 100%; height: 100%; transform: scaleX(var(--bloom, 0)); transform-origin: left; background: #58405b }
+.bloom-track span { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; background: #58405b }
 .has-bloom .bloom-hint {
   display: flex; align-items: center; gap: 10px; position: absolute; inset: auto var(--pad) 25px;
   margin: 0; font-size: .79rem; color: #4e3f51;

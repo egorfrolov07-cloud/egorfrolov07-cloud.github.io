@@ -16,6 +16,11 @@
   let frame = 0;
   let drag = null;
   let playbackPaused = false;
+  let blocked = false;
+
+  function shouldPlay(index) {
+    return index === current && inView && !document.hidden && !motion.matches && !playbackPaused;
+  }
 
   function warm(index) {
     const video = videos[index];
@@ -43,6 +48,7 @@
     const video = videos[current];
     const paused = !video || video.paused || video.ended;
     playback.hidden = !video || Boolean(video.error) || motion.matches || !inView;
+    playback.toggleAttribute('data-blocked', blocked && paused);
     playback.toggleAttribute('data-paused', paused);
     playback.setAttribute('aria-label', paused ? 'Воспроизвести ролик' : 'Поставить ролик на паузу');
   }
@@ -53,12 +59,22 @@
       updatePlayback();
       return;
     }
-    if (motion.matches || document.hidden || !inView || playbackPaused) {
+    // Соседние ролики можно подгрузить, но запускать нужно только видимый.
+    video.autoplay = shouldPlay(current);
+    if (!video.autoplay) {
       video.pause();
       if (motion.matches) video.removeAttribute('data-ready');
-    } else if (video.paused && !video.ended) {
+    } else if (video.paused || video.ended) {
+      video.muted = true;
       warm(current);
-      video.play().catch(() => {});
+      if (video.ended) video.currentTime = 0;
+      const index = current;
+      video.play().catch(error => {
+        if (error.name === 'NotAllowedError' && shouldPlay(index) && video.paused) {
+          blocked = true;
+          updatePlayback();
+        }
+      });
     }
     updatePlayback();
     warmNext();
@@ -71,10 +87,12 @@
       previous.removeAttribute('data-current');
       previous.removeAttribute('data-intro');
       previous.inert = true;
-      videos[current]?.pause();
+      videos[current].autoplay = false;
+      videos[current].pause();
     }
     const slide = slides[index];
     current = index;
+    blocked = false;
     slide.inert = false;
     slide.setAttribute('data-current', '');
     counter.textContent = displayNumber(index + 1) + ' / ' + displayNumber(slides.length);
@@ -173,11 +191,18 @@
         warmNext();
       });
       video.addEventListener('playing', () => {
-        if (slide === slides[current] && !motion.matches) video.setAttribute('data-ready', '');
+        if (!shouldPlay(index)) {
+          video.pause();
+          return;
+        }
+        blocked = false;
+        video.setAttribute('data-ready', '');
         updatePlayback();
       });
       video.addEventListener('pause', updatePlayback);
-      video.addEventListener('ended', updatePlayback);
+      video.addEventListener('ended', () => {
+        if (shouldPlay(index)) syncVideo();
+      });
       video.addEventListener('error', () => {
         video.removeAttribute('data-ready');
         updatePlayback();
@@ -188,16 +213,19 @@
   playback.addEventListener('click', () => {
     const video = videos[current];
     playbackPaused = !video.paused && !video.ended;
-    if (video.ended) video.currentTime = 0;
     syncVideo();
   });
+  // Если браузер ждёт жест, достаточно коснуться самого слайда.
+  stage.addEventListener('click', event => {
+    if (blocked && !event.target.closest('a') && shouldPlay(current)) syncVideo();
+  });
   document.addEventListener('visibilitychange', syncVideo);
+  window.addEventListener('pageshow', syncVideo);
   // Меняем формат вместе с <picture>, сохраняя кадр даже на паузе.
   narrowScreen.addEventListener('change', () => {
     for (const [index, video] of videos.entries()) {
       if (!video?.hasAttribute('src') || video.getAttribute('src') === sourceFor(video)) continue;
       const time = video.currentTime;
-      const ended = video.ended;
       video.pause();
       video.removeAttribute('data-ready');
       video.removeAttribute('src');
@@ -205,7 +233,7 @@
       if (index !== current || motion.matches || document.hidden) continue;
       warm(index);
       if (time) video.currentTime = time;
-      if (!ended) syncVideo();
+      syncVideo();
     }
   });
   motion.addEventListener('change', () => {

@@ -122,43 +122,49 @@ function renderBeauty(item) {
   select('#related').hidden = false;
 }
 
+function addFact(list, label, value) {
+  if (!value) return;
+  const row = node('div');
+  const detail = node('dd');
+  detail.append(value);
+  row.append(node('dt', label), detail);
+  list.append(row);
+}
+
 function renderPerfume(item, profile) {
   if (profile.levels.length) renderNotes(profile);
   else {
-    select('.portrait').hidden = true;
+    select('#notes-title').textContent = 'Композиция';
+    const list = select('.note-list');
+    list.classList.add('linear');
+    list.replaceChildren();
+    const links = document.createDocumentFragment();
+    aromaProfiles[item.id].notes[0].split(', ').forEach((note,i) => {
+      if (i) links.append(', ');
+      links.append(noteLink(note));
+    });
+    addFact(list, 'Основные ноты', links);
     for (const note of profile.signature) select('#signature').append(noteLink(note));
   }
-  if (aromaCountries[item.brand]) {
-    renderCharacter(item);
-    select('#aroma-country').textContent = aromaCountries[item.brand];
-    select('#aroma-concentration').textContent = profile.concentration || 'Парфюмерная вода (Eau de Parfum)';
-  } else {
-    // В прайсе нет страны производства и концентрации конкретного флакона.
-    const facts = select('.aroma-facts');
-    facts.replaceChildren();
-    const brand = node('a', item.brand + ' →', 'scent-link');
-    brand.href = 'catalog.html?' + new URLSearchParams({v:previewVersion, category:item.category, brand:item.brand});
-    for (const [label, value] of [['Бренд', brand], ['Одна порция', item.unit]]) {
-      const row = node('div');
-      const detail = node('dd');
-      detail.append(value);
-      row.append(node('dt', label), detail);
-      facts.append(row);
-    }
-    if (profile.notes.length) select('#aroma-description').hidden = true;
-    if (typeof item.scent === 'string') {
-      for (const note of profile.notes.slice(3)) select('#signature').append(noteLink(note));
-    }
-    if (item.notesSource === 'Scento') {
-      const source = node('small', 'Данные о нотах из каталога ');
-      const link = node('a', 'Scento');
-      link.href = 'https://github.com/Scento-com/perfume-dataset';
-      const license = node('a', 'CC BY 4.0');
-      license.href = 'https://creativecommons.org/licenses/by/4.0/';
-      link.rel = license.rel = 'noreferrer';
-      source.append(link, ' (', license, ') переведены и сокращены.');
-      select('#aroma-detail').append(source);
-    }
+  const facts = select('.aroma-facts');
+  const brand = node('a', item.brand + ' →', 'scent-link');
+  brand.href = 'catalog.html?' + new URLSearchParams({v:previewVersion, category:item.category, brand:item.brand});
+  addFact(facts, 'Бренд', brand);
+  addFact(facts, 'Семейство', profile.family);
+  addFact(facts, 'Концентрация', profile.concentration);
+  addFact(facts, profile.production ? 'Страна производства' : profile.brandOnly ? 'Страна бренда' : 'Страна по каталогу', profile.country);
+  addFact(facts, 'Год выпуска', profile.year);
+  addFact(facts, 'Парфюмер', profile.perfumer);
+  renderCharacter(item, profile);
+  if (profile.scento) {
+    const source = node('small', 'Данные о нотах из каталога ');
+    const link = node('a', 'Scento');
+    link.href = 'https://github.com/Scento-com/perfume-dataset';
+    const license = node('a', 'CC BY 4.0');
+    license.href = 'https://creativecommons.org/licenses/by/4.0/';
+    link.rel = license.rel = 'noreferrer';
+    source.append(link, ' (', license, ') переведены и сокращены.');
+    select('#aroma-detail').append(source);
   }
   const others = products.filter(p => p !== item && isPerfume(p));
   const similar = others.map(p => ({
@@ -201,11 +207,28 @@ const impressions = {
   'boadicea-the-victorious-bodacious': [4,1,5,'На зимний вечер. Вишня, миндаль и коньяк особенно хороши в холод.'],
 };
 
-function renderCharacter(item) {
+const occasions = {
+  'Лето': 'Попробуйте в тёплый день на открытом воздухе.',
+  'Весна': 'Для прогулки или встречи за кофе в прохладный день.',
+  'Осень': 'Для прохладного дня и долгого вечера в городе.',
+  'Зима': 'Для морозного вечера или ужина при свечах.',
+  'Круглый год': 'На каждый день, от утренней встречи до прогулки после работы.'
+};
+
+function renderCharacter(item, profile) {
   const values = impressions[item.id];
+  select('.character').hidden = false;
+  select('#occasion').textContent = values?.[3] || occasions[profile.season];
+  const wear = select('.wear');
+  addFact(wear, 'Сезон', profile.season);
+  addFact(wear, 'Стойкость', profile.wear);
+  addFact(wear, 'Шлейф', profile.trail);
+  if (!profile.wear && !profile.trail) {
+    select('.character small').textContent = 'Сезон и повод — наша рекомендация. Чтобы оценить стойкость, вернитесь к аромату на запястье через несколько часов.';
+  }
   if (!values) return;
-  select('#occasion').textContent = values[3];
   const traits = select('#character-traits');
+  traits.hidden = false;
   ['Сладость', 'Свежесть', 'Насыщенность'].forEach((label,i) => {
     const row = node('div');
     const scale = node('dd', values[i] + ' из 5');
@@ -213,7 +236,6 @@ function renderCharacter(item) {
     row.append(node('dt', label), scale);
     traits.append(row);
   });
-  select('.character').hidden = false;
 }
 
 // Дополняем девять фотографий из каталога, не меняя набор его фильтров.
@@ -276,8 +298,24 @@ function renderBottle(item) {
   photo.querySelector('img').fetchPriority = 'high';
   select('#aroma-photo').prepend(photo);
   const zoom = select('#zoom');
+  const alternate = aromaProfiles[item.id]?.alternate;
+  if (alternate) {
+    const image = photo.querySelector('img');
+    const toggle = node('button', 'Другое оформление', 'edition-switch');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-pressed', 'false');
+    toggle.onclick = () => {
+      const limited = toggle.getAttribute('aria-pressed') !== 'true';
+      toggle.setAttribute('aria-pressed', String(limited));
+      image.src = limited ? alternate : item.image;
+      image.alt = item.name + (limited ? ' · Олимпия Дзаньоли' : ' · классическое оформление');
+      toggle.textContent = limited ? 'Классическое оформление' : 'Другое оформление';
+    };
+    select('#aroma-photo').append(toggle);
+  }
   select('#enlarge').onclick = () => {
-    if (!zoom.querySelector('.card-photo')) zoom.append(productPhoto(item, true));
+    zoom.querySelector('.card-photo')?.remove();
+    zoom.append(photo.cloneNode(true));
     zoom.showModal();
   };
   zoom.onclick = event => {

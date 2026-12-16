@@ -143,19 +143,19 @@ for (const item of products) {
     library.set(item.id, { ...item, notes: [], search });
     continue;
   }
-  const profile = aromaProfiles[item.id] || {};
-  const levels = (profile.notes || []).map(line => line.split(', '));
-  const raw = typeof item.scent === 'string' ? item.scent.split(', ') : levels.flat();
+  const profile = aromaProfiles[item.id];
+  const groups = profile.notes.map(line => line.split(', '));
+  const levels = groups.length === 3 ? groups : [];
+  const raw = groups.flat();
   const notes = [...new Set(raw.map(noteName))];
   const signature = levels.map(group => group.find(n => illustrated.includes(noteName(n))) || group[0]);
   if (item.id === 'boadicea-the-victorious-bodacious') signature.splice(0, 3, 'Вишня', 'Коньяк', 'Табак');
   if (item.id === 'hfc-devils-intrigue') signature.splice(0, 3, 'Белый чай', 'Сандал', 'Ваниль');
   if (!levels.length) signature.push(...notes.slice(0, 3));
   const alias = Object.keys(aliases).find(key => aliases[key] === item.id);
-  const search = normalize([item.brand, houses[item.brand], item.name, alias, ...raw, ...notes].join(' '));
-  const description = profile.description || (notes.length ? 'Основные ноты — ' + notes.slice(0, 6).join(', ').toLowerCase() + '.' :
-    'Подготовим распив после заказа. Можно начать с 5 мл и поносить аромат несколько дней, прежде чем выбрать больший объём.');
-  library.set(item.id, { ...profile, levels, notes, signature, search, description });
+  const search = normalize([item.brand, houses[item.brand], item.name, alias, profile.family,
+    profile.year, profile.perfumer, profile.season, profile.country, profile.concentration, ...raw, ...notes].join(' '));
+  library.set(item.id, { ...profile, levels, notes, signature, search });
 }
 const catalog = select('#products');
 const favKey = 'siren-saved';
@@ -295,10 +295,23 @@ function compare(items) {
     if (foundations) rows.push(['Покрытие', () => 'Среднее, можно наслаивать'], ['Особенности', item => item.description]);
   }
   if (items.some(isPerfume)) {
-    if (items.some(item => typeof item.scent === 'string')) rows.push(['Ноты без пирамиды', item => typeof item.scent === 'string' ? item.scent : '—']);
-    ['Верхние ноты','Сердце','База'].forEach((label,i) => rows.push([label, item => aromaProfiles[item.id]?.notes[i] || '—']));
+    for (const [label,key] of [['Семейство','family'],['Концентрация','concentration'],['Год выпуска','year'],
+      ['Парфюмер','perfumer'],['Сезон','season'],['Стойкость (оценка)','wear'],['Шлейф (оценка)','trail']]) {
+      if (items.some(item => aromaProfiles[item.id]?.[key])) rows.push([label, item => aromaProfiles[item.id]?.[key] || '—']);
+    }
+    const notes = item => aromaProfiles[item.id]?.notes;
+    if (items.some(item => notes(item)?.length === 1)) {
+      rows.push(['Композиция', item => notes(item)?.length === 1 ? notes(item)[0] : '—']);
+    }
+    if (items.some(item => notes(item)?.length === 3)) {
+      ['Верхние ноты','Сердце','База'].forEach((label,i) =>
+        rows.push([label, item => notes(item)?.length === 3 ? notes(item)[i] : '—']));
+    }
   }
-  rows.push(['Страна', item => isPerfume(item) ? aromaCountries[item.brand] || '—' : item.origin + (item.brandOnly ? ' (бренд)' : '')]);
+  rows.push(['Страна', item => {
+    const data = aromaProfiles[item.id] || item;
+    return (data.country || data.origin) + (data.brandOnly ? ' (бренд)' : isPerfume(item) && !data.production ? ' (по каталогу)' : '');
+  }]);
   rows.push(['Выбрать', item => addButton(item)]);
   for (const [label, value] of rows) {
     const row = table.insertRow();

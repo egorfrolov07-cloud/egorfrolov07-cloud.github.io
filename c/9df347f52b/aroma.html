@@ -10,29 +10,29 @@
   <link rel="icon" href="lilac.svg">
   <link rel="stylesheet" href="fonts/fonts.css?v=18">
   <link rel="stylesheet" href="store.css?v=18">
-  <link rel="stylesheet" href="collection.css?v=20">
-  <link rel="stylesheet" href="detail.css?v=20">
+  <link rel="stylesheet" href="collection.css?v=21">
+  <link rel="stylesheet" href="detail.css?v=21">
   <script defer src="catalog.js?v=18"></script>
-  <script defer src="assortment.js?v=20"></script>
-  <script defer src="aromas.js?v=20"></script>
-  <script defer src="store.js?v=20"></script>
+  <script defer src="assortment.js?v=21"></script>
+  <script defer src="aromas.js?v=21"></script>
+  <script defer src="store.js?v=21"></script>
   <script defer src="moods.js?v=18"></script>
-  <script defer src="collection.js?v=20"></script>
-  <script defer src="detail.js?v=20"></script>
+  <script defer src="collection.js?v=21"></script>
+  <script defer src="detail.js?v=21"></script>
   <link rel="stylesheet" href="beauty.css?v=18">
   <link rel="stylesheet" href="home-scents.css?v=18">
 </head>
 <body>
   <header class="boutique">
-    <a class="wordmark" href="./?v=20" aria-label="Сирень — на главную">СИРЕНЬ</a>
-    <nav aria-label="Главное меню"><a href="catalog.html?v=20">Каталог</a><a href="./?v=20#quiz">Помощь с выбором</a><a href="./?v=20#shop">Самовывоз</a></nav>
+    <a class="wordmark" href="./?v=21" aria-label="Сирень — на главную">СИРЕНЬ</a>
+    <nav aria-label="Главное меню"><a href="catalog.html?v=21">Каталог</a><a href="./?v=21#quiz">Помощь с выбором</a><a href="./?v=21#shop">Самовывоз</a></nav>
     <div class="tools">
-      <a id="saved" href="catalog.html?v=20&amp;saved=1" aria-label="Избранное"><svg aria-hidden="true"><use href="icons.svg#heart"/></svg><span></span></a>
+      <a id="saved" href="catalog.html?v=21&amp;saved=1" aria-label="Избранное"><svg aria-hidden="true"><use href="icons.svg#heart"/></svg><span></span></a>
       <button id="bag" class="bag" type="button" aria-label="Корзина"><svg aria-hidden="true"><use href="icons.svg#bag"/></svg><span id="quantity">0</span></button>
     </div>
   </header>
   <main class="aroma-page">
-    <a id="aroma-back" class="back-link" href="catalog.html?v=20"><span aria-hidden="true">←</span> В каталог</a>
+    <a id="aroma-back" class="back-link" href="catalog.html?v=21"><span aria-hidden="true">←</span> В каталог</a>
     <article id="aroma-detail" hidden>
       <div class="aroma-layout">
         <div class="aroma-heading">
@@ -48,10 +48,7 @@
         <div class="aroma-info">
           <div id="signature"></div>
           <p id="aroma-description" class="aroma-description"></p>
-          <dl class="aroma-facts">
-            <div><dt>Страна производства</dt><dd id="aroma-country"></dd></div>
-            <div><dt>Концентрация</dt><dd id="aroma-concentration"></dd></div>
-          </dl>
+          <dl class="aroma-facts"></dl>
           <div class="aroma-purchase" id="buy-bar">
             <div class="portions" role="group" aria-label="Количество порций">
               <button type="button" id="less" aria-label="Убрать одну порцию">−</button>
@@ -77,8 +74,9 @@
         <section class="character" aria-labelledby="character-title" hidden>
           <h2 id="character-title">Характер аромата</h2>
           <p id="occasion"></p>
-          <dl id="character-traits"></dl>
-          <small>Наша оценка по нотам. На коже аромат может раскрыться иначе.</small>
+          <dl class="wear"></dl>
+          <dl id="character-traits" hidden></dl>
+          <small>Сезон и повод — наша рекомендация. Стойкость и шлейф — ориентиры по оценкам в каталогах. На коже аромат может раскрыться иначе.</small>
         </section>
       </div>
       <section id="related" hidden><h2>Похожие по нотам</h2><div class="grid"></div></section>

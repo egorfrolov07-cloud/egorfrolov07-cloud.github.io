@@ -49,23 +49,26 @@ function recommendations(answers) {
   return products.filter(p => p.price <= limit && aromaProfiles[p.id]).map(item => {
     const theme = atmosphere.find(mood => mood.ids.includes(item.id));
     const levels = aromaProfiles[item.id].notes.map(level => level.toLowerCase().split(', '));
+    const pyramid = levels.length === 3;
+    const allNotes = levels.flat();
     let score = theme ? 3 : 0;
     const matches = [];
     // Совпадение на нужном этапе раскрытия важнее совпадения в другой части пирамиды.
-    for (const [index, notes] of levels.entries()) {
+    for (let index = 0; index < 3; index++) {
       const pattern = choices[index+1][1];
-      const direct = notes.find(n => pattern.test(n));
-      const match = direct || levels.flat().find(n => pattern.test(n));
+      const direct = pyramid && levels[index].find(n => pattern.test(n));
+      const match = direct || allNotes.find(n => pattern.test(n));
       if (match) {
-        score += direct ? 4 : 2;
+        if (!direct && matches.includes(match)) continue;
+        score += direct ? 4 : pyramid ? 2 : 3;
         if (!matches.includes(match)) matches.push(match);
       }
     }
     const reason = [];
     if (theme) reason.push('Настроение — «' + theme.title + '».');
-    const parts = ['в начале', 'в сердце', 'в базе'];
+    const parts = !pyramid ? ['в композиции'] : ['в начале', 'в сердце', 'в базе'];
     const details = [];
-    if (!matches.length) matches.push(levels[0][0], levels[2][0]);
+    if (!matches.length) matches.push(...allNotes.slice(0, 2));
     levels.forEach((level, i) => {
       const notes = matches.filter(n => levels.findIndex(group => group.includes(n)) === i);
       if (notes.length) details.push(parts[i] + ' — ' + notes.join(' и '));

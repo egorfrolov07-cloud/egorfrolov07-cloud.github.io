@@ -1,6 +1,27 @@
 // Общий словарь каталога и пирамиды. Не смешиваем розу с розовым перцем.
 const illustrated = ['Роза', 'Вишня', 'Бергамот', 'Ваниль', 'Сандал', 'Фиалка', 'Жасмин', 'Табак', 'Какао'];
 const aliases = {
+  'тилия тилиа': 'marc-antoine-barrois-tilia',
+  'ганимед ганимеде': 'marc-antoine-barrois-ganymede',
+  'авентус': 'creed-aventus',
+  'гайденс гайдэнс': 'amouage-guidance',
+  'блю талисман': 'ex-nihilo-blue-talisman',
+  'флер наркотик': 'ex-nihilo-fleur-narcotique',
+  'имаджинейшн имэджинейшн': 'louis-vuitton-imagination',
+  'пасифик чилл чил': 'louis-vuitton-pacific-chill',
+  'омбр номад': 'louis-vuitton-ombre-nomade',
+  'афтернун свим': 'louis-vuitton-afternoon-swim',
+  'бакара баккара руж': 'maison-francis-kurkdjian-baccarat-rouge-540',
+  'манго скин': 'vilhelm-parfumerie-mango-skin',
+  'лост черри потерянная вишня': 'tom-ford-lost-cherry',
+  'биттер пич горький персик': 'tom-ford-bitter-peach',
+  'мегамаре': 'orto-parisi-megamare',
+  'кирке': 'tiziana-terenzi-kirke',
+  'бианко латте бьянко': 'giardini-di-toscana-bianco-latte',
+  'джипси вотер': 'byredo-gypsy-water',
+  'бланш': 'byredo-blanche-absolu-de-parfum',
+  'валайя валая': 'parfums-de-marly-valaya',
+  'тулум': 'osmassino-tulum',
   'муск флауэр': 'hfc-musk-flower', 'девилс интриг дэвилс': 'hfc-devils-intrigue',
   'шик блоссом': 'hfc-chic-blossom', 'пинк мун': 'hfc-pink-moon',
   'веар лав эвривеар': 'hfc-wear-love', 'свит спойлд': 'hfc-sweet-spoiled',
@@ -12,8 +33,92 @@ const aliases = {
   'роза карнивора': 'dries-van-noten-rosa-carnivora',
   'героин хироуин хероин': 'boadicea-the-victorious-heroine', 'бодейшес бодейшис бодэйшес бодасиус бодейшус': 'boadicea-the-victorious-bodacious'
 };
-const houses = { HFC: 'эйч эф си хфс', 'Dries Van Noten': 'дрис ван нотен', 'Boadicea the Victorious': 'боадицея боудика боадичея викториус' };
-const normalize = text => text.toLowerCase().replace(/ё/g, 'е').replace(/['’]/g, '').replace(/[-&]/g, ' ');
+const houses = {
+  'Marc-Antoine Barrois': 'марк антуан барруа марк антони баруа',
+  'Hormone Paris': 'гормон хормон париж',
+  'Creed': 'крид',
+  'Amouage': 'амуаж амуадж',
+  'Genyum': 'гениум женюм',
+  'Ex Nihilo': 'экс нихило экснихило',
+  'Louis Vuitton': 'луи виттон вьютон витон вюиттон лв lv',
+  'Simone Andreoli': 'симон андреоли',
+  'LM Parfums': 'лорен маззон лоран маццоне',
+  'Initio Parfums Privés': 'иницио инитио',
+  'Memo Paris': 'мемо париж',
+  'Les Liquides Imaginaires': 'ликвид имажинер',
+  'Kajal': 'каджал кажал',
+  'Maison Francis Kurkdjian': 'мезон франсис куркджан куркжян киркджан mfk',
+  'Vilhelm Parfumerie': 'вильгельм вильхельм вилхельм',
+  'Max Philip': 'макс филипп',
+  'Juliette Has a Gun': 'джульетта джульет хэз э ган',
+  'Arabesque Perfumes': 'арабеск',
+  'Les Sœurs de Noé': 'ле сёр де ноэ',
+  'Jo Malone London': 'джо малон малоне',
+  'Yves Saint Laurent': 'ив сен лоран ysl',
+  'Bvlgari': 'булгари bulgari',
+  'Tom Ford': 'том форд',
+  'Nasomatto': 'насоматто назоматто',
+  'Orto Parisi': 'орто паризи париси',
+  'Essential Parfums': 'эссеншиал эссеншл парфюм',
+  'Montale': 'монталь',
+  'Mancera': 'мансера манцера',
+  'Nishane': 'нишане',
+  'Orlov Paris': 'орлов',
+  'Gritti': 'гритти',
+  'Xerjoff': 'ксерджофф зерджофф',
+  'Rosendo Mateu': 'росендо матеу',
+  'La Sultane de Saba': 'ла султан де саба',
+  'Tiziana Terenzi': 'тициана теренци тициано тизиана терензи',
+  'RudRoss': 'рудросс',
+  'Thomas Kosmala': 'томас космала',
+  'Parle Moi de Parfum': 'парль муа де парфюм',
+  'Sospiro': 'соспиро',
+  'Maison Crivelli': 'мезон кривелли',
+  'Zadig & Voltaire': 'задиг вольтер',
+  'Zarkoperfume': 'зарко парфюм заркопарфюм',
+  'Chanel': 'шанель',
+  'Dior': 'диор',
+  'Atelier Cologne': 'ателье колонь',
+  'Afnan': 'афнан',
+  'La Parfum Galleria': 'ла парфюм галерея',
+  'Maison Alhambra': 'мейсон мезон альхамбра',
+  'Trussardi': 'труссарди',
+  'Dolce & Gabbana': 'дольче габбана габана dg',
+  'Hermès': 'эрмес гермес',
+  'Atkinsons': 'аткинсонс',
+  'Acqua di Parma': 'аква ди парма',
+  'Ajmal': 'аджмал ажмал',
+  'Ormonde Jayne': 'ормонд джейн',
+  'Roja Parfums': 'рожа роджа дав',
+  'Clive Christian': 'клайв кристиан',
+  'Kilian Paris': 'килиан киллиан by kilian',
+  'Guerlain': 'герлен',
+  'Victoria Beckham': 'виктория бекхэм',
+  'Celine': 'селин',
+  'Carolina Herrera': 'каролина эррера херрера',
+  'What We Do Is Secret': 'э лаб он файр a lab on fire',
+  'BORNTOSTANDOUT': 'борн ту стенд аут bts o',
+  'Giardini di Toscana': 'джардини ди тоскана',
+  'The House of Oud': 'хаус оф уд thoo',
+  'Escentric Molecules': 'эксцентрик молекула молекулы эсцентрик',
+  'Byredo': 'байредо байреду биредо',
+  'Le Labo': 'ле лабо',
+  'Frédéric Malle': 'фредерик маль малль',
+  'Van Cleef & Arpels': 'ван клиф арпельс',
+  'Parfums de Marly': 'парфюм де марли парфам pdm',
+  'Parfum Atelier': 'парфюм ателье',
+  'Chloé': 'хлое хлоя',
+  'Chopard': 'шопард',
+  'Brunello Cucinelli': 'брунелло кучинелли',
+  'Matière Première': 'матьер премьер матери премьере',
+  'Attar Collection': 'аттар коллекшн коллекция',
+  'Nectar Olfactif': 'нектар ольфактиф',
+  'Ella K': 'элла к',
+  'ByBozo': 'бай бозо байбозо',
+  'Osmassino': 'осмассино',
+  HFC: 'эйч эф си хфс', 'Dries Van Noten': 'дрис ван нотен', 'Boadicea the Victorious': 'боадицея боудика боадичея викториус' };
+const normalize = text => text.toLowerCase().replace(/ё/g, 'е').replace(/œ/g, 'oe')
+  .normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[-&+.,!°º№/]/g, ' ');
 function noteName(raw) {
   const name = raw.toLowerCase();
   if (name.includes('лист фиалки')) return 'Фиалка';
@@ -38,16 +143,19 @@ for (const item of products) {
     library.set(item.id, { ...item, notes: [], search });
     continue;
   }
-  const profile = aromaProfiles[item.id];
-  if (!profile) continue;
-  const levels = profile.notes.map(line => line.split(', '));
-  const notes = [...new Set(levels.flat().map(noteName))];
+  const profile = aromaProfiles[item.id] || {};
+  const levels = (profile.notes || []).map(line => line.split(', '));
+  const raw = typeof item.scent === 'string' ? item.scent.split(', ') : levels.flat();
+  const notes = [...new Set(raw.map(noteName))];
   const signature = levels.map(group => group.find(n => illustrated.includes(noteName(n))) || group[0]);
   if (item.id === 'boadicea-the-victorious-bodacious') signature.splice(0, 3, 'Вишня', 'Коньяк', 'Табак');
   if (item.id === 'hfc-devils-intrigue') signature.splice(0, 3, 'Белый чай', 'Сандал', 'Ваниль');
+  if (!levels.length) signature.push(...notes.slice(0, 3));
   const alias = Object.keys(aliases).find(key => aliases[key] === item.id);
-  const search = normalize([item.brand, houses[item.brand], item.name, alias, ...profile.notes, ...notes].join(' '));
-  library.set(item.id, { ...profile, levels, notes, signature, search });
+  const search = normalize([item.brand, houses[item.brand], item.name, alias, ...raw, ...notes].join(' '));
+  const description = profile.description || (notes.length ? 'Основные ноты — ' + notes.slice(0, 6).join(', ').toLowerCase() + '.' :
+    'Подготовим распив после заказа. Можно начать с 5 мл и поносить аромат несколько дней, прежде чем выбрать больший объём.');
+  library.set(item.id, { ...profile, levels, notes, signature, search, description });
 }
 const catalog = select('#products');
 const favKey = 'siren-saved';
@@ -132,6 +240,7 @@ function quickView(item, href) {
   const info = node('div', '', 'quick-info');
   const link = node('a', isBeauty(item) ? 'Состав и применение →' : 'Все ноты и описание →', 'more');
   link.href = href;
+  if (isPerfume(item) && !profile.levels.length) link.textContent = 'Подробнее об аромате →';
   if (isDiffuser(item)) {
     link.textContent = 'Ноты и размещение →';
     info.append(node('p', item.type + ' · ' + item.origin));
@@ -152,7 +261,7 @@ function cardFor(item, context = catalogParams(), main = false) {
   link.href = productUrl(item, context);
   const profile = library.get(item.id);
   link.append(productPhoto(item), node('small', item.brand, 'card-brand'), node('h3', item.name),
-    node('p', isBeauty(item) ? item.type : (item.edition ? item.edition + ' · ' : '') + profile.signature.map(noteName).join(' · '), 'card-notes'));
+    node('p', isBeauty(item) ? item.type : (item.edition ? item.edition + ' · ' : '') + (profile.signature.map(noteName).join(' · ') || 'На распив'), 'card-notes'));
   const bottom = node('div', '', 'card-bottom');
   const price = node('p', '', 'card-price');
   price.append(node('strong', money.format(item.price)), node('span', ' / ' + item.unit));
@@ -186,6 +295,7 @@ function compare(items) {
     if (foundations) rows.push(['Покрытие', () => 'Среднее, можно наслаивать'], ['Особенности', item => item.description]);
   }
   if (items.some(isPerfume)) {
+    if (items.some(item => typeof item.scent === 'string')) rows.push(['Ноты без пирамиды', item => typeof item.scent === 'string' ? item.scent : '—']);
     ['Верхние ноты','Сердце','База'].forEach((label,i) => rows.push([label, item => aromaProfiles[item.id]?.notes[i] || '—']));
   }
   rows.push(['Страна', item => isPerfume(item) ? aromaCountries[item.brand] || '—' : item.origin + (item.brandOnly ? ' (бренд)' : '')]);
@@ -244,7 +354,10 @@ function matching(filters) {
       && words.every(word => profile.search.includes(word));
   });
   const featured = edit || ['dries-van-noten-soie-malaquais','prada-reveal','amber-sandalwood','hfc-devils-intrigue',
-    'charlotte-beautiful-skin','velvet-wood','boadicea-the-victorious-bodacious','hfc-pink-moon',...cosmetics.map(item => item.id)];
+    'charlotte-beautiful-skin','velvet-wood','boadicea-the-victorious-bodacious','hfc-pink-moon',
+    'marc-antoine-barrois-ganymede','tom-ford-lost-cherry','creed-aventus','louis-vuitton-imagination',
+    'amouage-guidance','ex-nihilo-blue-talisman','parfums-de-marly-valaya','giardini-di-toscana-bianco-latte',
+    ...cosmetics.map(item => item.id)];
   const rank = item => featured.includes(item.id) ? featured.indexOf(item.id) : featured.length;
   if (sort.value === 'name') items.sort((a,b) => a.name.localeCompare(b.name));
   else if (sort.value) items.sort((a,b) => (a.price-b.price) * (sort.value === 'asc' ? 1 : -1));
@@ -256,6 +369,47 @@ function plural(count) {
   const form = new Intl.PluralRules('ru').select(count);
   return count + ' ' + forms[form === 'one' ? 0 : form === 'few' ? 1 : 2];
 }
+// Поиск и сортировка работают по всем товарам. Рисуем только открытые порции.
+const batchSize = 24;
+function renderCards(items, state, initial) {
+  const button = select('#more-products');
+  const target = initial ? items.findIndex(item => '#product-' + item.id === location.hash) : -1;
+  let shown = 0;
+  function append(limit) {
+    const next = items.slice(shown, limit);
+    catalog.append(...next.map(item => cardFor(item, state, true)));
+    shown += next.length;
+    const remaining = items.length - shown;
+    button.hidden = !remaining;
+    button.textContent = 'Показать ещё ' + Math.min(batchSize, remaining) + ' · ' + shown + ' из ' + items.length;
+    history.replaceState({shown}, '', location.href);
+  }
+  const visible = initial ? Number(history.state?.shown) || 0 : 0;
+  catalog.replaceChildren();
+  append(Math.max(batchSize, visible, Math.ceil((target + 1) / batchSize) * batchSize));
+  button.onclick = event => {
+    const first = shown;
+    append(shown + batchSize);
+    refreshSaved();
+    if (!event.detail) catalog.children[first].querySelector('a').focus({preventScroll:true});
+  };
+}
+
+function filterOptions(input) {
+  const group = input.nextElementSibling;
+  const brand = group.id === 'brands';
+  const words = normalize(input.value).split(/\s+/).filter(Boolean);
+  let count = 0;
+  for (const label of group.children) {
+    const value = label.firstElementChild.value;
+    const text = normalize(value + ' ' + (brand && houses[value] || ''));
+    label.hidden = !words.every(word => text.includes(word)) || (category !== 'Все' && !products.some(item =>
+      item.category === category && (brand ? item.brand === value : library.get(item.id).notes.includes(value))));
+    if (!label.hidden) count++;
+  }
+  group.nextElementSibling.hidden = Boolean(count);
+}
+
 function renderCatalog(initial = false) {
   const state = catalogState();
   const items = matching(active);
@@ -302,19 +456,12 @@ function renderCatalog(initial = false) {
   select('#beauty-groups').hidden = !beauty;
   select('#notes').closest('fieldset').hidden = beauty;
   select('#price-label').textContent = beauty || home ? 'Цена за штуку, ₽' : category === 'Парфюмерия' ? 'Цена за 5 мл, ₽' : 'Цена, ₽';
-  for (const input of select('#notes').querySelectorAll('input')) {
-    input.parentElement.hidden = category !== 'Все' && !products.some(item =>
-      item.category === category && library.get(item.id).notes.includes(input.value));
-  }
   for (const button of select('#beauty-groups').children) {
     button.setAttribute('aria-pressed', (active.get('group') || '') === button.dataset.group);
   }
-  for (const input of select('#brands').querySelectorAll('input')) {
-    input.parentElement.hidden = category !== 'Все' && !products.some(item => item.brand === input.value && item.category === category);
-  }
   status.textContent = onlySaved && !saved.size ? 'Здесь появятся товары, которые вы отметите сердечком.'
     : 'Товары не найдены. Попробуйте снять фильтр или изменить запрос.';
-  catalog.replaceChildren(...items.map(item => cardFor(item, state, true)));
+  renderCards(items, state, initial);
   renderRecent(onlySaved || Boolean(query.value || active.size));
   refreshSaved();
 }
@@ -433,17 +580,23 @@ function setupCatalog() {
     options.elements.max.min = filters.get('min') || '0';
     select('#apply').textContent = 'Показать · ' + matching(filters).length;
   }
+  const searches = options.querySelectorAll('.facet-search');
+  for (const input of searches) input.oninput = () => filterOptions(input);
   select('#open-filters').onclick = () => {
     for (const input of options.querySelectorAll('input')) {
       if (input.type === 'checkbox') input.checked = active.getAll(input.name).includes(input.value);
       else input.value = active.get(input.name) || '';
     }
+    for (const input of searches) filterOptions(input);
     updateCount();
     select('#refine').showModal();
     select('#refine').scrollTop = 0;
   };
   options.oninput = updateCount;
-  options.onreset = () => requestAnimationFrame(updateCount);
+  options.onreset = () => requestAnimationFrame(() => {
+    for (const input of searches) filterOptions(input);
+    updateCount();
+  });
   options.onsubmit = event => {
     event.preventDefault();
     active = draft();

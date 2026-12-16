@@ -83,3 +83,8 @@ const aromaCountries = {
   'Dries Van Noten': 'Испания',
   'Boadicea the Victorious': 'Великобритания',
 };
+
+// В тесте участвуют только ароматы с подтверждёнными тремя уровнями нот.
+for (const item of products) {
+  if (Array.isArray(item.scent)) aromaProfiles[item.id] = { notes: item.scent };
+}

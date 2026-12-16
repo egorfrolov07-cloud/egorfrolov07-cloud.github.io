@@ -171,3 +171,7 @@ html { scroll-padding-block: calc(var(--bar) + 10px) 25px }
   .note-list { --circle: 62px }
   .note-list div { padding-left: 75px }
 }
+.portrait[hidden] { display: none }
+#aroma-detail > small { display: block; color: #665a67; font-size: .75rem; margin-top: 40px }
+#aroma-detail > small a { text-decoration: underline }
+#aroma-name, #aroma-brand, .aroma-facts dd, #signature a { overflow-wrap: anywhere }

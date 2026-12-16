@@ -179,3 +179,14 @@ td .card-photo { width: 106px }
 @media (prefers-reduced-motion: reduce) {
   .card-link:hover img, #scents button:hover .ingredient { transform: none }
 }
+
+#more-products { display: flex; margin: 32px auto; padding: 14px 26px; min-height: 48px }
+#brands, #notes { max-height: min(33dvh, 300px); overflow-y: auto; margin-block: 6px; scrollbar-color: #b7a3b8 transparent }
+.facet-search { width: 100%; padding: 10px 12px; border: 1px solid var(--line); font: inherit; background: white }
+#refine fieldset, #refine fieldset label, .card-brand, .card-notes, .quick-info h2 { min-width: 0; overflow-wrap: anywhere }
+#more-products[hidden], #options [hidden] { display: none }
+@media (max-width: 420px) {
+  .card-bottom { flex-wrap: wrap }
+  .card-price { white-space: normal }
+  .card-price strong { white-space: nowrap }
+}

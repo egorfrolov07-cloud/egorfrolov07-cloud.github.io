@@ -123,11 +123,45 @@ function renderBeauty(item) {
 }
 
 function renderPerfume(item, profile) {
-  renderNotes(profile);
-  renderCharacter(item);
-  select('#aroma-country').textContent = aromaCountries[item.brand] || 'Уточняйте в магазине';
-  select('#aroma-concentration').textContent = profile.concentration || 'Парфюмерная вода (Eau de Parfum)';
-  const similar = products.filter(p => p !== item && aromaProfiles[p.id]).map(p => ({
+  if (profile.levels.length) renderNotes(profile);
+  else {
+    select('.portrait').hidden = true;
+    for (const note of profile.signature) select('#signature').append(noteLink(note));
+  }
+  if (aromaCountries[item.brand]) {
+    renderCharacter(item);
+    select('#aroma-country').textContent = aromaCountries[item.brand];
+    select('#aroma-concentration').textContent = profile.concentration || 'Парфюмерная вода (Eau de Parfum)';
+  } else {
+    // В прайсе нет страны производства и концентрации конкретного флакона.
+    const facts = select('.aroma-facts');
+    facts.replaceChildren();
+    const brand = node('a', item.brand + ' →', 'scent-link');
+    brand.href = 'catalog.html?' + new URLSearchParams({v:previewVersion, category:item.category, brand:item.brand});
+    for (const [label, value] of [['Бренд', brand], ['Одна порция', item.unit]]) {
+      const row = node('div');
+      const detail = node('dd');
+      detail.append(value);
+      row.append(node('dt', label), detail);
+      facts.append(row);
+    }
+    if (profile.notes.length) select('#aroma-description').hidden = true;
+    if (typeof item.scent === 'string') {
+      for (const note of profile.notes.slice(3)) select('#signature').append(noteLink(note));
+    }
+    if (item.notesSource === 'Scento') {
+      const source = node('small', 'Данные о нотах из каталога ');
+      const link = node('a', 'Scento');
+      link.href = 'https://github.com/Scento-com/perfume-dataset';
+      const license = node('a', 'CC BY 4.0');
+      license.href = 'https://creativecommons.org/licenses/by/4.0/';
+      link.rel = license.rel = 'noreferrer';
+      source.append(link, ' (', license, ') переведены и сокращены.');
+      select('#aroma-detail').append(source);
+    }
+  }
+  const others = products.filter(p => p !== item && isPerfume(p));
+  const similar = others.map(p => ({
     product: p, common: library.get(p.id).notes.filter(n => profile.notes.includes(n))
   })).filter(p => p.common.length).sort((a,b) => b.common.length - a.common.length).slice(0,4);
   for (const {product,common} of similar) {
@@ -135,7 +169,14 @@ function renderPerfume(item, profile) {
     card.querySelector('.card-notes').textContent = common.slice(0,3).join(' · ');
     select('#related .grid').append(card);
   }
-  select('#related').hidden = !similar.length;
+  if (!similar.length) {
+    const sameBrand = others.filter(p => p.brand === item.brand);
+    const picks = sameBrand.length ? sameBrand : others.sort((a,b) =>
+      Math.abs(a.price-item.price) - Math.abs(b.price-item.price));
+    select('#related h2').textContent = sameBrand.length ? 'Ещё от ' + item.brand : 'В том же ценовом диапазоне';
+    for (const product of picks.slice(0,4)) select('#related .grid').append(cardFor(product));
+  }
+  select('#related').hidden = !select('#related .grid').childElementCount;
 }
 
 // Редакторская шкала от 1 до 5. Сладость, свежесть, насыщенность и повод.

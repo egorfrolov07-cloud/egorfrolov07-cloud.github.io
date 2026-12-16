@@ -10,26 +10,27 @@
   <link rel="icon" href="lilac.svg">
   <link rel="stylesheet" href="fonts/fonts.css?v=18">
   <link rel="stylesheet" href="store.css?v=18">
-  <link rel="stylesheet" href="collection.css?v=18">
+  <link rel="stylesheet" href="collection.css?v=20">
   <script defer src="catalog.js?v=18"></script>
-  <script defer src="aromas.js?v=18"></script>
-  <script defer src="store.js?v=19"></script>
+  <script defer src="assortment.js?v=20"></script>
+  <script defer src="aromas.js?v=20"></script>
+  <script defer src="store.js?v=20"></script>
   <script defer src="moods.js?v=18"></script>
-  <script defer src="collection.js?v=18"></script>
+  <script defer src="collection.js?v=20"></script>
   <link rel="stylesheet" href="beauty.css?v=18">
   <link rel="stylesheet" href="home-scents.css?v=18">
 </head>
 <body>
   <header class="boutique">
-    <a class="wordmark" href="./?v=19" aria-label="Сирень — на главную">СИРЕНЬ</a>
-    <nav aria-label="Главное меню"><a href="catalog.html?v=19">Каталог</a><a href="./?v=19#quiz">Помощь с выбором</a><a href="./?v=19#shop">Самовывоз</a></nav>
+    <a class="wordmark" href="./?v=20" aria-label="Сирень — на главную">СИРЕНЬ</a>
+    <nav aria-label="Главное меню"><a href="catalog.html?v=20">Каталог</a><a href="./?v=20#quiz">Помощь с выбором</a><a href="./?v=20#shop">Самовывоз</a></nav>
     <div class="tools">
-      <a id="saved" href="catalog.html?v=19&amp;saved=1" aria-label="Избранное"><svg aria-hidden="true"><use href="icons.svg#heart"/></svg><span></span></a>
+      <a id="saved" href="catalog.html?v=20&amp;saved=1" aria-label="Избранное"><svg aria-hidden="true"><use href="icons.svg#heart"/></svg><span></span></a>
       <button id="bag" class="bag" type="button" aria-label="Корзина"><svg aria-hidden="true"><use href="icons.svg#bag"/></svg><span id="quantity">0</span></button>
     </div>
   </header>
   <main id="catalog" aria-labelledby="catalog-title">
-    <a id="mood-back" class="back-link" href="./?v=19#moods" hidden>← Все настроения</a>
+    <a id="mood-back" class="back-link" href="./?v=20#moods" hidden>← Все настроения</a>
     <div class="section-head">
       <h1 class="catalog-title" id="catalog-title">Каталог</h1>
       <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="query" type="search" aria-label="Поиск по названию, бренду или ноте" placeholder="Название, бренд или нота"></label>
@@ -52,15 +53,16 @@
     <div id="refinements"></div>
     <p class="empty" id="status">Готовим каталог магазина.</p>
     <div id="products" class="grid"></div>
+    <button id="more-products" class="cta" hidden></button>
     <section id="recent" hidden><h2>Вы смотрели</h2><div class="grid"></div></section>
     <dialog id="refine" aria-labelledby="filter-title">
       <form method="dialog"><div class="section-head"><h2 id="filter-title">Фильтры</h2><button class="close" aria-label="Закрыть фильтры">×</button></div></form>
       <form id="options">
-        <fieldset><legend>Бренд</legend><div id="brands"></div></fieldset>
+        <fieldset><legend>Бренд</legend><input class="facet-search" type="search" aria-label="Найти бренд" placeholder="Найти бренд"><div id="brands"></div><p hidden>Совпадений нет</p></fieldset>
         <fieldset><legend id="price-label">Цена, ₽</legend>
           <div class="range"><label>От <input name="min" type="number" min="0" inputmode="numeric"></label><label>До <input name="max" type="number" min="0" inputmode="numeric"></label></div>
         </fieldset>
-        <fieldset><legend>Ноты</legend><p>Достаточно одной из выбранных нот</p><div id="notes"></div></fieldset>
+        <fieldset><legend>Ноты</legend><p>Достаточно одной из выбранных нот</p><input class="facet-search" type="search" aria-label="Найти ноту" placeholder="Найти ноту"><div id="notes"></div><p hidden>Совпадений нет</p></fieldset>
         <div class="sheet-actions"><button type="reset">Сбросить</button><button class="cta" id="apply">Показать</button></div>
       </form>
     </dialog>
@@ -69,7 +71,7 @@
       <div id="compare-body"></div>
     </dialog>
   </main>
-  <footer><a class="back-link" href="./?v=19">На главную</a><a class="back-link" href="./?v=19#shop">Самовывоз</a></footer>
+  <footer><a class="back-link" href="./?v=20">На главную</a><a class="back-link" href="./?v=20#shop">Самовывоз</a></footer>
   <p id="notice" role="status"></p>
   <dialog id="preview" aria-labelledby="quick-title">
     <form method="dialog"><button class="close" aria-label="Закрыть просмотр">×</button></form>

@@ -51,7 +51,7 @@ const assortment = [
   ["amouage-reflection-45-man","Amouage","Reflection 45 Man",2200],
   ["louis-vuitton-rhapsody","Louis Vuitton","Rhapsody",6000],
   ["amouage-reflection-man","Amouage","Reflection Man",1700],
-  ["louis-vuitton-afternoon-swim","Louis Vuitton","Afternoon Swim",35000],
+  ["louis-vuitton-afternoon-swim","Louis Vuitton","Afternoon Swim",3500],
   ["amouage-interlude-man","Amouage","Interlude Man",1800],
   ["louis-vuitton-fantasmagory","Louis Vuitton","Fantasmagory",6000],
   ["louis-vuitton-heures-dabsence","Louis Vuitton","Heures d’Absence",3000],
